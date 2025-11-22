@@ -1,0 +1,30 @@
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import Layout from './components/Layout'
+import Home from './pages/Home'
+import OSIModel from './pages/OSIModel'
+import TCPIP from './pages/TCPIP'
+import NetworkTopology from './pages/NetworkTopology'
+import PacketFlow from './pages/PacketFlow'
+import Protocols from './pages/Protocols'
+import Quiz from './pages/Quiz'
+
+function App() {
+  return (
+    <Router>
+      <Layout>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/osi-model" element={<OSIModel />} />
+          <Route path="/tcp-ip" element={<TCPIP />} />
+          <Route path="/topology" element={<NetworkTopology />} />
+          <Route path="/packet-flow" element={<PacketFlow />} />
+          <Route path="/protocols" element={<Protocols />} />
+          <Route path="/quiz" element={<Quiz />} />
+        </Routes>
+      </Layout>
+    </Router>
+  )
+}
+
+export default App
+

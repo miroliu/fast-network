@@ -1,0 +1,106 @@
+import { Link } from 'react-router-dom'
+import { BookOpen, BarChart3, Zap, Brain, Network, Layers } from 'lucide-react'
+import './Home.css'
+
+export default function Home() {
+  const features = [
+    {
+      icon: Layers,
+      title: 'OSI模型',
+      description: '深入理解七层网络模型',
+      path: '/osi-model',
+      color: '#3b82f6'
+    },
+    {
+      icon: Network,
+      title: 'TCP/IP协议',
+      description: '掌握互联网核心协议',
+      path: '/tcp-ip',
+      color: '#8b5cf6'
+    },
+    {
+      icon: BarChart3,
+      title: '网络拓扑',
+      description: '可视化网络结构',
+      path: '/topology',
+      color: '#10b981'
+    },
+    {
+      icon: Zap,
+      title: '数据包流动',
+      description: '动态演示数据包传输',
+      path: '/packet-flow',
+      color: '#f59e0b'
+    },
+    {
+      icon: BookOpen,
+      title: '网络协议',
+      description: '学习各种网络协议',
+      path: '/protocols',
+      color: '#ef4444'
+    },
+    {
+      icon: Brain,
+      title: '知识测验',
+      description: '测试你的网络知识',
+      path: '/quiz',
+      color: '#06b6d4'
+    }
+  ]
+
+  return (
+    <div className="home">
+      <div className="hero">
+        <h1>欢迎来到网络学习平台</h1>
+        <p className="hero-description">
+          通过可视化图表和互动演示，快速掌握网络知识，从基础概念到高级应用
+        </p>
+      </div>
+
+      <div className="features-grid">
+        {features.map((feature) => {
+          const Icon = feature.icon
+          return (
+            <Link key={feature.path} to={feature.path} className="feature-card">
+              <div className="feature-icon" style={{ background: `${feature.color}20`, color: feature.color }}>
+                <Icon size={32} />
+              </div>
+              <h3>{feature.title}</h3>
+              <p>{feature.description}</p>
+            </Link>
+          )
+        })}
+      </div>
+
+      <div className="learning-path">
+        <h2>学习路径</h2>
+        <div className="path-steps">
+          <div className="step">
+            <div className="step-number">1</div>
+            <h3>基础概念</h3>
+            <p>了解OSI模型和TCP/IP协议栈</p>
+          </div>
+          <div className="step-arrow">→</div>
+          <div className="step">
+            <div className="step-number">2</div>
+            <h3>网络结构</h3>
+            <p>学习网络拓扑和数据包传输</p>
+          </div>
+          <div className="step-arrow">→</div>
+          <div className="step">
+            <div className="step-number">3</div>
+            <h3>协议深入</h3>
+            <p>掌握各种网络协议的工作原理</p>
+          </div>
+          <div className="step-arrow">→</div>
+          <div className="step">
+            <div className="step-number">4</div>
+            <h3>实践测试</h3>
+            <p>通过测验巩固所学知识</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
