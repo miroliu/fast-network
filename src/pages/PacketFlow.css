@@ -90,6 +90,34 @@
   font-weight: 500;
 }
 
+.device.active {
+  position: relative;
+}
+
+.device-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid var(--primary);
+  animation: devicePulse 1.5s infinite;
+  pointer-events: none;
+}
+
+@keyframes devicePulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0;
+  }
+}
+
 .connection-lines {
   position: absolute;
   top: 0;
@@ -125,6 +153,34 @@
 
 .packet-content {
   white-space: nowrap;
+  position: relative;
+  z-index: 2;
+}
+
+.packet-trail {
+  position: absolute;
+  top: 50%;
+  left: -20px;
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary));
+  opacity: 0.6;
+  animation: trailMove 0.5s infinite;
+}
+
+@keyframes trailMove {
+  0% {
+    transform: translateX(0);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateX(20px);
+    opacity: 0;
+  }
+}
+
+.connection-line {
+  transition: all 0.3s ease;
 }
 
 .layer-stack {

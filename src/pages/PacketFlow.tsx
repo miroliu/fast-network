@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Play, Pause, RotateCcw } from 'lucide-react'
+import { Play, Pause, RotateCcw, Repeat } from 'lucide-react'
 import './PacketFlow.css'
 
 interface Packet {
@@ -10,12 +10,15 @@ interface Packet {
   data: string
   progress: number
   layer: number
+  currentDevice?: string
 }
 
 export default function PacketFlow() {
   const [isPlaying, setIsPlaying] = useState(false)
+  const [autoPlay, setAutoPlay] = useState(false)
   const [packets, setPackets] = useState<Packet[]>([])
   const [selectedPacket, setSelectedPacket] = useState<Packet | null>(null)
+  const [activeConnections, setActiveConnections] = useState<string[]>([])
 
   const devices = [
     { id: 'client1', name: '客户端A', x: 100, y: 200, type: 'client' },
@@ -37,39 +40,79 @@ export default function PacketFlow() {
 
     const interval = setInterval(() => {
       setPackets((prev) => {
-        const newPackets = prev.map((p) => ({
-          ...p,
-          progress: Math.min(p.progress + 2, 100)
-        }))
+        const newPackets = prev.map((p) => {
+          const newProgress = Math.min(p.progress + 1.5, 100)
+          const segment = Math.floor(newProgress / 33.33)
+          let currentDevice = p.source
+          
+          if (segment >= 1) currentDevice = 'router1'
+          if (segment >= 2) currentDevice = 'router2'
+          if (newProgress >= 100) currentDevice = p.target
+
+          return {
+            ...p,
+            progress: newProgress,
+            currentDevice
+          }
+        })
+
+        // 更新活跃连接
+        const active: string[] = []
+        newPackets.forEach((p) => {
+          if (p.currentDevice === 'router1' && p.progress < 66) {
+            active.push('client1-router1')
+          } else if (p.currentDevice === 'router2' && p.progress >= 33 && p.progress < 100) {
+            active.push('router1-router2')
+          } else if (p.progress >= 66) {
+            active.push('router2-server1')
+          }
+        })
+        setActiveConnections(active)
 
         if (newPackets.some((p) => p.progress >= 100)) {
           setIsPlaying(false)
+          if (autoPlay) {
+            setTimeout(() => {
+              startFlow()
+            }, 1000)
+          }
         }
 
         return newPackets.filter((p) => p.progress < 100)
       })
-    }, 50)
+    }, 30)
 
     return () => clearInterval(interval)
-  }, [isPlaying, packets])
+  }, [isPlaying, packets, autoPlay])
 
   const startFlow = () => {
+    const packetTypes = ['HTTP请求', 'TCP数据包', 'IP数据包', '数据帧']
+    const randomData = packetTypes[Math.floor(Math.random() * packetTypes.length)]
+    
     const newPacket: Packet = {
-      id: Date.now(),
+      id: Date.now() + Math.random(),
       source: 'client1',
       target: 'server1',
-      data: 'HTTP请求',
+      data: randomData,
       progress: 0,
-      layer: 0
+      layer: 0,
+      currentDevice: 'client1'
     }
-    setPackets([newPacket])
+    setPackets((prev) => [...prev, newPacket])
     setIsPlaying(true)
+  }
+
+  const startContinuousFlow = () => {
+    setAutoPlay(true)
+    startFlow()
   }
 
   const reset = () => {
     setPackets([])
     setIsPlaying(false)
+    setAutoPlay(false)
     setSelectedPacket(null)
+    setActiveConnections([])
   }
 
   const getPacketPosition = (packet: Packet) => {
@@ -90,7 +133,11 @@ export default function PacketFlow() {
       <div className="controls">
         <button onClick={startFlow} disabled={isPlaying} className="control-btn">
           <Play size={18} />
-          开始传输
+          发送数据包
+        </button>
+        <button onClick={startContinuousFlow} disabled={isPlaying || autoPlay} className="control-btn">
+          <Repeat size={18} />
+          连续发送
         </button>
         <button onClick={() => setIsPlaying(false)} disabled={!isPlaying} className="control-btn">
           <Pause size={18} />
@@ -105,25 +152,75 @@ export default function PacketFlow() {
       <div className="flow-container">
         <div className="network-diagram">
           <div className="devices">
-            {devices.map((device) => (
-              <motion.div
-                key={device.id}
-                className={`device device-${device.type}`}
-                style={{ left: device.x, top: device.y }}
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ delay: 0.2 }}
-              >
-                <div className="device-icon"></div>
-                <div className="device-label">{device.name}</div>
-              </motion.div>
-            ))}
+            {devices.map((device) => {
+              const isActive = packets.some(p => p.currentDevice === device.id)
+              return (
+                <motion.div
+                  key={device.id}
+                  className={`device device-${device.type} ${isActive ? 'active' : ''}`}
+                  style={{ left: device.x, top: device.y }}
+                  initial={{ scale: 0 }}
+                  animate={{ 
+                    scale: isActive ? [1, 1.1, 1] : 1,
+                    boxShadow: isActive ? [
+                      '0 0 0 0 rgba(59, 130, 246, 0.7)',
+                      '0 0 0 10px rgba(59, 130, 246, 0)',
+                      '0 0 0 0 rgba(59, 130, 246, 0)'
+                    ] : 'none'
+                  }}
+                  transition={{ 
+                    delay: 0.2,
+                    scale: {
+                      duration: 0.6,
+                      repeat: isActive ? Infinity : 0,
+                      repeatType: "reverse"
+                    },
+                    boxShadow: {
+                      duration: 1.5,
+                      repeat: isActive ? Infinity : 0
+                    }
+                  }}
+                >
+                  <div className="device-icon"></div>
+                  <div className="device-label">{device.name}</div>
+                  {isActive && <div className="device-pulse"></div>}
+                </motion.div>
+              )
+            })}
           </div>
 
           <svg className="connection-lines" viewBox="0 0 1200 400" preserveAspectRatio="none">
-            <line x1="150" y1="200" x2="400" y2="200" stroke="#94a3b8" strokeWidth="2" />
-            <line x1="450" y1="200" x2="700" y2="200" stroke="#94a3b8" strokeWidth="2" />
-            <line x1="750" y1="200" x2="1000" y2="200" stroke="#94a3b8" strokeWidth="2" />
+            <defs>
+              <linearGradient id="pulseGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.3">
+                  <animate attributeName="stop-opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite" />
+                </stop>
+                <stop offset="50%" stopColor="#3b82f6" stopOpacity="1">
+                  <animate attributeName="stop-opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite" />
+                </stop>
+                <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.3">
+                  <animate attributeName="stop-opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite" />
+                </stop>
+              </linearGradient>
+            </defs>
+            <line 
+              x1="150" y1="200" x2="400" y2="200" 
+              stroke={activeConnections.includes('client1-router1') ? "url(#pulseGradient)" : "#94a3b8"} 
+              strokeWidth={activeConnections.includes('client1-router1') ? "4" : "2"}
+              className="connection-line"
+            />
+            <line 
+              x1="450" y1="200" x2="700" y2="200" 
+              stroke={activeConnections.includes('router1-router2') ? "url(#pulseGradient)" : "#94a3b8"} 
+              strokeWidth={activeConnections.includes('router1-router2') ? "4" : "2"}
+              className="connection-line"
+            />
+            <line 
+              x1="750" y1="200" x2="1000" y2="200" 
+              stroke={activeConnections.includes('router2-server1') ? "url(#pulseGradient)" : "#94a3b8"} 
+              strokeWidth={activeConnections.includes('router2-server1') ? "4" : "2"}
+              className="connection-line"
+            />
           </svg>
 
           <AnimatePresence>
@@ -133,13 +230,35 @@ export default function PacketFlow() {
                 <motion.div
                   key={packet.id}
                   className="packet"
-                  style={{ left: pos.x, top: pos.y }}
+                  style={{ 
+                    left: pos.x, 
+                    top: pos.y,
+                    x: '-50%',
+                    y: '-50%'
+                  }}
                   initial={{ opacity: 0, scale: 0 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  animate={{ 
+                    opacity: 1, 
+                    scale: [1, 1.1, 1],
+                    rotate: [0, 5, -5, 0]
+                  }}
                   exit={{ opacity: 0, scale: 0 }}
+                  transition={{
+                    scale: {
+                      duration: 0.5,
+                      repeat: Infinity,
+                      repeatType: "reverse"
+                    },
+                    rotate: {
+                      duration: 2,
+                      repeat: Infinity
+                    }
+                  }}
                   onClick={() => setSelectedPacket(packet)}
+                  whileHover={{ scale: 1.2, zIndex: 100 }}
                 >
                   <div className="packet-content">{packet.data}</div>
+                  <div className="packet-trail"></div>
                 </motion.div>
               )
             })}

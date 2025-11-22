@@ -21,6 +21,8 @@ export default function NetworkTopology() {
   const [selectedTopology, setSelectedTopology] = useState<'star' | 'bus' | 'ring' | 'mesh'>('star')
   const [nodes, setNodes] = useState<Node[]>([])
   const [links, setLinks] = useState<Link[]>([])
+  const [dataPackets, setDataPackets] = useState<Array<{id: number, progress: number, linkIndex: number}>>([])
+  const [isAnimating, setIsAnimating] = useState(false)
 
   const topologies = {
     star: {
@@ -101,7 +103,35 @@ export default function NetworkTopology() {
     const topology = topologies[selectedTopology]
     setNodes(topology.nodes)
     setLinks(topology.links)
+    setDataPackets([])
+    setIsAnimating(false)
   }, [selectedTopology])
+
+  const startDataFlow = () => {
+    setIsAnimating(true)
+    const topology = topologies[selectedTopology]
+    const currentLinks = topology.links
+    const packetId = Date.now()
+    setDataPackets([{ id: packetId, progress: 0, linkIndex: 0 }])
+    
+    const interval = setInterval(() => {
+      setDataPackets((prev) => {
+        return prev.map((p) => {
+          const newProgress = p.progress + 2
+          if (newProgress >= 100 && p.linkIndex < currentLinks.length - 1) {
+            return { ...p, progress: 0, linkIndex: p.linkIndex + 1 }
+          }
+          return { ...p, progress: Math.min(newProgress, 100) }
+        }).filter((p) => !(p.progress >= 100 && p.linkIndex >= currentLinks.length - 1))
+      })
+    }, 30)
+
+    setTimeout(() => {
+      clearInterval(interval)
+      setIsAnimating(false)
+      setDataPackets([])
+    }, 5000)
+  }
 
   useEffect(() => {
     if (!svgRef.current || nodes.length === 0) return
@@ -123,8 +153,18 @@ export default function NetworkTopology() {
       .data(links)
       .enter()
       .append('line')
-      .attr('stroke', '#94a3b8')
-      .attr('stroke-width', 2)
+      .attr('stroke', (d: any, i: number) => {
+        const activePacket = dataPackets.find(p => p.linkIndex === i)
+        return activePacket ? '#3b82f6' : '#94a3b8'
+      })
+      .attr('stroke-width', (d: any, i: number) => {
+        const activePacket = dataPackets.find(p => p.linkIndex === i)
+        return activePacket ? 4 : 2
+      })
+      .attr('opacity', (d: any, i: number) => {
+        const activePacket = dataPackets.find(p => p.linkIndex === i)
+        return activePacket ? 1 : 0.6
+      })
 
     const node = svg.append('g')
       .selectAll('g')
@@ -167,6 +207,26 @@ export default function NetworkTopology() {
       .attr('font-size', '12px')
       .attr('fill', '#1e293b')
 
+    // 添加数据包组
+    const packetGroup = svg.append('g').attr('class', 'packets')
+
+    const updatePackets = () => {
+      const packets = packetGroup.selectAll('circle.packet')
+        .data(dataPackets, (d: any) => d.id)
+
+      packets.enter()
+        .append('circle')
+        .attr('class', 'packet')
+        .attr('r', 8)
+        .attr('fill', '#3b82f6')
+        .attr('stroke', '#fff')
+        .attr('stroke-width', 2)
+
+      packets.exit().remove()
+    }
+
+    updatePackets()
+
     simulation.on('tick', () => {
       link
         .attr('x1', (d: any) => d.source.x)
@@ -175,8 +235,37 @@ export default function NetworkTopology() {
         .attr('y2', (d: any) => d.target.y)
 
       node.attr('transform', (d: any) => `translate(${d.x},${d.y})`)
+
+      // 更新数据包位置
+      packetGroup.selectAll('circle.packet')
+        .attr('cx', (d: any) => {
+          if (d.linkIndex >= links.length) return 0
+          const linkData = links[d.linkIndex] as any
+          const sourceNode = nodes.find(n => n.id === linkData.source) as any
+          const targetNode = nodes.find(n => n.id === linkData.target) as any
+          if (!sourceNode || !targetNode) return 0
+          return sourceNode.x + (targetNode.x - sourceNode.x) * (d.progress / 100)
+        })
+        .attr('cy', (d: any) => {
+          if (d.linkIndex >= links.length) return 0
+          const linkData = links[d.linkIndex] as any
+          const sourceNode = nodes.find(n => n.id === linkData.source) as any
+          const targetNode = nodes.find(n => n.id === linkData.target) as any
+          if (!sourceNode || !targetNode) return 0
+          return sourceNode.y + (targetNode.y - sourceNode.y) * (d.progress / 100)
+        })
     })
-  }, [nodes, links])
+
+    // 当数据包更新时重新渲染
+    const packetUpdateInterval = setInterval(() => {
+      updatePackets()
+    }, 50)
+
+    return () => {
+      clearInterval(packetUpdateInterval)
+      simulation.stop()
+    }
+  }, [nodes, links, dataPackets])
 
   return (
     <div className="topology-page">
@@ -185,16 +274,25 @@ export default function NetworkTopology() {
         <p>了解不同的网络拓扑类型及其特点</p>
       </div>
 
-      <div className="topology-selector">
-        {Object.entries(topologies).map(([key, topology]) => (
-          <button
-            key={key}
-            className={`topology-btn ${selectedTopology === key ? 'active' : ''}`}
-            onClick={() => setSelectedTopology(key as any)}
-          >
-            {topology.name}
-          </button>
-        ))}
+      <div className="topology-controls">
+        <div className="topology-selector">
+          {Object.entries(topologies).map(([key, topology]) => (
+            <button
+              key={key}
+              className={`topology-btn ${selectedTopology === key ? 'active' : ''}`}
+              onClick={() => setSelectedTopology(key as any)}
+            >
+              {topology.name}
+            </button>
+          ))}
+        </div>
+        <button 
+          onClick={startDataFlow} 
+          disabled={isAnimating}
+          className="flow-demo-btn"
+        >
+          {isAnimating ? '数据流动中...' : '演示数据流动'}
+        </button>
       </div>
 
       <div className="topology-container">

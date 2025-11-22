@@ -73,12 +73,36 @@ const osiLayers: OSILayer[] = [
 export default function OSIModel() {
   const [selectedLayer, setSelectedLayer] = useState<OSILayer | null>(null)
   const [hoveredLayer, setHoveredLayer] = useState<number | null>(null)
+  const [isAnimating, setIsAnimating] = useState(false)
+  const [currentAnimatingLayer, setCurrentAnimatingLayer] = useState<number | null>(null)
+
+  const startAnimation = () => {
+    setIsAnimating(true)
+    let layerIndex = 0
+    
+    const animateNext = () => {
+      if (layerIndex < osiLayers.length) {
+        setCurrentAnimatingLayer(osiLayers[layerIndex].id)
+        setSelectedLayer(osiLayers[layerIndex])
+        layerIndex++
+        setTimeout(animateNext, 2000)
+      } else {
+        setIsAnimating(false)
+        setCurrentAnimatingLayer(null)
+      }
+    }
+    
+    animateNext()
+  }
 
   return (
     <div className="osi-model-page">
       <div className="page-header">
         <h1>OSI七层模型</h1>
         <p>开放系统互联参考模型（Open Systems Interconnection Reference Model）</p>
+        <button onClick={startAnimation} disabled={isAnimating} className="demo-btn">
+          {isAnimating ? '演示中...' : '自动演示'}
+        </button>
       </div>
 
       <div className="osi-container">
@@ -86,16 +110,28 @@ export default function OSIModel() {
           {osiLayers.map((layer) => (
             <motion.div
               key={layer.id}
-              className={`osi-layer ${selectedLayer?.id === layer.id ? 'selected' : ''} ${hoveredLayer === layer.id ? 'hovered' : ''}`}
+              className={`osi-layer ${selectedLayer?.id === layer.id ? 'selected' : ''} ${hoveredLayer === layer.id ? 'hovered' : ''} ${currentAnimatingLayer === layer.id ? 'animating' : ''}`}
               style={{ 
                 '--layer-color': layer.color,
                 zIndex: 8 - layer.id
               } as React.CSSProperties}
-              onClick={() => setSelectedLayer(selectedLayer?.id === layer.id ? null : layer)}
+              onClick={() => {
+                setSelectedLayer(selectedLayer?.id === layer.id ? null : layer)
+                setIsAnimating(false)
+              }}
               onHoverStart={() => setHoveredLayer(layer.id)}
               onHoverEnd={() => setHoveredLayer(null)}
-              whileHover={{ scale: 1.02 }}
+              whileHover={{ scale: 1.02, x: 10 }}
               whileTap={{ scale: 0.98 }}
+              animate={currentAnimatingLayer === layer.id ? {
+                scale: [1, 1.05, 1],
+                x: [0, 15, 0]
+              } : {}}
+              transition={{
+                duration: 0.6,
+                repeat: currentAnimatingLayer === layer.id ? Infinity : 0,
+                repeatType: "reverse"
+              }}
             >
               <div className="layer-number">{layer.id}</div>
               <div className="layer-content">
@@ -139,19 +175,33 @@ export default function OSIModel() {
         <div className="flow-diagram">
           <div className="flow-direction">
             <div className="flow-label">发送端（封装）</div>
-            <div className="flow-arrow">↓</div>
+            <motion.div 
+              className="flow-arrow"
+              animate={{ y: [0, 10, 0] }}
+              transition={{ duration: 2, repeat: Infinity }}
+            >
+              ↓
+            </motion.div>
             <div className="flow-label">接收端（解封装）</div>
           </div>
           <div className="flow-layers">
             {osiLayers.slice().reverse().map((layer, idx) => (
-              <div key={layer.id} className="flow-layer" style={{ '--layer-color': layer.color } as React.CSSProperties}>
+              <motion.div 
+                key={layer.id} 
+                className="flow-layer" 
+                style={{ '--layer-color': layer.color } as React.CSSProperties}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: idx * 0.1 }}
+                whileHover={{ scale: 1.05, x: 10 }}
+              >
                 <div className="flow-layer-name">{layer.name}</div>
                 <div className="flow-layer-data">
                   {idx === 0 && '数据'}
                   {idx > 0 && idx < osiLayers.length - 1 && '数据 + 头部'}
                   {idx === osiLayers.length - 1 && '比特流'}
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
