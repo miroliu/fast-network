@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { BookOpen, BarChart3, Zap, Brain, Network, Layers } from 'lucide-react'
+import { BookOpen, BarChart3, Zap, Brain, Network, Layers, Calculator } from 'lucide-react'
 import './Home.css'
 
 export default function Home() {
@@ -38,6 +38,13 @@ export default function Home() {
       description: '学习各种网络协议',
       path: '/protocols',
       color: '#ef4444'
+    },
+    {
+      icon: Calculator,
+      title: '子网掩码',
+      description: '轻松理解子网划分',
+      path: '/subnet-mask',
+      color: '#f59e0b'
     },
     {
       icon: Brain,

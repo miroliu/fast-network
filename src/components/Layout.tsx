@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { Network, BookOpen, Brain, BarChart3 } from 'lucide-react'
+import { Network, BookOpen, Brain, BarChart3, Calculator } from 'lucide-react'
 import './Layout.css'
 
 interface LayoutProps {
@@ -16,6 +16,7 @@ export default function Layout({ children }: LayoutProps) {
     { path: '/topology', label: '网络拓扑', icon: BarChart3 },
     { path: '/packet-flow', label: '数据包流动', icon: BarChart3 },
     { path: '/protocols', label: '网络协议', icon: BookOpen },
+    { path: '/subnet-mask', label: '子网掩码', icon: Calculator },
     { path: '/quiz', label: '知识测验', icon: Brain },
   ]
 

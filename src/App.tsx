@@ -7,6 +7,7 @@ import NetworkTopology from './pages/NetworkTopology'
 import PacketFlow from './pages/PacketFlow'
 import Protocols from './pages/Protocols'
 import Quiz from './pages/Quiz'
+import SubnetMask from './pages/SubnetMask'
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
           <Route path="/packet-flow" element={<PacketFlow />} />
           <Route path="/protocols" element={<Protocols />} />
           <Route path="/quiz" element={<Quiz />} />
+          <Route path="/subnet-mask" element={<SubnetMask />} />
         </Routes>
       </Layout>
     </Router>
