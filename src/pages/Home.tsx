@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { BookOpen, BarChart3, Zap, Brain, Network, Layers, Calculator } from 'lucide-react'
+import { BookOpen, BarChart3, Zap, Brain, Network, Layers, Calculator, Route } from 'lucide-react'
 import './Home.css'
 
 export default function Home() {
@@ -45,6 +45,13 @@ export default function Home() {
       description: '轻松理解子网划分',
       path: '/subnet-mask',
       color: '#f59e0b'
+    },
+    {
+      icon: Route,
+      title: '高级路由',
+      description: 'IS-IS、OSPF、BGP、STP详解',
+      path: '/advanced-routing',
+      color: '#ec4899'
     },
     {
       icon: Brain,
@@ -102,6 +109,12 @@ export default function Home() {
           <div className="step-arrow">→</div>
           <div className="step">
             <div className="step-number">4</div>
+            <h3>高级路由</h3>
+            <p>学习OSPF、BGP、IS-IS等高级路由协议</p>
+          </div>
+          <div className="step-arrow">→</div>
+          <div className="step">
+            <div className="step-number">5</div>
             <h3>实践测试</h3>
             <p>通过测验巩固所学知识</p>
           </div>
