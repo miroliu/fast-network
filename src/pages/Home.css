@@ -15,13 +15,13 @@
 
 .hero {
   text-align: center;
-  padding: 3rem 0;
-  margin-bottom: 3rem;
+  padding: 1.5rem 0;
+  margin-bottom: 1.5rem;
 }
 
 .hero h1 {
-  font-size: 3rem;
-  margin-bottom: 1rem;
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
   background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -29,7 +29,7 @@
 }
 
 .hero-description {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   color: var(--text-light);
   max-width: 800px;
   margin: 0 auto;
@@ -37,15 +37,15 @@
 
 .features-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
-  margin-bottom: 4rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2rem;
 }
 
 .feature-card {
   background: var(--card-bg);
-  border-radius: 12px;
-  padding: 2rem;
+  border-radius: 10px;
+  padding: 1.5rem;
   text-decoration: none;
   color: inherit;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -81,15 +81,15 @@
 
 .learning-path {
   background: var(--card-bg);
-  border-radius: 12px;
-  padding: 3rem;
+  border-radius: 10px;
+  padding: 1.5rem;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .learning-path h2 {
   text-align: center;
-  font-size: 2rem;
-  margin-bottom: 2rem;
+  font-size: 1.75rem;
+  margin-bottom: 1.25rem;
   color: var(--text);
 }
 
@@ -105,7 +105,7 @@
   flex: 1;
   min-width: 200px;
   text-align: center;
-  padding: 1.5rem;
+  padding: 1rem;
 }
 
 .step-number {
