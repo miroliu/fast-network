@@ -4,36 +4,6 @@
   flex-direction: column;
 }
 
-.header {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-  color: white;
-  padding: 2rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.header-content {
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 0.5rem;
-}
-
-.logo h1 {
-  font-size: 2rem;
-  font-weight: 700;
-}
-
-.subtitle {
-  font-size: 1.1rem;
-  opacity: 0.9;
-  margin-left: 3rem;
-}
-
 .navbar {
   background: var(--card-bg);
   border-bottom: 2px solid var(--border);
@@ -85,19 +55,6 @@
 }
 
 @media (max-width: 768px) {
-  .header {
-    padding: 1.5rem;
-  }
-
-  .logo h1 {
-    font-size: 1.5rem;
-  }
-
-  .subtitle {
-    margin-left: 0;
-    font-size: 0.9rem;
-  }
-
   .main-content {
     padding: 1rem;
   }

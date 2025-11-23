@@ -22,16 +22,6 @@ export default function Layout({ children }: LayoutProps) {
 
   return (
     <div className="layout">
-      <header className="header">
-        <div className="header-content">
-          <div className="logo">
-            <Network size={28} />
-            <h1>网络学习平台</h1>
-          </div>
-          <p className="subtitle">从入门到精通</p>
-        </div>
-      </header>
-
       <nav className="navbar">
         {navItems.map((item) => {
           const Icon = item.icon
