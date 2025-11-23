@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react'
-import { motion } from 'framer-motion'
-import { Calculator, Lightbulb, Target, CheckCircle, XCircle } from 'lucide-react'
+import { useState, useEffect, useRef } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { Calculator, Lightbulb, Target, CheckCircle, XCircle, Copy, Check, Zap } from 'lucide-react'
 import './SubnetMask.css'
 
 interface SubnetInfo {
@@ -17,10 +17,13 @@ export default function SubnetMask() {
   const [ipAddress, setIpAddress] = useState('192.168.1.100')
   const [subnetMask, setSubnetMask] = useState('255.255.255.0')
   const [subnetInfo, setSubnetInfo] = useState<SubnetInfo | null>(null)
-  const [currentStep, setCurrentStep] = useState(0)
-  const [showBinary, setShowBinary] = useState(true)
+  const [showTutorial, setShowTutorial] = useState(false)
   const [practiceAnswer, setPracticeAnswer] = useState('')
   const [practiceResult, setPracticeResult] = useState<'correct' | 'wrong' | null>(null)
+  const [copiedField, setCopiedField] = useState<string | null>(null)
+  const [inputError, setInputError] = useState({ ip: false, mask: false })
+  const [animatedValue, setAnimatedValue] = useState(0)
+  const prevHostsRef = useRef(0)
 
   // 将IP地址转换为二进制
   const ipToBinary = (ip: string): string => {
@@ -96,9 +99,83 @@ export default function SubnetMask() {
     }
   }
 
+  // 验证IP地址格式
+  const validateIP = (ip: string): boolean => {
+    const parts = ip.split('.')
+    if (parts.length !== 4) return false
+    return parts.every(part => {
+      const num = parseInt(part)
+      return !isNaN(num) && num >= 0 && num <= 255
+    })
+  }
+
+  // 验证子网掩码格式
+  const validateMask = (mask: string): boolean => {
+    const parts = mask.split('.')
+    if (parts.length !== 4) return false
+    return parts.every(part => {
+      const num = parseInt(part)
+      return !isNaN(num) && num >= 0 && num <= 255
+    })
+  }
+
+  // 复制到剪贴板
+  const copyToClipboard = async (text: string, field: string) => {
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopiedField(field)
+      setTimeout(() => setCopiedField(null), 2000)
+    } catch (err) {
+      console.error('复制失败:', err)
+    }
+  }
+
+  // 数字动画
+  useEffect(() => {
+    if (subnetInfo) {
+      const target = subnetInfo.usableHosts
+      const start = prevHostsRef.current || 0
+      const duration = 600
+      const startTime = Date.now()
+
+      const animate = () => {
+        const now = Date.now()
+        const elapsed = now - startTime
+        const progress = Math.min(elapsed / duration, 1)
+        
+        // 使用缓动函数
+        const easeOut = 1 - Math.pow(1 - progress, 3)
+        const current = Math.floor(start + (target - start) * easeOut)
+        
+        setAnimatedValue(current)
+        
+        if (progress < 1) {
+          requestAnimationFrame(animate)
+        } else {
+          setAnimatedValue(target)
+          prevHostsRef.current = target
+        }
+      }
+
+      if (start !== target) {
+        requestAnimationFrame(animate)
+      } else {
+        setAnimatedValue(target)
+        prevHostsRef.current = target
+      }
+    } else {
+      setAnimatedValue(0)
+      prevHostsRef.current = 0
+    }
+  }, [subnetInfo?.usableHosts])
+
   useEffect(() => {
     const info = calculateSubnet(ipAddress, subnetMask)
     setSubnetInfo(info)
+    setInputError({
+      ip: ipAddress !== '' && !validateIP(ipAddress),
+      mask: subnetMask !== '' && !validateMask(subnetMask)
+    })
   }, [ipAddress, subnetMask])
 
   const tutorialSteps = [
@@ -167,241 +244,296 @@ export default function SubnetMask() {
   return (
     <div className="subnet-mask-page">
       <div className="page-header">
-        <h1>子网掩码教程</h1>
-        <p>用最简单的方式理解子网掩码，让网络划分变得清晰明了</p>
+        <h1>子网掩码计算器</h1>
+        <button 
+          className="tutorial-toggle"
+          onClick={() => setShowTutorial(!showTutorial)}
+        >
+          <Lightbulb size={18} />
+          {showTutorial ? '隐藏' : '显示'}快速教程
+        </button>
       </div>
 
-      {/* 教程步骤 */}
-      <div className="tutorial-section">
-        <div className="tutorial-nav">
-          {tutorialSteps.map((step, index) => (
-            <button
-              key={index}
-              className={`tutorial-nav-btn ${currentStep === index ? 'active' : ''}`}
-              onClick={() => setCurrentStep(index)}
-            >
-              {index + 1}
-            </button>
-          ))}
-        </div>
+      {/* 折叠式教程 */}
+      {showTutorial && (
         <motion.div
-          key={currentStep}
-          className="tutorial-card"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3 }}
+          className="tutorial-section"
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: 'auto' }}
+          exit={{ opacity: 0, height: 0 }}
         >
-          <div className="tutorial-icon">
-            <Lightbulb size={32} />
-          </div>
-          <h2>{tutorialSteps[currentStep].title}</h2>
-          <p className="tutorial-content">{tutorialSteps[currentStep].content}</p>
-          <div className="tutorial-example">
-            <strong>💡 例子：</strong>
-            <p>{tutorialSteps[currentStep].example}</p>
+          <div className="tutorial-grid">
+            {tutorialSteps.map((step, index) => (
+              <div key={index} className="tutorial-card-compact">
+                <div className="tutorial-number">{index + 1}</div>
+                <h3>{step.title}</h3>
+                <p>{step.content}</p>
+                <div className="tutorial-example-compact">
+                  <strong>💡</strong> {step.example}
+                </div>
+              </div>
+            ))}
           </div>
         </motion.div>
-      </div>
-
-      {/* 可视化展示 */}
-      <div className="visualization-section">
-        <h2>可视化理解</h2>
-        <div className="ip-visualization">
-          <div className="ip-input-group">
-            <label>IP地址：</label>
-            <input
-              type="text"
-              value={ipAddress}
-              onChange={(e) => setIpAddress(e.target.value)}
-              placeholder="192.168.1.100"
-              className="ip-input"
-            />
-          </div>
-          <div className="ip-input-group">
-            <label>子网掩码：</label>
-            <input
-              type="text"
-              value={subnetMask}
-              onChange={(e) => setSubnetMask(e.target.value)}
-              placeholder="255.255.255.0"
-              className="ip-input"
-            />
-          </div>
-          <button
-            className="toggle-btn"
-            onClick={() => setShowBinary(!showBinary)}
-          >
-            {showBinary ? '隐藏' : '显示'}二进制
-          </button>
-        </div>
-
-        {subnetInfo && (
-          <div className="binary-display">
-            <div className="binary-row">
-              <div className="binary-label">IP地址：</div>
-              <div className="binary-bits">
-                {ipAddress.split('.').map((octet, i) => (
-                  <div key={i} className="octet-group">
-                    <span className="octet-decimal">{octet}</span>
-                    {showBinary && (
-                      <span className="octet-binary">
-                        {parseInt(octet).toString(2).padStart(8, '0')}
-                      </span>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="binary-row">
-              <div className="binary-label">子网掩码：</div>
-              <div className="binary-bits">
-                {subnetMask.split('.').map((octet, i) => (
-                  <div key={i} className="octet-group">
-                    <span className="octet-decimal">{octet}</span>
-                    {showBinary && (
-                      <span className="octet-binary">
-                        {parseInt(octet).toString(2).padStart(8, '0')}
-                      </span>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="bit-separation">
-              <div className="network-bits">
-                <span className="bit-label">网络位 ({getNetworkBits(subnetMask)}位)</span>
-                <div className="bit-visual">
-                  {Array(getNetworkBits(subnetMask)).fill(0).map((_, i) => (
-                    <span key={i} className="bit-1">1</span>
-                  ))}
-                </div>
-              </div>
-              <div className="host-bits">
-                <span className="bit-label">主机位 ({getHostBits(subnetMask)}位)</span>
-                <div className="bit-visual">
-                  {Array(getHostBits(subnetMask)).fill(0).map((_, i) => (
-                    <span key={i} className="bit-0">0</span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* 计算器 */}
-      {subnetInfo && (
-        <div className="calculator-section">
-          <div className="section-header">
-            <Calculator size={24} />
-            <h2>子网计算器</h2>
-          </div>
-          <div className="calculator-grid">
-            <div className="calc-item">
-              <div className="calc-label">网络地址</div>
-              <div className="calc-value">{subnetInfo.networkAddress}</div>
-              <div className="calc-cidr">/{subnetInfo.cidr}</div>
-            </div>
-            <div className="calc-item">
-              <div className="calc-label">广播地址</div>
-              <div className="calc-value">{subnetInfo.broadcastAddress}</div>
-            </div>
-            <div className="calc-item">
-              <div className="calc-label">第一个可用主机</div>
-              <div className="calc-value">{subnetInfo.firstHost}</div>
-            </div>
-            <div className="calc-item">
-              <div className="calc-label">最后一个可用主机</div>
-              <div className="calc-value">{subnetInfo.lastHost}</div>
-            </div>
-            <div className="calc-item highlight">
-              <div className="calc-label">总地址数</div>
-              <div className="calc-value-large">{subnetInfo.totalHosts}</div>
-            </div>
-            <div className="calc-item highlight">
-              <div className="calc-label">可用主机数</div>
-              <div className="calc-value-large">{subnetInfo.usableHosts}</div>
-            </div>
-          </div>
-        </div>
       )}
 
-      {/* 练习区 */}
-      <div className="practice-section">
-        <div className="section-header">
-          <Target size={24} />
-          <h2>实战练习</h2>
-        </div>
-        <div className="practice-card">
-          <div className="practice-question">
-            <h3>题目 {currentPractice + 1}</h3>
-            <p>{practiceQuestions[currentPractice].question}</p>
-            <div className="practice-hint">
-              <strong>提示：</strong>
-              {practiceQuestions[currentPractice].hint}
+      {/* 主工作区 - 两栏布局 */}
+      <div className="main-workspace">
+        {/* 左侧：输入和可视化 */}
+        <div className="workspace-left">
+          <div className="input-section">
+            <div className="ip-input-group">
+              <label>IP地址</label>
+              <div className="input-wrapper">
+                <input
+                  type="text"
+                  value={ipAddress}
+                  onChange={(e) => setIpAddress(e.target.value)}
+                  placeholder="192.168.1.100"
+                  className={`ip-input ${inputError.ip ? 'error' : ''}`}
+                />
+                <button
+                  className="quick-fill-btn"
+                  onClick={() => setIpAddress('192.168.1.100')}
+                  title="快速填充"
+                >
+                  <Zap size={14} />
+                </button>
+              </div>
+              {inputError.ip && (
+                <motion.div
+                  className="error-message"
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                >
+                  请输入有效的IP地址
+                </motion.div>
+              )}
+            </div>
+            <div className="ip-input-group">
+              <label>子网掩码</label>
+              <div className="input-wrapper">
+                <input
+                  type="text"
+                  value={subnetMask}
+                  onChange={(e) => setSubnetMask(e.target.value)}
+                  placeholder="255.255.255.0"
+                  className={`ip-input ${inputError.mask ? 'error' : ''}`}
+                />
+                <button
+                  className="quick-fill-btn"
+                  onClick={() => setSubnetMask('255.255.255.0')}
+                  title="快速填充"
+                >
+                  <Zap size={14} />
+                </button>
+              </div>
+              {inputError.mask && (
+                <motion.div
+                  className="error-message"
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                >
+                  请输入有效的子网掩码
+                </motion.div>
+              )}
             </div>
           </div>
-          <div className="practice-input-group">
-            <input
-              type="text"
-              value={practiceAnswer}
-              onChange={(e) => setPracticeAnswer(e.target.value)}
-              placeholder="输入你的答案"
-              className="practice-input"
-              onKeyPress={(e) => e.key === 'Enter' && checkPractice()}
-            />
-            <button onClick={checkPractice} className="check-btn">
-              检查答案
-            </button>
-          </div>
-          {practiceResult && (
-            <motion.div
-              className={`practice-result ${practiceResult}`}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-            >
-              {practiceResult === 'correct' ? (
-                <>
-                  <CheckCircle size={24} />
-                  <span>回答正确！🎉</span>
-                </>
-              ) : (
-                <>
-                  <XCircle size={24} />
-                  <span>回答错误，再想想吧！💪</span>
-                </>
-              )}
-            </motion.div>
+
+          {subnetInfo && (
+            <>
+              <motion.div 
+                className="binary-display-compact"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3 }}
+              >
+                <div className="binary-row-compact">
+                  <span className="binary-label-compact">IP:</span>
+                  <div className="binary-bits-compact">
+                    {ipAddress.split('.').map((octet, i) => (
+                      <motion.span 
+                        key={i} 
+                        className="octet-compact"
+                        initial={{ scale: 0.8, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        transition={{ delay: i * 0.05, duration: 0.2 }}
+                      >
+                        <span className="octet-decimal">{octet}</span>
+                        <span className="octet-binary">
+                          {(parseInt(octet) || 0).toString(2).padStart(8, '0')}
+                        </span>
+                      </motion.span>
+                    ))}
+                  </div>
+                </div>
+                <div className="binary-row-compact">
+                  <span className="binary-label-compact">掩码:</span>
+                  <div className="binary-bits-compact">
+                    {subnetMask.split('.').map((octet, i) => (
+                      <motion.span 
+                        key={i} 
+                        className="octet-compact"
+                        initial={{ scale: 0.8, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        transition={{ delay: (i + 4) * 0.05, duration: 0.2 }}
+                      >
+                        <span className="octet-decimal">{octet}</span>
+                        <span className="octet-binary">
+                          {(parseInt(octet) || 0).toString(2).padStart(8, '0')}
+                        </span>
+                      </motion.span>
+                    ))}
+                  </div>
+                </div>
+                <motion.div 
+                  className="bit-separation-compact"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.3, duration: 0.3 }}
+                >
+                  <motion.span 
+                    className="bit-badge network"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    网络位 {getNetworkBits(subnetMask)}
+                  </motion.span>
+                  <motion.span 
+                    className="bit-badge host"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    主机位 {getHostBits(subnetMask)}
+                  </motion.span>
+                </motion.div>
+              </motion.div>
+
+              <div className="calculator-grid-compact">
+                <div 
+                  className="calc-item-compact"
+                  onClick={() => copyToClipboard(`${subnetInfo.networkAddress}/${subnetInfo.cidr}`, 'network')}
+                >
+                  <span className="calc-label-compact">网络地址</span>
+                  <div className="calc-value-with-copy">
+                    <span className="calc-value-compact">{subnetInfo.networkAddress}/{subnetInfo.cidr}</span>
+                    <button className="copy-btn" title="复制">
+                      {copiedField === 'network' ? <Check size={14} /> : <Copy size={14} />}
+                    </button>
+                  </div>
+                </div>
+                <div 
+                  className="calc-item-compact"
+                  onClick={() => copyToClipboard(subnetInfo.broadcastAddress, 'broadcast')}
+                >
+                  <span className="calc-label-compact">广播地址</span>
+                  <div className="calc-value-with-copy">
+                    <span className="calc-value-compact">{subnetInfo.broadcastAddress}</span>
+                    <button className="copy-btn" title="复制">
+                      {copiedField === 'broadcast' ? <Check size={14} /> : <Copy size={14} />}
+                    </button>
+                  </div>
+                </div>
+                <div 
+                  className="calc-item-compact"
+                  onClick={() => copyToClipboard(`${subnetInfo.firstHost} - ${subnetInfo.lastHost}`, 'range')}
+                >
+                  <span className="calc-label-compact">可用范围</span>
+                  <div className="calc-value-with-copy">
+                    <span className="calc-value-compact">{subnetInfo.firstHost} - {subnetInfo.lastHost}</span>
+                    <button className="copy-btn" title="复制">
+                      {copiedField === 'range' ? <Check size={14} /> : <Copy size={14} />}
+                    </button>
+                  </div>
+                </div>
+                <motion.div 
+                  className="calc-item-compact highlight"
+                  key={subnetInfo.usableHosts}
+                  initial={{ scale: 0.9, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <span className="calc-label-compact">可用主机</span>
+                  <span className="calc-value-compact large">
+                    {animatedValue.toLocaleString()}
+                  </span>
+                </motion.div>
+              </div>
+            </>
           )}
         </div>
-      </div>
 
-      {/* 常见子网掩码参考 */}
-      <div className="reference-section">
-        <h2>常见子网掩码参考</h2>
-        <div className="reference-table">
-          <div className="table-header">
-            <div>CIDR</div>
-            <div>子网掩码</div>
-            <div>可用主机数</div>
-            <div>适用场景</div>
-          </div>
-          {[
-            { cidr: '/24', mask: '255.255.255.0', hosts: 254, scene: '小型局域网' },
-            { cidr: '/25', mask: '255.255.255.128', hosts: 126, scene: '小型办公室' },
-            { cidr: '/26', mask: '255.255.255.192', hosts: 62, scene: '部门网络' },
-            { cidr: '/27', mask: '255.255.255.224', hosts: 30, scene: '小型团队' },
-            { cidr: '/28', mask: '255.255.255.240', hosts: 14, scene: '小型工作组' },
-            { cidr: '/16', mask: '255.255.0.0', hosts: 65534, scene: '大型企业网络' },
-            { cidr: '/8', mask: '255.0.0.0', hosts: 16777214, scene: '超大型网络' }
-          ].map((item, index) => (
-            <div key={index} className="table-row">
-              <div className="table-cell cidr">{item.cidr}</div>
-              <div className="table-cell mask">{item.mask}</div>
-              <div className="table-cell hosts">{item.hosts}</div>
-              <div className="table-cell scene">{item.scene}</div>
+        {/* 右侧：练习和参考 */}
+        <div className="workspace-right">
+          <div className="practice-section-compact">
+            <div className="section-title">
+              <Target size={18} />
+              <span>练习</span>
             </div>
-          ))}
+            <div className="practice-content">
+              <p className="practice-question-compact">{practiceQuestions[currentPractice].question}</p>
+              <div className="practice-input-group-compact">
+                <input
+                  type="text"
+                  value={practiceAnswer}
+                  onChange={(e) => setPracticeAnswer(e.target.value)}
+                  placeholder="输入答案"
+                  className="practice-input-compact"
+                  onKeyPress={(e) => e.key === 'Enter' && checkPractice()}
+                />
+                <button onClick={checkPractice} className="check-btn-compact">✓</button>
+              </div>
+              {practiceResult && (
+                <div className={`practice-result-compact ${practiceResult}`}>
+                  {practiceResult === 'correct' ? '✓ 正确' : '✗ 错误'}
+                </div>
+              )}
+              <div className="practice-hint-compact">
+                💡 {practiceQuestions[currentPractice].hint}
+              </div>
+            </div>
+          </div>
+
+          <div className="reference-section-compact">
+            <div className="section-title">
+              <span>常用参考</span>
+            </div>
+            <div className="reference-list">
+              {[
+                { cidr: '/24', mask: '255.255.255.0', hosts: 254 },
+                { cidr: '/25', mask: '255.255.255.128', hosts: 126 },
+                { cidr: '/26', mask: '255.255.255.192', hosts: 62 },
+                { cidr: '/27', mask: '255.255.255.224', hosts: 30 },
+                { cidr: '/28', mask: '255.255.255.240', hosts: 14 },
+                { cidr: '/16', mask: '255.255.0.0', hosts: '65K' },
+                { cidr: '/8', mask: '255.0.0.0', hosts: '16M' }
+              ].map((item, index) => (
+                <motion.div 
+                  key={index} 
+                  className="reference-item"
+                  onClick={() => {
+                    setSubnetMask(item.mask)
+                    // 添加点击反馈动画
+                  }}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 17 }}
+                >
+                  <span className="ref-cidr">{item.cidr}</span>
+                  <span className="ref-mask">{item.mask}</span>
+                  <span className="ref-hosts">{item.hosts}</span>
+                  <motion.span
+                    className="ref-indicator"
+                    initial={{ scale: 0 }}
+                    animate={{ scale: subnetMask === item.mask ? 1 : 0 }}
+                    transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                  >
+                    ✓
+                  </motion.span>
+                </motion.div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </div>
