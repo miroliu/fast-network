@@ -688,6 +688,7 @@ export default function SubnetMask() {
       {/* 动画演示区域 - 放在最底部 */}
       <motion.div 
         className="subnet-animation-demo"
+        key={`${ipAddress}-${subnetMask}`}
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3, duration: 0.5 }}
@@ -703,20 +704,23 @@ export default function SubnetMask() {
             <div className="animation-ip-section">
               <div className="animation-label">IP地址（完整地址）</div>
               <div className="animation-ip-display">
-                {ipAddress.split('.').map((octet, i) => (
-                  <motion.div
-                    key={i}
-                    className="animation-octet"
-                    initial={{ scale: 0.8, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ delay: i * 0.1, duration: 0.3 }}
-                  >
-                    <span className="octet-value">{octet}</span>
-                    <span className="octet-binary">
-                      {parseInt(octet).toString(2).padStart(8, '0')}
-                    </span>
-                  </motion.div>
-                ))}
+                {ipAddress.split('.').map((octet, i) => {
+                  const num = parseInt(octet) || 0
+                  return (
+                    <motion.div
+                      key={`ip-${i}-${num}`}
+                      className="animation-octet"
+                      initial={{ scale: 0.8, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ delay: i * 0.1, duration: 0.3 }}
+                    >
+                      <span className="octet-value">{octet}</span>
+                      <span className="octet-binary">
+                        {num.toString(2).padStart(8, '0')}
+                      </span>
+                    </motion.div>
+                  )
+                })}
               </div>
             </div>
 
@@ -724,20 +728,23 @@ export default function SubnetMask() {
             <div className="animation-mask-section">
               <div className="animation-label">子网掩码（划分尺子）</div>
               <div className="animation-mask-display">
-                {subnetMask.split('.').map((octet, i) => (
-                  <motion.div
-                    key={i}
-                    className="animation-octet"
-                    initial={{ scale: 0.8, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ delay: (i + 4) * 0.1, duration: 0.3 }}
-                  >
-                    <span className="octet-value">{octet}</span>
-                    <span className="octet-binary">
-                      {parseInt(octet).toString(2).padStart(8, '0')}
-                    </span>
-                  </motion.div>
-                ))}
+                {subnetMask.split('.').map((octet, i) => {
+                  const num = parseInt(octet) || 0
+                  return (
+                    <motion.div
+                      key={`mask-${i}-${num}`}
+                      className="animation-octet"
+                      initial={{ scale: 0.8, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ delay: (i + 4) * 0.1, duration: 0.3 }}
+                    >
+                      <span className="octet-value">{octet}</span>
+                      <span className="octet-binary">
+                        {num.toString(2).padStart(8, '0')}
+                      </span>
+                    </motion.div>
+                  )
+                })}
               </div>
             </div>
 
