@@ -241,6 +241,23 @@ export default function SubnetMask() {
     return 32 - getNetworkBits(mask)
   }
 
+  // 获取完整的32位二进制字符串
+  const getFullBinary = (ip: string): string => {
+    return ip.split('.').map(octet => {
+      const num = parseInt(octet) || 0
+      return num.toString(2).padStart(8, '0')
+    }).join('')
+  }
+
+  // 获取网络地址的二进制（通过AND运算）
+  const getNetworkBinary = (ip: string, mask: string): string => {
+    const ipBinary = getFullBinary(ip)
+    const maskBinary = getFullBinary(mask)
+    return ipBinary.split('').map((bit, i) => {
+      return (bit === '1' && maskBinary[i] === '1') ? '1' : '0'
+    }).join('')
+  }
+
   return (
     <div className="subnet-mask-page">
       <div className="page-header">
@@ -281,9 +298,33 @@ export default function SubnetMask() {
       <div className="main-workspace">
         {/* 左侧：输入和可视化 */}
         <div className="workspace-left">
+          {/* 快速说明卡片 */}
+          <motion.div 
+            className="quick-explanation"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <div className="explanation-icon">💡</div>
+            <div className="explanation-content">
+              <h4>子网掩码是什么？</h4>
+              <p>子网掩码就像一把"筛子"，用来区分IP地址中哪些位是<strong>网络地址</strong>（门牌号），哪些位是<strong>主机地址</strong>（房间号）。</p>
+              <div className="explanation-example">
+                <span className="example-label">例如：</span>
+                <span className="example-text">192.168.1.100 / 255.255.255.0</span>
+                <span className="example-breakdown">
+                  → 网络部分：192.168.1 | 主机部分：100
+                </span>
+              </div>
+            </div>
+          </motion.div>
+
           <div className="input-section">
             <div className="ip-input-group">
-              <label>IP地址</label>
+              <label>
+                IP地址
+                <span className="input-tooltip" title="例如：192.168.1.100，范围0-255">ℹ️</span>
+              </label>
               <div className="input-wrapper">
                 <input
                   type="text"
@@ -295,7 +336,7 @@ export default function SubnetMask() {
                 <button
                   className="quick-fill-btn"
                   onClick={() => setIpAddress('192.168.1.100')}
-                  title="快速填充"
+                  title="快速填充示例IP"
                 >
                   <Zap size={14} />
                 </button>
@@ -306,12 +347,15 @@ export default function SubnetMask() {
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                 >
-                  请输入有效的IP地址
+                  请输入有效的IP地址（格式：xxx.xxx.xxx.xxx，每段0-255）
                 </motion.div>
               )}
             </div>
             <div className="ip-input-group">
-              <label>子网掩码</label>
+              <label>
+                子网掩码
+                <span className="input-tooltip" title="用于区分网络位和主机位，例如：255.255.255.0">ℹ️</span>
+              </label>
               <div className="input-wrapper">
                 <input
                   type="text"
@@ -323,7 +367,7 @@ export default function SubnetMask() {
                 <button
                   className="quick-fill-btn"
                   onClick={() => setSubnetMask('255.255.255.0')}
-                  title="快速填充"
+                  title="快速填充常用掩码"
                 >
                   <Zap size={14} />
                 </button>
@@ -334,7 +378,18 @@ export default function SubnetMask() {
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                 >
-                  请输入有效的子网掩码
+                  请输入有效的子网掩码（格式：xxx.xxx.xxx.xxx，每段0-255）
+                </motion.div>
+              )}
+              {!inputError.mask && subnetMask && (
+                <motion.div
+                  className="input-hint"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                >
+                  💡 CIDR: /{subnetInfo?.cidr || getNetworkBits(subnetMask)} | 
+                  网络位: {getNetworkBits(subnetMask)} | 
+                  主机位: {getHostBits(subnetMask)}
                 </motion.div>
               )}
             </div>
@@ -342,71 +397,170 @@ export default function SubnetMask() {
 
           {subnetInfo && (
             <>
+              {/* 可视化二进制展示 */}
               <motion.div 
-                className="binary-display-compact"
+                className="binary-visualization"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="binary-row-compact">
-                  <span className="binary-label-compact">IP:</span>
-                  <div className="binary-bits-compact">
-                    {ipAddress.split('.').map((octet, i) => (
-                      <motion.span 
-                        key={i} 
-                        className="octet-compact"
-                        initial={{ scale: 0.8, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        transition={{ delay: i * 0.05, duration: 0.2 }}
-                      >
-                        <span className="octet-decimal">{octet}</span>
-                        <span className="octet-binary">
-                          {(parseInt(octet) || 0).toString(2).padStart(8, '0')}
-                        </span>
-                      </motion.span>
-                    ))}
+                <div className="visualization-header">
+                  <h3>🔍 二进制可视化</h3>
+                  <p className="visualization-hint">绿色=网络位，蓝色=主机位，点击查看计算过程</p>
+                </div>
+                
+                {/* 32位二进制展示 */}
+                <div className="full-binary-display">
+                  <div className="binary-line">
+                    <span className="line-label">IP地址:</span>
+                    <div className="bits-container">
+                      {getFullBinary(ipAddress).split('').map((bit, i) => {
+                        const isNetworkBit = i < getNetworkBits(subnetMask)
+                        return (
+                          <motion.span
+                            key={i}
+                            className={`bit-cell ${isNetworkBit ? 'network-bit' : 'host-bit'}`}
+                            initial={{ scale: 0, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            transition={{ delay: i * 0.01, duration: 0.1 }}
+                            whileHover={{ scale: 1.2, zIndex: 10 }}
+                            title={`位 ${i + 1}: ${bit} (${isNetworkBit ? '网络位' : '主机位'})`}
+                          >
+                            {bit}
+                          </motion.span>
+                        )
+                      })}
+                    </div>
+                  </div>
+                  
+                  <div className="binary-line">
+                    <span className="line-label">子网掩码:</span>
+                    <div className="bits-container">
+                      {getFullBinary(subnetMask).split('').map((bit, i) => {
+                        const isNetworkBit = i < getNetworkBits(subnetMask)
+                        return (
+                          <motion.span
+                            key={i}
+                            className={`bit-cell ${isNetworkBit ? 'network-bit' : 'host-bit'}`}
+                            initial={{ scale: 0, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            transition={{ delay: (i + 32) * 0.01, duration: 0.1 }}
+                            whileHover={{ scale: 1.2, zIndex: 10 }}
+                            title={`位 ${i + 1}: ${bit} (${isNetworkBit ? '网络位' : '主机位'})`}
+                          >
+                            {bit}
+                          </motion.span>
+                        )
+                      })}
+                    </div>
+                  </div>
+                  
+                  <div className="operation-symbol">AND (按位与)</div>
+                  
+                  <div className="binary-line result">
+                    <span className="line-label">网络地址:</span>
+                    <div className="bits-container">
+                      {getNetworkBinary(ipAddress, subnetMask).split('').map((bit, i) => {
+                        const isNetworkBit = i < getNetworkBits(subnetMask)
+                        return (
+                          <motion.span
+                            key={i}
+                            className={`bit-cell ${isNetworkBit ? 'network-bit' : 'host-bit'} result-bit`}
+                            initial={{ scale: 0, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            transition={{ delay: (i + 64) * 0.01, duration: 0.1 }}
+                            whileHover={{ scale: 1.2, zIndex: 10 }}
+                            title={`位 ${i + 1}: ${bit} (${isNetworkBit ? '网络位' : '主机位'})`}
+                          >
+                            {bit}
+                          </motion.span>
+                        )
+                      })}
+                    </div>
+                    <span className="result-decimal">{subnetInfo.networkAddress}</span>
                   </div>
                 </div>
-                <div className="binary-row-compact">
-                  <span className="binary-label-compact">掩码:</span>
-                  <div className="binary-bits-compact">
-                    {subnetMask.split('.').map((octet, i) => (
-                      <motion.span 
-                        key={i} 
-                        className="octet-compact"
-                        initial={{ scale: 0.8, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        transition={{ delay: (i + 4) * 0.05, duration: 0.2 }}
-                      >
-                        <span className="octet-decimal">{octet}</span>
-                        <span className="octet-binary">
-                          {(parseInt(octet) || 0).toString(2).padStart(8, '0')}
-                        </span>
-                      </motion.span>
-                    ))}
-                  </div>
-                </div>
+                
                 <motion.div 
                   className="bit-separation-compact"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  transition={{ delay: 0.3, duration: 0.3 }}
+                  transition={{ delay: 0.5, duration: 0.3 }}
                 >
                   <motion.span 
                     className="bit-badge network"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                   >
-                    网络位 {getNetworkBits(subnetMask)}
+                    🏠 网络位 {getNetworkBits(subnetMask)} 位
                   </motion.span>
                   <motion.span 
                     className="bit-badge host"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                   >
-                    主机位 {getHostBits(subnetMask)}
+                    💻 主机位 {getHostBits(subnetMask)} 位
                   </motion.span>
                 </motion.div>
+              </motion.div>
+
+              {/* 计算步骤说明 */}
+              <motion.div 
+                className="calculation-steps"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2, duration: 0.3 }}
+              >
+                <h3>📝 计算步骤</h3>
+                <div className="steps-list">
+                  <motion.div 
+                    className="step-item"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.3 }}
+                  >
+                    <span className="step-number">1</span>
+                    <div className="step-content">
+                      <strong>计算网络地址</strong>
+                      <p>IP地址 AND 子网掩码 = {subnetInfo.networkAddress}</p>
+                      <code className="step-code">
+                        {ipAddress} AND {subnetMask} = {subnetInfo.networkAddress}
+                      </code>
+                    </div>
+                  </motion.div>
+                  
+                  <motion.div 
+                    className="step-item"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.4 }}
+                  >
+                    <span className="step-number">2</span>
+                    <div className="step-content">
+                      <strong>计算广播地址</strong>
+                      <p>网络地址 OR 反掩码 = {subnetInfo.broadcastAddress}</p>
+                      <code className="step-code">
+                        主机位全部置为1
+                      </code>
+                    </div>
+                  </motion.div>
+                  
+                  <motion.div 
+                    className="step-item"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.5 }}
+                  >
+                    <span className="step-number">3</span>
+                    <div className="step-content">
+                      <strong>计算可用主机数</strong>
+                      <p>2^{getHostBits(subnetMask)} - 2 = {subnetInfo.usableHosts} 台</p>
+                      <code className="step-code">
+                        总地址数: 2^{getHostBits(subnetMask)} = {subnetInfo.totalHosts}，减去网络地址和广播地址
+                      </code>
+                    </div>
+                  </motion.div>
+                </div>
               </motion.div>
 
               <div className="calculator-grid-compact">
