@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Play, Pause, RotateCcw, Repeat } from 'lucide-react'
 import './PacketFlow.css'
@@ -23,12 +23,15 @@ export default function PacketFlow() {
   const [activeConnections, setActiveConnections] = useState<string[]>([])
   const [showEncapsulation, setShowEncapsulation] = useState(false)
 
-  const devices = [
-    { id: 'client1', name: '客户端A', x: 100, y: 200, type: 'client' },
-    { id: 'router1', name: '路由器1', x: 400, y: 200, type: 'router' },
-    { id: 'router2', name: '路由器2', x: 700, y: 200, type: 'router' },
-    { id: 'server1', name: '服务器B', x: 1000, y: 200, type: 'server' }
-  ]
+  const [containerWidth, setContainerWidth] = useState(800)
+  const containerRef = useRef<HTMLDivElement>(null)
+  
+  const devices = useMemo(() => [
+    { id: 'client1', name: '客户端A', x: containerWidth * 0.1, y: 200, type: 'client' },
+    { id: 'router1', name: '路由器1', x: containerWidth * 0.4, y: 200, type: 'router' },
+    { id: 'router2', name: '路由器2', x: containerWidth * 0.7, y: 200, type: 'router' },
+    { id: 'server1', name: '服务器B', x: containerWidth * 0.9, y: 200, type: 'server' }
+  ], [containerWidth])
 
   const layers = [
     { name: '应用层', y: 50 },
@@ -182,8 +185,27 @@ export default function PacketFlow() {
     const targetDevice = devices.find((d) => d.id === packet.target)!
     const totalDistance = targetDevice.x - sourceDevice.x
     const currentX = sourceDevice.x + (totalDistance * packet.progress) / 100
-    return { x: currentX, y: 200 }
+    // 确保数据包位置在容器内
+    const clampedX = Math.max(0, Math.min(currentX, containerWidth))
+    return { x: clampedX, y: 200 }
   }
+
+  useEffect(() => {
+    const updateContainerWidth = () => {
+      if (containerRef.current) {
+        const width = containerRef.current.clientWidth - 64 // 减去 padding (2rem * 2 = 64px)
+        setContainerWidth(Math.max(600, width))
+      }
+    }
+    
+    // 延迟一下确保 DOM 已渲染
+    const timer = setTimeout(updateContainerWidth, 100)
+    window.addEventListener('resize', updateContainerWidth)
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('resize', updateContainerWidth)
+    }
+  }, [])
 
   return (
     <div className="packet-flow-page">
@@ -212,7 +234,7 @@ export default function PacketFlow() {
       </div>
 
       <div className="flow-container">
-        <div className="network-diagram">
+        <div className="network-diagram" ref={containerRef}>
           <div className="devices">
             {devices.map((device) => {
               const isActive = packets.some(p => p.currentDevice === device.id)
@@ -251,7 +273,7 @@ export default function PacketFlow() {
             })}
           </div>
 
-          <svg className="connection-lines" viewBox="0 0 1200 400" preserveAspectRatio="none">
+          <svg className="connection-lines" viewBox={`0 0 ${containerWidth} 400`} preserveAspectRatio="none">
             <defs>
               <linearGradient id="pulseGradient" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.3">
@@ -266,19 +288,19 @@ export default function PacketFlow() {
               </linearGradient>
             </defs>
             <line 
-              x1="150" y1="200" x2="400" y2="200" 
+              x1={devices[0].x} y1="200" x2={devices[1].x} y2="200" 
               stroke={activeConnections.includes('client1-router1') ? "url(#pulseGradient)" : "#94a3b8"} 
               strokeWidth={activeConnections.includes('client1-router1') ? "4" : "2"}
               className="connection-line"
             />
             <line 
-              x1="450" y1="200" x2="700" y2="200" 
+              x1={devices[1].x} y1="200" x2={devices[2].x} y2="200" 
               stroke={activeConnections.includes('router1-router2') ? "url(#pulseGradient)" : "#94a3b8"} 
               strokeWidth={activeConnections.includes('router1-router2') ? "4" : "2"}
               className="connection-line"
             />
             <line 
-              x1="750" y1="200" x2="1000" y2="200" 
+              x1={devices[2].x} y1="200" x2={devices[3].x} y2="200" 
               stroke={activeConnections.includes('router2-server1') ? "url(#pulseGradient)" : "#94a3b8"} 
               strokeWidth={activeConnections.includes('router2-server1') ? "4" : "2"}
               className="connection-line"

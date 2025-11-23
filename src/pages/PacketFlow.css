@@ -48,11 +48,15 @@
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   position: relative;
   min-height: 400px;
+  overflow: hidden;
+  width: 100%;
 }
 
 .devices {
   position: relative;
   height: 400px;
+  width: 100%;
+  overflow: hidden;
 }
 
 .device {
