@@ -206,18 +206,39 @@
   border-radius: 6px;
   padding: 1rem;
   border-left: 4px solid var(--primary);
+  transition: all 0.3s ease;
+}
+
+.layer-item.active {
+  background: rgba(59, 130, 246, 0.1);
+  border-left-color: var(--primary);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2);
+  transform: translateX(4px);
 }
 
 .layer-name {
   font-weight: 600;
   color: var(--text);
   margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.layer-status {
+  font-size: 0.75rem;
+  color: var(--primary);
+  font-weight: 500;
+  padding: 0.25rem 0.5rem;
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 4px;
 }
 
 .layer-data {
   font-family: 'Courier New', monospace;
   font-size: 0.85rem;
   color: var(--text-light);
+  transition: opacity 0.3s ease;
 }
 
 .packet-details {

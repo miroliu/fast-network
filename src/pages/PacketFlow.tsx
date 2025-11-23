@@ -11,6 +11,8 @@ interface Packet {
   progress: number
   layer: number
   currentDevice?: string
+  stage: 'encapsulating' | 'transmitting' | 'decapsulating'
+  encapsulationLayer?: number // 0-4: 应用层到物理层
 }
 
 export default function PacketFlow() {
@@ -19,6 +21,7 @@ export default function PacketFlow() {
   const [packets, setPackets] = useState<Packet[]>([])
   const [selectedPacket, setSelectedPacket] = useState<Packet | null>(null)
   const [activeConnections, setActiveConnections] = useState<string[]>([])
+  const [showEncapsulation, setShowEncapsulation] = useState(false)
 
   const devices = [
     { id: 'client1', name: '客户端A', x: 100, y: 200, type: 'client' },
@@ -41,36 +44,89 @@ export default function PacketFlow() {
     const interval = setInterval(() => {
       setPackets((prev) => {
         const newPackets = prev.map((p) => {
-          const newProgress = Math.min(p.progress + 1.5, 100)
-          const segment = Math.floor(newProgress / 33.33)
-          let currentDevice = p.source
-          
-          if (segment >= 1) currentDevice = 'router1'
-          if (segment >= 2) currentDevice = 'router2'
-          if (newProgress >= 100) currentDevice = p.target
-
-          return {
-            ...p,
-            progress: newProgress,
-            currentDevice
+          // 封装阶段
+          if (p.stage === 'encapsulating') {
+            const newLayer = Math.min((p.encapsulationLayer || 0) + 0.2, 5)
+            if (newLayer >= 5) {
+              // 封装完成，开始传输
+              return {
+                ...p,
+                stage: 'transmitting',
+                progress: 0,
+                encapsulationLayer: 5
+              }
+            }
+            return {
+              ...p,
+              encapsulationLayer: newLayer
+            }
           }
+
+          // 传输阶段
+          if (p.stage === 'transmitting') {
+            const newProgress = Math.min(p.progress + 1.5, 100)
+            const segment = Math.floor(newProgress / 33.33)
+            let currentDevice = p.source
+            
+            if (segment >= 1) currentDevice = 'router1'
+            if (segment >= 2) currentDevice = 'router2'
+            if (newProgress >= 100) {
+              // 到达目标，开始解封装
+              return {
+                ...p,
+                progress: 100,
+                currentDevice: p.target,
+                stage: 'decapsulating',
+                encapsulationLayer: 4
+              }
+            }
+
+            return {
+              ...p,
+              progress: newProgress,
+              currentDevice
+            }
+          }
+
+          // 解封装阶段
+          if (p.stage === 'decapsulating') {
+            const newLayer = Math.max((p.encapsulationLayer || 4) - 0.2, -1)
+            if (newLayer < 0) {
+              // 解封装完成，移除数据包
+              return { ...p, encapsulationLayer: -1 }
+            }
+            return {
+              ...p,
+              encapsulationLayer: newLayer
+            }
+          }
+
+          return p
         })
 
         // 更新活跃连接
         const active: string[] = []
         newPackets.forEach((p) => {
-          if (p.currentDevice === 'router1' && p.progress < 66) {
-            active.push('client1-router1')
-          } else if (p.currentDevice === 'router2' && p.progress >= 33 && p.progress < 100) {
-            active.push('router1-router2')
-          } else if (p.progress >= 66) {
-            active.push('router2-server1')
+          if (p.stage === 'transmitting') {
+            if (p.currentDevice === 'router1' && p.progress < 66) {
+              active.push('client1-router1')
+            } else if (p.currentDevice === 'router2' && p.progress >= 33 && p.progress < 100) {
+              active.push('router1-router2')
+            } else if (p.progress >= 66 && p.progress < 100) {
+              active.push('router2-server1')
+            }
           }
         })
         setActiveConnections(active)
 
-        if (newPackets.some((p) => p.progress >= 100)) {
+        // 检查是否完成
+        const completedPackets = newPackets.filter((p) => 
+          p.stage === 'decapsulating' && (p.encapsulationLayer || 0) < 0
+        )
+        
+        if (completedPackets.length > 0) {
           setIsPlaying(false)
+          setShowEncapsulation(false)
           if (autoPlay) {
             setTimeout(() => {
               startFlow()
@@ -78,7 +134,9 @@ export default function PacketFlow() {
           }
         }
 
-        return newPackets.filter((p) => p.progress < 100)
+        return newPackets.filter((p) => 
+          !(p.stage === 'decapsulating' && (p.encapsulationLayer || 0) < 0)
+        )
       })
     }, 30)
 
@@ -96,9 +154,12 @@ export default function PacketFlow() {
       data: randomData,
       progress: 0,
       layer: 0,
-      currentDevice: 'client1'
+      currentDevice: 'client1',
+      stage: 'encapsulating',
+      encapsulationLayer: 0
     }
     setPackets((prev) => [...prev, newPacket])
+    setShowEncapsulation(true)
     setIsPlaying(true)
   }
 
@@ -113,6 +174,7 @@ export default function PacketFlow() {
     setAutoPlay(false)
     setSelectedPacket(null)
     setActiveConnections([])
+    setShowEncapsulation(false)
   }
 
   const getPacketPosition = (packet: Packet) => {
@@ -266,18 +328,61 @@ export default function PacketFlow() {
         </div>
 
         <div className="layer-stack">
-          <h3>数据封装过程</h3>
+          <h3>
+            {packets.some(p => p.stage === 'decapsulating') 
+              ? '数据解封装过程' 
+              : showEncapsulation 
+                ? '数据封装过程' 
+                : '数据封装过程'}
+          </h3>
           <div className="layers">
-            {layers.map((layer, idx) => (
-              <div key={idx} className="layer-item">
-                <div className="layer-name">{layer.name}</div>
+            {layers.map((layer, idx) => {
+              const layerIndex = showEncapsulation ? idx : layers.length - 1 - idx
+              const isEncapsulating = showEncapsulation && packets.some(p => 
+                p.stage === 'encapsulating' && (p.encapsulationLayer || 0) > layerIndex
+              )
+              const isDecapsulating = packets.some(p => 
+                p.stage === 'decapsulating' && (p.encapsulationLayer || 0) >= layerIndex
+              )
+              const isActive = isEncapsulating || isDecapsulating
+              
+              return (
+              <motion.div 
+                key={idx} 
+                className={`layer-item ${isActive ? 'active' : ''}`}
+                animate={{
+                  backgroundColor: isActive ? 'rgba(59, 130, 246, 0.1)' : 'transparent',
+                  borderColor: isActive ? '#3b82f6' : '#e2e8f0'
+                }}
+                transition={{ duration: 0.3 }}
+              >
+                <div className="layer-name">
+                  {layer.name}
+                  {isActive && (
+                    <motion.span
+                      className="layer-status"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                    >
+                      {showEncapsulation ? '✓ 已封装' : '正在解封装...'}
+                    </motion.span>
+                  )}
+                </div>
                 <div className="layer-data">
                   {idx === 0 && '应用数据'}
-                  {idx > 0 && idx < layers.length - 1 && '数据 + 头部'}
+                  {idx > 0 && idx < layers.length - 1 && (
+                    <motion.span
+                      animate={{ 
+                        opacity: isActive ? 1 : 0.5 
+                      }}
+                    >
+                      数据 + {isActive ? '头部' : '头部(待添加)'}
+                    </motion.span>
+                  )}
                   {idx === layers.length - 1 && '比特流'}
                 </div>
-              </div>
-            ))}
+              </motion.div>
+            )})}
           </div>
         </div>
       </div>

@@ -21,8 +21,12 @@ export default function NetworkTopology() {
   const [selectedTopology, setSelectedTopology] = useState<'star' | 'bus' | 'ring' | 'mesh'>('star')
   const [nodes, setNodes] = useState<Node[]>([])
   const [links, setLinks] = useState<Link[]>([])
-  const [dataPackets, setDataPackets] = useState<Array<{id: number, progress: number, linkIndex: number}>>([])
+  const [dataPackets, setDataPackets] = useState<Array<{id: number, progress: number, linkIndex: number, stage: 'encapsulating' | 'transmitting' | 'decapsulating'}>>([])
   const [isAnimating, setIsAnimating] = useState(false)
+  const [encapsulationStage, setEncapsulationStage] = useState<number>(0) // 0-4: 应用层到物理层
+  const [showEncapsulation, setShowEncapsulation] = useState(false)
+  const [decapsulationStage, setDecapsulationStage] = useState<number>(0) // 0-4: 物理层到应用层
+  const [showDecapsulation, setShowDecapsulation] = useState(false)
 
   const topologies = {
     star: {
@@ -105,32 +109,96 @@ export default function NetworkTopology() {
     setLinks(topology.links)
     setDataPackets([])
     setIsAnimating(false)
+    setShowEncapsulation(false)
+    setShowDecapsulation(false)
+    setEncapsulationStage(0)
+    setDecapsulationStage(0)
   }, [selectedTopology])
 
   const startDataFlow = () => {
     setIsAnimating(true)
-    const topology = topologies[selectedTopology]
-    const currentLinks = topology.links
-    const packetId = Date.now()
-    setDataPackets([{ id: packetId, progress: 0, linkIndex: 0 }])
+    setShowEncapsulation(true)
+    setEncapsulationStage(0)
     
-    const interval = setInterval(() => {
-      setDataPackets((prev) => {
-        return prev.map((p) => {
-          const newProgress = p.progress + 2
-          if (newProgress >= 100 && p.linkIndex < currentLinks.length - 1) {
-            return { ...p, progress: 0, linkIndex: p.linkIndex + 1 }
-          }
-          return { ...p, progress: Math.min(newProgress, 100) }
-        }).filter((p) => !(p.progress >= 100 && p.linkIndex >= currentLinks.length - 1))
-      })
-    }, 30)
+    // 第一步：数据封装过程（从应用层到物理层）
+    const encapsulationSteps = [
+      { name: '应用层', delay: 0 },
+      { name: '传输层', delay: 800 },
+      { name: '网络层', delay: 1600 },
+      { name: '数据链路层', delay: 2400 },
+      { name: '物理层', delay: 3200 }
+    ]
 
-    setTimeout(() => {
-      clearInterval(interval)
-      setIsAnimating(false)
-      setDataPackets([])
-    }, 5000)
+    encapsulationSteps.forEach((step, index) => {
+      setTimeout(() => {
+        setEncapsulationStage(index + 1)
+        if (index === encapsulationSteps.length - 1) {
+          // 封装完成，开始传输
+          setTimeout(() => {
+            setShowEncapsulation(false)
+            const topology = topologies[selectedTopology]
+            const currentLinks = topology.links
+            const packetId = Date.now()
+            setDataPackets([{ id: packetId, progress: 0, linkIndex: 0, stage: 'transmitting' }])
+            
+            const interval = setInterval(() => {
+              setDataPackets((prev) => {
+                return prev.map((p) => {
+                  const newProgress = p.progress + 2
+                  if (newProgress >= 100 && p.linkIndex < currentLinks.length - 1) {
+                    return { ...p, progress: 0, linkIndex: p.linkIndex + 1, stage: 'transmitting' }
+                  }
+                  return { ...p, progress: Math.min(newProgress, 100), stage: p.stage }
+                }).filter((p) => {
+                  // 如果到达最后一个节点，开始解封装
+                  if (p.progress >= 100 && p.linkIndex >= currentLinks.length - 1 && p.stage === 'transmitting') {
+                    // 开始解封装过程
+                    setDataPackets((prev) => prev.map(pp => 
+                      pp.id === p.id ? { ...pp, stage: 'decapsulating' } : pp
+                    ))
+                    setShowDecapsulation(true)
+                    setDecapsulationStage(5)
+                    
+                    // 解封装动画（从物理层到应用层）
+                    const decapsulationSteps = [
+                      { name: '物理层', delay: 0 },
+                      { name: '数据链路层', delay: 500 },
+                      { name: '网络层', delay: 1000 },
+                      { name: '传输层', delay: 1500 },
+                      { name: '应用层', delay: 2000 }
+                    ]
+                    
+                    decapsulationSteps.forEach((step, index) => {
+                      setTimeout(() => {
+                        setDecapsulationStage(4 - index)
+                        if (index === decapsulationSteps.length - 1) {
+                          setTimeout(() => {
+                            setDataPackets((prev) => prev.filter(pp => pp.id !== p.id))
+                            setShowDecapsulation(false)
+                            setDecapsulationStage(0)
+                            setIsAnimating(false)
+                          }, 500)
+                        }
+                      }, step.delay)
+                    })
+                    return true // 保留用于解封装
+                  }
+                  return true
+                })
+              })
+            }, 30)
+
+            setTimeout(() => {
+              clearInterval(interval)
+              setIsAnimating(false)
+              setDataPackets([])
+              setShowEncapsulation(false)
+              setEncapsulationStage(0)
+            }, 8000)
+          }, 500)
+        }
+      }, step.delay)
+    })
   }
 
   useEffect(() => {
@@ -303,6 +371,75 @@ export default function NetworkTopology() {
         <div className="topology-info">
           <h2>{topologies[selectedTopology].name}</h2>
           <p>{topologies[selectedTopology].description}</p>
+          
+          {/* 数据封装过程显示 */}
+          {showEncapsulation && (
+            <motion.div 
+              className="encapsulation-process"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+            >
+              <h3>数据封装过程</h3>
+              <div className="encapsulation-layers">
+                {['应用层', '传输层', '网络层', '数据链路层', '物理层'].map((layer, index) => (
+                  <motion.div
+                    key={index}
+                    className={`encapsulation-layer ${encapsulationStage > index ? 'active' : ''}`}
+                    initial={{ opacity: 0.5 }}
+                    animate={{ 
+                      opacity: encapsulationStage > index ? 1 : 0.5,
+                      scale: encapsulationStage === index + 1 ? 1.05 : 1
+                    }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <div className="layer-indicator">
+                      {encapsulationStage > index ? '✓' : index + 1}
+                    </div>
+                    <div className="layer-name">{layer}</div>
+                    {encapsulationStage > index && (
+                      <motion.div
+                        className="layer-header"
+                        initial={{ width: 0 }}
+                        animate={{ width: '100%' }}
+                        transition={{ duration: 0.5 }}
+                      >
+                        添加头部
+                      </motion.div>
+                    )}
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          )}
+
+          {showDecapsulation && (
+            <motion.div 
+              className="encapsulation-process"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+            >
+              <h3>数据解封装过程</h3>
+              <div className="encapsulation-layers">
+                {['物理层', '数据链路层', '网络层', '传输层', '应用层'].map((layer, index) => (
+                  <motion.div
+                    key={index}
+                    className={`encapsulation-layer decapsulating ${decapsulationStage <= index ? 'active' : ''}`}
+                    initial={{ opacity: 1 }}
+                    animate={{ 
+                      opacity: decapsulationStage <= index ? 0.5 : 1,
+                      scale: decapsulationStage === index ? 1.05 : 1
+                    }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <div className="layer-indicator">
+                      {decapsulationStage <= index ? '✓' : '移除'}
+                    </div>
+                    <div className="layer-name">{layer}</div>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          )}
           
           <div className="topology-features">
             <h3>特点</h3>
