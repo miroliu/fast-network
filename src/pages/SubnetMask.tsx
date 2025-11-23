@@ -694,67 +694,145 @@ export default function SubnetMask() {
         transition={{ delay: 0.3, duration: 0.5 }}
       >
         <div className="animation-demo-header">
-          <h2>🎬 子网掩码动画演示</h2>
-          <p>通过动画直观理解子网掩码如何划分IP地址</p>
+          <h2>🎬 生动动画演示：子网掩码就像门牌号系统</h2>
+          <p>用生活中的例子，直观理解子网掩码如何划分IP地址</p>
         </div>
         
         <div className="animation-demo-content">
+          {/* 生活类比说明 */}
+          <motion.div 
+            className="analogy-intro"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.5, duration: 0.5 }}
+          >
+            <div className="analogy-card">
+              <div className="analogy-icon">🏠</div>
+              <div className="analogy-content">
+                <h3>生活中的类比</h3>
+                <p>想象你要寄一封信：</p>
+                <div className="analogy-example">
+                  <div className="analogy-item">
+                    <span className="analogy-label">完整地址：</span>
+                    <span className="analogy-value">北京市-朝阳区-建国路-88号</span>
+                  </div>
+                  <div className="analogy-item">
+                    <span className="analogy-label">IP地址：</span>
+                    <span className="analogy-value">{ipAddress}</span>
+                  </div>
+                  <div className="analogy-item">
+                    <span className="analogy-label">子网掩码：</span>
+                    <span className="analogy-value">就像一把"遮罩"，遮住门牌号，只显示街道</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
           <div className="animation-visualization">
-            {/* IP地址展示 */}
+            {/* IP地址展示 - 完整地址 */}
             <div className="animation-ip-section">
-              <div className="animation-label">IP地址（完整地址）</div>
+              <div className="animation-label">
+                <span className="label-icon">📍</span>
+                <span>IP地址 = 完整地址（省-市-区-街道-门牌号）</span>
+              </div>
               <div className="animation-ip-display">
                 {ipAddress.split('.').map((octet, i) => {
                   const num = parseInt(octet) || 0
+                  const addressLabels = ['省', '市', '区', '门牌号']
                   return (
                     <motion.div
                       key={`ip-${i}-${num}`}
-                      className="animation-octet"
-                      initial={{ scale: 0.8, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      transition={{ delay: i * 0.1, duration: 0.3 }}
+                      className="animation-octet ip-octet"
+                      initial={{ scale: 0.8, opacity: 0, y: -20 }}
+                      animate={{ scale: 1, opacity: 1, y: 0 }}
+                      transition={{ delay: i * 0.15, duration: 0.4, type: "spring" }}
+                      whileHover={{ scale: 1.05, y: -5 }}
                     >
+                      <div className="octet-header">
+                        <span className="octet-address-label">{addressLabels[i]}</span>
+                      </div>
                       <span className="octet-value">{octet}</span>
-                      <span className="octet-binary">
-                        {num.toString(2).padStart(8, '0')}
-                      </span>
+                      <div className="octet-binary-container">
+                        {num.toString(2).padStart(8, '0').split('').map((bit, bitIdx) => (
+                          <motion.span
+                            key={bitIdx}
+                            className={`binary-bit bit-${bit}`}
+                            initial={{ opacity: 0.3 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: i * 0.15 + bitIdx * 0.02, duration: 0.2 }}
+                          >
+                            {bit}
+                          </motion.span>
+                        ))}
+                      </div>
                     </motion.div>
                   )
                 })}
               </div>
             </div>
 
-            {/* 子网掩码展示 */}
+            {/* 子网掩码展示 - 遮罩效果 */}
             <div className="animation-mask-section">
-              <div className="animation-label">子网掩码（划分尺子）</div>
+              <div className="animation-label">
+                <span className="label-icon">🎭</span>
+                <span>子网掩码 = 遮罩（遮住门牌号，保留街道信息）</span>
+              </div>
               <div className="animation-mask-display">
                 {subnetMask.split('.').map((octet, i) => {
                   const num = parseInt(octet) || 0
+                  const maskBinary = num.toString(2).padStart(8, '0')
+                  const isFullMask = num === 255
                   return (
                     <motion.div
                       key={`mask-${i}-${num}`}
-                      className="animation-octet"
-                      initial={{ scale: 0.8, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      transition={{ delay: (i + 4) * 0.1, duration: 0.3 }}
+                      className={`animation-octet mask-octet ${isFullMask ? 'full-mask' : 'partial-mask'}`}
+                      initial={{ scale: 0.8, opacity: 0, x: -20 }}
+                      animate={{ scale: 1, opacity: 1, x: 0 }}
+                      transition={{ delay: (i + 4) * 0.15, duration: 0.4, type: "spring" }}
+                      whileHover={{ scale: 1.05, x: 5 }}
                     >
+                      <div className="octet-header">
+                        <span className="octet-mask-label">
+                          {isFullMask ? '✅ 保留' : '❌ 遮住'}
+                        </span>
+                      </div>
                       <span className="octet-value">{octet}</span>
-                      <span className="octet-binary">
-                        {num.toString(2).padStart(8, '0')}
-                      </span>
+                      <div className="octet-binary-container">
+                        {maskBinary.split('').map((bit, bitIdx) => (
+                          <motion.span
+                            key={bitIdx}
+                            className={`binary-bit mask-bit bit-${bit} ${bit === '1' ? 'keep' : 'hide'}`}
+                            initial={{ opacity: 0.3 }}
+                            animate={{ 
+                              opacity: bit === '1' ? 1 : 0.5,
+                              scale: bit === '1' ? [1, 1.2, 1] : 1
+                            }}
+                            transition={{ 
+                              delay: (i + 4) * 0.15 + bitIdx * 0.02,
+                              duration: bit === '1' ? 0.3 : 0.2,
+                              repeat: bit === '1' ? Infinity : 0,
+                              repeatDelay: 1.5
+                            }}
+                          >
+                            {bit}
+                          </motion.span>
+                        ))}
+                      </div>
                     </motion.div>
                   )
                 })}
               </div>
             </div>
 
-            {/* AND运算动画 */}
+            {/* AND运算动画 - 生动的遮罩过程 */}
             <div className="animation-operation">
               <motion.div
                 className="operation-symbol-animated"
                 animate={{ 
-                  scale: [1, 1.2, 1],
-                  opacity: [0.5, 1, 0.5]
+                  scale: [1, 1.3, 1],
+                  rotate: [0, 5, -5, 0],
+                  opacity: [0.6, 1, 0.6]
                 }}
                 transition={{ 
                   duration: 2,
@@ -762,37 +840,80 @@ export default function SubnetMask() {
                   ease: "easeInOut"
                 }}
               >
-                🔀 AND 运算
+                <span className="operation-icon">🎯</span>
+                <span className="operation-text">AND 运算 = 应用遮罩</span>
+                <motion.span
+                  className="operation-arrow"
+                  animate={{ x: [0, 10, 0] }}
+                  transition={{ duration: 1, repeat: Infinity }}
+                >
+                  →
+                </motion.span>
               </motion.div>
             </div>
 
-            {/* 结果展示 */}
+            {/* 结果展示 - 网络地址 */}
             {subnetInfo && (
               <div className="animation-result-section">
-                <div className="animation-label">网络地址（街道名）</div>
+                <div className="animation-label">
+                  <span className="label-icon">🏘️</span>
+                  <span>网络地址 = 街道地址（同一街道的所有房子共享这个地址）</span>
+                </div>
                 <div className="animation-result-display">
                   {subnetInfo.networkAddress.split('.').map((octet, i) => {
                     const ipOctet = parseInt(ipAddress.split('.')[i])
                     const maskOctet = parseInt(subnetMask.split('.')[i])
                     const networkOctet = parseInt(octet)
                     const isNetworkPart = maskOctet === 255
+                    const networkBinary = networkOctet.toString(2).padStart(8, '0')
                     
                     return (
                       <motion.div
                         key={i}
-                        className={`animation-octet result ${isNetworkPart ? 'network-part' : 'host-part'}`}
-                        initial={{ scale: 0.8, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        transition={{ delay: (i + 8) * 0.1, duration: 0.3 }}
-                        whileHover={{ scale: 1.1 }}
+                        className={`animation-octet result-octet ${isNetworkPart ? 'network-part' : 'host-part'}`}
+                        initial={{ scale: 0.8, opacity: 0, y: 20 }}
+                        animate={{ scale: 1, opacity: 1, y: 0 }}
+                        transition={{ delay: (i + 8) * 0.15, duration: 0.4, type: "spring" }}
+                        whileHover={{ scale: 1.1, y: -5 }}
                       >
+                        <div className="octet-header">
+                          <span className="octet-result-label">
+                            {isNetworkPart ? '🏠 街道（网络）' : '🚪 门牌（主机）'}
+                          </span>
+                        </div>
                         <span className="octet-value">{octet}</span>
-                        <span className="octet-binary">
-                          {networkOctet.toString(2).padStart(8, '0')}
-                        </span>
-                        <span className="octet-label">
-                          {isNetworkPart ? '🏠 网络' : '💻 主机'}
-                        </span>
+                        <div className="octet-binary-container">
+                          {networkBinary.split('').map((bit, bitIdx) => {
+                            const ipBit = parseInt(ipAddress.split('.')[i]).toString(2).padStart(8, '0')[bitIdx]
+                            const maskBit = maskOctet.toString(2).padStart(8, '0')[bitIdx]
+                            const isKept = maskBit === '1'
+                            
+                            return (
+                              <motion.span
+                                key={bitIdx}
+                                className={`binary-bit result-bit bit-${bit} ${isKept ? 'kept' : 'hidden'}`}
+                                initial={{ opacity: 0, scale: 0 }}
+                                animate={{ opacity: isKept ? 1 : 0.3, scale: 1 }}
+                                transition={{ 
+                                  delay: (i + 8) * 0.15 + bitIdx * 0.03,
+                                  duration: 0.3
+                                }}
+                              >
+                                {bit}
+                              </motion.span>
+                            )
+                          })}
+                        </div>
+                        <motion.div
+                          className="octet-explanation"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{ delay: (i + 8) * 0.15 + 0.5 }}
+                        >
+                          {isNetworkPart 
+                            ? '✅ 这部分被保留，用来标识网络'
+                            : '❌ 这部分被遮住，用来标识具体设备'}
+                        </motion.div>
                       </motion.div>
                     )
                   })}
@@ -800,24 +921,77 @@ export default function SubnetMask() {
               </div>
             )}
 
-            {/* 说明文字 */}
+            {/* 生动的说明卡片 */}
             <div className="animation-explanation">
               <motion.div
                 className="explanation-card"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1, duration: 0.5 }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1.2, duration: 0.5 }}
               >
-                <h3>💡 工作原理</h3>
-                <p>子网掩码就像一把<strong>"尺子"</strong>，用来划分IP地址：</p>
-                <ul>
-                  <li><strong>🟢 绿色部分（网络）</strong>：同一网络的设备可以互相通信，就像同一街道的房子</li>
-                  <li><strong>🔵 蓝色部分（主机）</strong>：具体是哪台设备，就像门牌号</li>
-                </ul>
-                <div className="example-box">
-                  <strong>📌 例子：</strong>192.168.1.100 / 255.255.255.0<br/>
-                  <span className="network-highlight">192.168.1</span> 是街道（网络部分）<br/>
-                  <span className="host-highlight">100</span> 是门牌号（主机部分）
+                <h3>💡 工作原理（用生活例子理解）</h3>
+                <div className="explanation-content">
+                  <div className="explanation-item">
+                    <div className="explanation-icon">🏠</div>
+                    <div className="explanation-text">
+                      <strong>IP地址 = 完整地址</strong><br/>
+                      就像：<span className="highlight">北京市-朝阳区-建国路-88号</span><br/>
+                      包含所有信息：省、市、区、街道、门牌号
+                    </div>
+                  </div>
+                  <div className="explanation-item">
+                    <div className="explanation-icon">🎭</div>
+                    <div className="explanation-text">
+                      <strong>子网掩码 = 遮罩工具</strong><br/>
+                      就像：<span className="highlight">用纸遮住门牌号，只显示街道</span><br/>
+                      255 = 保留这部分，0 = 遮住这部分
+                    </div>
+                  </div>
+                  <div className="explanation-item">
+                    <div className="explanation-icon">🏘️</div>
+                    <div className="explanation-text">
+                      <strong>网络地址 = 街道地址</strong><br/>
+                      就像：<span className="highlight">北京市-朝阳区-建国路</span><br/>
+                      同一街道的所有房子（设备）共享这个地址
+                    </div>
+                  </div>
+                  <div className="explanation-item">
+                    <div className="explanation-icon">🚪</div>
+                    <div className="explanation-text">
+                      <strong>主机部分 = 门牌号</strong><br/>
+                      就像：<span className="highlight">88号</span><br/>
+                      每栋房子（设备）有独特的门牌号
+                    </div>
+                  </div>
+                </div>
+                <div className="example-box-vivid">
+                  <div className="example-header">📌 实际例子</div>
+                  <div className="example-content">
+                    <div className="example-line">
+                      <span className="example-label">IP地址：</span>
+                      <span className="example-value">{ipAddress}</span>
+                      <span className="example-note">（完整地址）</span>
+                    </div>
+                    <div className="example-line">
+                      <span className="example-label">子网掩码：</span>
+                      <span className="example-value">{subnetMask}</span>
+                      <span className="example-note">（遮住最后一段）</span>
+                    </div>
+                    <div className="example-line result-line">
+                      <span className="example-label">网络地址：</span>
+                      <span className="example-value network-highlight">
+                        {subnetInfo?.networkAddress.split('.').slice(0, 3).join('.')}
+                      </span>
+                      <span className="example-note">（街道地址）</span>
+                    </div>
+                    <div className="example-line result-line">
+                      <span className="example-label">主机部分：</span>
+                      <span className="example-value host-highlight">
+                        {subnetInfo?.networkAddress.split('.')[3]}
+                      </span>
+                      <span className="example-note">（门牌号）</span>
+                    </div>
+                  </div>
                 </div>
               </motion.div>
             </div>
