@@ -1,43 +1,147 @@
 import { Link, useLocation } from 'react-router-dom'
-import { Network, BookOpen, Brain, BarChart3, Calculator, Route } from 'lucide-react'
+import { Network, BookOpen, Brain, BarChart3, Calculator, Route, ChevronDown } from 'lucide-react'
+import { useState, useRef, useEffect } from 'react'
 import './Layout.css'
 
 interface LayoutProps {
   children: React.ReactNode
 }
 
+interface MenuItem {
+  path: string
+  label: string
+  icon: any
+}
+
+interface MenuGroup {
+  label: string
+  items: MenuItem[]
+}
+
 export default function Layout({ children }: LayoutProps) {
   const location = useLocation()
+  const [expandedGroups, setExpandedGroups] = useState<string | null>(null)
+  const menuRefs = useRef<{ [key: string]: HTMLDivElement | null }>({})
 
-  const navItems = [
-    { path: '/', label: '首页', icon: Network },
-    { path: '/osi-model', label: 'OSI模型', icon: BookOpen },
-    { path: '/tcp-ip', label: 'TCP/IP', icon: BookOpen },
-    { path: '/topology', label: '网络拓扑', icon: BarChart3 },
-    { path: '/packet-flow', label: '数据包流动', icon: BarChart3 },
-    { path: '/protocols', label: '网络协议', icon: BookOpen },
-    { path: '/subnet-mask', label: '子网掩码', icon: Calculator },
-    { path: '/advanced-routing', label: '高级路由', icon: Route },
-    { path: '/quiz', label: '知识测验', icon: Brain },
+  const menuGroups: MenuGroup[] = [
+    {
+      label: '基础',
+      items: [
+        { path: '/osi-model', label: 'OSI模型', icon: BookOpen },
+        { path: '/tcp-ip', label: 'TCP/IP', icon: BookOpen },
+        { path: '/topology', label: '网络拓扑', icon: BarChart3 },
+        { path: '/packet-flow', label: '数据包流动', icon: BarChart3 },
+      ]
+    },
+    {
+      label: '中级',
+      items: [
+        { path: '/protocols', label: '网络协议', icon: BookOpen },
+        { path: '/subnet-mask', label: '子网掩码', icon: Calculator },
+      ]
+    },
+    {
+      label: '高级',
+      items: [
+        { path: '/advanced-routing', label: '高级路由', icon: Route },
+      ]
+    }
   ]
+
+  const toggleGroup = (groupLabel: string) => {
+    setExpandedGroups(prev => prev === groupLabel ? null : groupLabel)
+  }
+
+  const isGroupExpanded = (groupLabel: string) => {
+    return expandedGroups === groupLabel
+  }
+
+  const isActive = (path: string) => {
+    return location.pathname === path
+  }
+
+  const isAnyChildActive = (items: MenuItem[]) => {
+    return items.some(item => isActive(item.path))
+  }
+
+  // 点击外部关闭下拉菜单
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (expandedGroups) {
+        const menuElement = menuRefs.current[expandedGroups]
+        if (menuElement && !menuElement.contains(event.target as Node)) {
+          setExpandedGroups(null)
+        }
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [expandedGroups])
 
   return (
     <div className="layout">
       <nav className="navbar">
-        {navItems.map((item) => {
-          const Icon = item.icon
-          const isActive = location.pathname === item.path
-          return (
-            <Link
-              key={item.path}
-              to={item.path}
-              className={`nav-item ${isActive ? 'active' : ''}`}
-            >
-              <Icon size={18} />
-              <span>{item.label}</span>
-            </Link>
-          )
-        })}
+        <div className="nav-container">
+          <Link
+            to="/"
+            className={`nav-item ${isActive('/') ? 'active' : ''}`}
+          >
+            <Network size={18} />
+            <span>首页</span>
+          </Link>
+
+          {menuGroups.map((group) => {
+            const hasActiveChild = isAnyChildActive(group.items)
+            const isExpanded = isGroupExpanded(group.label)
+            
+            return (
+              <div 
+                key={group.label} 
+                className="menu-group"
+                ref={el => menuRefs.current[group.label] = el}
+              >
+                <button
+                  className={`menu-group-header ${hasActiveChild ? 'has-active' : ''} ${isExpanded ? 'expanded' : ''}`}
+                  onClick={() => toggleGroup(group.label)}
+                  onMouseEnter={() => setExpandedGroups(group.label)}
+                >
+                  <span>{group.label}</span>
+                  <ChevronDown size={16} className={`chevron ${isExpanded ? 'open' : ''}`} />
+                </button>
+                
+                {isExpanded && (
+                  <div className="menu-group-items">
+                    {group.items.map((item) => {
+                      const Icon = item.icon
+                      return (
+                        <Link
+                          key={item.path}
+                          to={item.path}
+                          className={`nav-item sub-item ${isActive(item.path) ? 'active' : ''}`}
+                          onClick={() => setExpandedGroups(null)}
+                        >
+                          <Icon size={16} />
+                          <span>{item.label}</span>
+                        </Link>
+                      )
+                    })}
+                  </div>
+                )}
+              </div>
+            )
+          })}
+
+          <Link
+            to="/quiz"
+            className={`nav-item ${isActive('/quiz') ? 'active' : ''}`}
+          >
+            <Brain size={18} />
+            <span>知识测验</span>
+          </Link>
+        </div>
       </nav>
 
       <main className="main-content">{children}</main>
