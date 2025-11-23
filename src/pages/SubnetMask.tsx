@@ -181,36 +181,36 @@ export default function SubnetMask() {
   const tutorialSteps = [
     {
       title: '什么是子网掩码？',
-      content: '子网掩码就像一扇门，用来区分IP地址中哪些部分是"网络地址"（门牌号），哪些部分是"主机地址"（房间号）。',
-      example: '就像地址"北京市朝阳区XX街道100号"，子网掩码告诉我们"北京市朝阳区XX街道"是网络部分，"100号"是主机部分。'
+      content: '想象一下：IP地址就像你家的完整地址"XX省XX市XX区XX街道100号"。子网掩码就像一把"尺子"，用来划分哪里是"街道名"（网络部分），哪里是"门牌号"（主机部分）。',
+      example: '例如：192.168.1.100 / 255.255.255.0 → "192.168.1"是街道（网络），"100"是门牌号（主机）。就像同一街道的所有房子可以互相通信一样，同一网络的设备可以互相访问。'
     },
     {
-      title: '二进制表示',
-      content: '子网掩码用二进制表示，1表示网络位，0表示主机位。例如255.255.255.0在二进制中是11111111.11111111.11111111.00000000',
-      example: '前24位是1（网络部分），后8位是0（主机部分），所以可以容纳2^8=256个地址。'
+      title: '子网掩码怎么工作？',
+      content: '子网掩码用"1"标记网络部分，用"0"标记主机部分。就像用笔在地址上画线：画线的地方是街道名，没画的地方是门牌号。',
+      example: '255.255.255.0 意思是：前3段（192.168.1）是网络，最后一段（100）是主机。这个网络可以容纳256个门牌号（0-255），但实际可用254个（去掉网络地址和广播地址）。'
     },
     {
-      title: 'CIDR表示法',
-      content: 'CIDR（无类别域间路由）用斜杠加数字表示，如/24表示前24位是网络位。',
-      example: '192.168.1.0/24 等同于 192.168.1.0 255.255.255.0'
+      title: 'CIDR表示法（简单版）',
+      content: 'CIDR就是子网掩码的简写方式。斜杠后面的数字表示"网络部分有多少位"。数字越大，网络越小，能容纳的设备越少。',
+      example: '/24 = 255.255.255.0（常用，254台设备）\n/16 = 255.255.0.0（大网络，6万多台设备）\n/8 = 255.0.0.0（超大网络，1600多万台设备）'
     },
     {
-      title: '网络地址和广播地址',
-      content: '网络地址是子网的第一个地址（主机位全为0），广播地址是最后一个地址（主机位全为1），这两个地址不能分配给主机。',
-      example: '在192.168.1.0/24中，网络地址是192.168.1.0，广播地址是192.168.1.255'
+      title: '为什么有两个地址不能用？',
+      content: '网络地址（如192.168.1.0）是整个网络的"门牌"，广播地址（如192.168.1.255）是"广播站"，这两个地址是系统专用的，不能分配给普通设备。',
+      example: '就像一栋楼：0号是"整栋楼"的标识，255号是"广播室"，都不能住人。所以实际能用的门牌号是1-254号，共254个。'
     }
   ]
 
   const practiceQuestions = [
     {
-      question: 'IP地址 192.168.1.100，子网掩码 255.255.255.0，网络地址是多少？',
+      question: 'IP地址 192.168.1.100，子网掩码 255.255.255.0，网络地址（街道名）是多少？',
       answer: '192.168.1.0',
-      hint: '网络地址 = IP地址 AND 子网掩码'
+      hint: '💡 用子网掩码"遮住"主机部分，只保留网络部分。就像从"XX街道100号"中提取"XX街道"'
     },
     {
-      question: 'IP地址 10.0.0.50，子网掩码 255.255.0.0，可用主机数是多少？',
+      question: 'IP地址 10.0.0.50，子网掩码 255.255.0.0，这个网络能容纳多少台设备？',
       answer: '65534',
-      hint: '主机位数 = 32 - 网络位数，可用主机 = 2^主机位数 - 2'
+      hint: '💡 子网掩码255.255.0.0表示前16位是网络，后16位是主机。2^16=65536个地址，减去2个（网络地址和广播地址）= 65534台设备'
     }
   ]
 
@@ -298,32 +298,11 @@ export default function SubnetMask() {
       <div className="main-workspace">
         {/* 左侧：输入和可视化 */}
         <div className="workspace-left">
-          {/* 快速说明卡片 */}
-          <motion.div 
-            className="quick-explanation"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            <div className="explanation-icon">💡</div>
-            <div className="explanation-content">
-              <h4>子网掩码是什么？</h4>
-              <p>子网掩码就像一把"筛子"，用来区分IP地址中哪些位是<strong>网络地址</strong>（门牌号），哪些位是<strong>主机地址</strong>（房间号）。</p>
-              <div className="explanation-example">
-                <span className="example-label">例如：</span>
-                <span className="example-text">192.168.1.100 / 255.255.255.0</span>
-                <span className="example-breakdown">
-                  → 网络部分：192.168.1 | 主机部分：100
-                </span>
-              </div>
-            </div>
-          </motion.div>
-
           <div className="input-section">
             <div className="ip-input-group">
               <label>
-                IP地址
-                <span className="input-tooltip" title="例如：192.168.1.100，范围0-255">ℹ️</span>
+                IP地址（设备的完整地址）
+                <span className="input-tooltip" title="例如：192.168.1.100，就像XX街道100号，每段范围0-255">ℹ️</span>
               </label>
               <div className="input-wrapper">
                 <input
@@ -353,8 +332,8 @@ export default function SubnetMask() {
             </div>
             <div className="ip-input-group">
               <label>
-                子网掩码
-                <span className="input-tooltip" title="用于区分网络位和主机位，例如：255.255.255.0">ℹ️</span>
+                子网掩码（划分街道和门牌号的尺子）
+                <span className="input-tooltip" title="用于区分网络部分和主机部分，例如：255.255.255.0 表示前3段是网络，最后1段是主机">ℹ️</span>
               </label>
               <div className="input-wrapper">
                 <input
@@ -388,8 +367,8 @@ export default function SubnetMask() {
                   animate={{ opacity: 1 }}
                 >
                   💡 CIDR: /{subnetInfo?.cidr || getNetworkBits(subnetMask)} | 
-                  网络位: {getNetworkBits(subnetMask)} | 
-                  主机位: {getHostBits(subnetMask)}
+                  网络部分: {getNetworkBits(subnetMask)}位（街道） | 
+                  主机部分: {getHostBits(subnetMask)}位（门牌号）
                 </motion.div>
               )}
             </div>
@@ -406,13 +385,13 @@ export default function SubnetMask() {
               >
                 <div className="visualization-header">
                   <h3>🔍 二进制可视化</h3>
-                  <p className="visualization-hint">绿色=网络位，蓝色=主机位，点击查看计算过程</p>
+                  <p className="visualization-hint">🟢 绿色=网络部分（街道名） | 🔵 蓝色=主机部分（门牌号） | 鼠标悬停查看详情</p>
                 </div>
                 
                 {/* 32位二进制展示 */}
                 <div className="full-binary-display">
                   <div className="binary-line">
-                    <span className="line-label">IP地址:</span>
+                    <span className="line-label">IP地址（完整地址）:</span>
                     <div className="bits-container">
                       {getFullBinary(ipAddress).split('').map((bit, i) => {
                         const isNetworkBit = i < getNetworkBits(subnetMask)
@@ -424,7 +403,7 @@ export default function SubnetMask() {
                             animate={{ scale: 1, opacity: 1 }}
                             transition={{ delay: i * 0.01, duration: 0.1 }}
                             whileHover={{ scale: 1.2, zIndex: 10 }}
-                            title={`位 ${i + 1}: ${bit} (${isNetworkBit ? '网络位' : '主机位'})`}
+                            title={`第 ${i + 1} 位: ${bit} (${isNetworkBit ? '网络部分-街道名' : '主机部分-门牌号'})`}
                           >
                             {bit}
                           </motion.span>
@@ -434,7 +413,7 @@ export default function SubnetMask() {
                   </div>
                   
                   <div className="binary-line">
-                    <span className="line-label">子网掩码:</span>
+                    <span className="line-label">子网掩码（划分尺子）:</span>
                     <div className="bits-container">
                       {getFullBinary(subnetMask).split('').map((bit, i) => {
                         const isNetworkBit = i < getNetworkBits(subnetMask)
@@ -446,7 +425,7 @@ export default function SubnetMask() {
                             animate={{ scale: 1, opacity: 1 }}
                             transition={{ delay: (i + 32) * 0.01, duration: 0.1 }}
                             whileHover={{ scale: 1.2, zIndex: 10 }}
-                            title={`位 ${i + 1}: ${bit} (${isNetworkBit ? '网络位' : '主机位'})`}
+                            title={`第 ${i + 1} 位: ${bit} (${isNetworkBit ? '网络部分-街道名' : '主机部分-门牌号'})`}
                           >
                             {bit}
                           </motion.span>
@@ -455,10 +434,10 @@ export default function SubnetMask() {
                     </div>
                   </div>
                   
-                  <div className="operation-symbol">AND (按位与)</div>
+                  <div className="operation-symbol">🔀 AND 运算（提取网络部分）</div>
                   
                   <div className="binary-line result">
-                    <span className="line-label">网络地址:</span>
+                    <span className="line-label">网络地址（街道名）:</span>
                     <div className="bits-container">
                       {getNetworkBinary(ipAddress, subnetMask).split('').map((bit, i) => {
                         const isNetworkBit = i < getNetworkBits(subnetMask)
@@ -470,7 +449,7 @@ export default function SubnetMask() {
                             animate={{ scale: 1, opacity: 1 }}
                             transition={{ delay: (i + 64) * 0.01, duration: 0.1 }}
                             whileHover={{ scale: 1.2, zIndex: 10 }}
-                            title={`位 ${i + 1}: ${bit} (${isNetworkBit ? '网络位' : '主机位'})`}
+                            title={`第 ${i + 1} 位: ${bit} (${isNetworkBit ? '网络部分-街道名' : '主机部分-门牌号'})`}
                           >
                             {bit}
                           </motion.span>
@@ -492,14 +471,14 @@ export default function SubnetMask() {
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                   >
-                    🏠 网络位 {getNetworkBits(subnetMask)} 位
+                    🏠 网络部分 {getNetworkBits(subnetMask)} 位（街道名）
                   </motion.span>
                   <motion.span 
                     className="bit-badge host"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                   >
-                    💻 主机位 {getHostBits(subnetMask)} 位
+                    💻 主机部分 {getHostBits(subnetMask)} 位（门牌号）
                   </motion.span>
                 </motion.div>
               </motion.div>
@@ -511,7 +490,7 @@ export default function SubnetMask() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2, duration: 0.3 }}
               >
-                <h3>📝 计算步骤</h3>
+                <h3>📝 计算步骤（通俗版）</h3>
                 <div className="steps-list">
                   <motion.div 
                     className="step-item"
@@ -521,10 +500,13 @@ export default function SubnetMask() {
                   >
                     <span className="step-number">1</span>
                     <div className="step-content">
-                      <strong>计算网络地址</strong>
-                      <p>IP地址 AND 子网掩码 = {subnetInfo.networkAddress}</p>
+                      <strong>找出"街道名"（网络地址）</strong>
+                      <p style={{ margin: '0.5rem 0' }}>用子网掩码"遮住"主机部分，只保留网络部分</p>
+                      <p style={{ fontSize: '0.9rem', color: 'var(--text-light)' }}>
+                        {ipAddress} 用 {subnetMask} 筛选 → <strong style={{ color: 'var(--primary)' }}>{subnetInfo.networkAddress}</strong>
+                      </p>
                       <code className="step-code">
-                        {ipAddress} AND {subnetMask} = {subnetInfo.networkAddress}
+                        就像从"XX街道100号"中提取出"XX街道"
                       </code>
                     </div>
                   </motion.div>
@@ -537,10 +519,13 @@ export default function SubnetMask() {
                   >
                     <span className="step-number">2</span>
                     <div className="step-content">
-                      <strong>计算广播地址</strong>
-                      <p>网络地址 OR 反掩码 = {subnetInfo.broadcastAddress}</p>
+                      <strong>找出"广播站"（广播地址）</strong>
+                      <p style={{ margin: '0.5rem 0' }}>把主机部分全部变成255，这就是广播地址</p>
+                      <p style={{ fontSize: '0.9rem', color: 'var(--text-light)' }}>
+                        网络地址 {subnetInfo.networkAddress} → <strong style={{ color: 'var(--secondary)' }}>{subnetInfo.broadcastAddress}</strong>
+                      </p>
                       <code className="step-code">
-                        主机位全部置为1
+                        就像"XX街道255号"是整条街的广播站，不能住人
                       </code>
                     </div>
                   </motion.div>
@@ -553,10 +538,15 @@ export default function SubnetMask() {
                   >
                     <span className="step-number">3</span>
                     <div className="step-content">
-                      <strong>计算可用主机数</strong>
-                      <p>2^{getHostBits(subnetMask)} - 2 = {subnetInfo.usableHosts} 台</p>
+                      <strong>算出能住多少"人"（可用主机数）</strong>
+                      <p style={{ margin: '0.5rem 0' }}>总门牌数减去2个（网络地址和广播地址不能住人）</p>
+                      <p style={{ fontSize: '0.9rem', color: 'var(--text-light)' }}>
+                        总共有 {subnetInfo.totalHosts} 个门牌号（0-{subnetInfo.totalHosts - 1}）<br/>
+                        减去2个（0号和255号不能住人）<br/>
+                        = <strong style={{ color: 'var(--primary)', fontSize: '1.1rem' }}>{subnetInfo.usableHosts} 台设备</strong>
+                      </p>
                       <code className="step-code">
-                        总地址数: 2^{getHostBits(subnetMask)} = {subnetInfo.totalHosts}，减去网络地址和广播地址
+                        实际可用：{subnetInfo.firstHost} 到 {subnetInfo.lastHost}
                       </code>
                     </div>
                   </motion.div>
@@ -568,7 +558,7 @@ export default function SubnetMask() {
                   className="calc-item-compact"
                   onClick={() => copyToClipboard(`${subnetInfo.networkAddress}/${subnetInfo.cidr}`, 'network')}
                 >
-                  <span className="calc-label-compact">网络地址</span>
+                  <span className="calc-label-compact">网络地址（街道名）</span>
                   <div className="calc-value-with-copy">
                     <span className="calc-value-compact">{subnetInfo.networkAddress}/{subnetInfo.cidr}</span>
                     <button className="copy-btn" title="复制">
@@ -580,7 +570,7 @@ export default function SubnetMask() {
                   className="calc-item-compact"
                   onClick={() => copyToClipboard(subnetInfo.broadcastAddress, 'broadcast')}
                 >
-                  <span className="calc-label-compact">广播地址</span>
+                  <span className="calc-label-compact">广播地址（广播站）</span>
                   <div className="calc-value-with-copy">
                     <span className="calc-value-compact">{subnetInfo.broadcastAddress}</span>
                     <button className="copy-btn" title="复制">
@@ -592,7 +582,7 @@ export default function SubnetMask() {
                   className="calc-item-compact"
                   onClick={() => copyToClipboard(`${subnetInfo.firstHost} - ${subnetInfo.lastHost}`, 'range')}
                 >
-                  <span className="calc-label-compact">可用范围</span>
+                  <span className="calc-label-compact">可用IP范围（能用的门牌号）</span>
                   <div className="calc-value-with-copy">
                     <span className="calc-value-compact">{subnetInfo.firstHost} - {subnetInfo.lastHost}</span>
                     <button className="copy-btn" title="复制">
@@ -607,7 +597,7 @@ export default function SubnetMask() {
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <span className="calc-label-compact">可用主机</span>
+                  <span className="calc-label-compact">可用主机数（能连接多少台设备）</span>
                   <span className="calc-value-compact large">
                     {animatedValue.toLocaleString()}
                   </span>
@@ -617,41 +607,15 @@ export default function SubnetMask() {
           )}
         </div>
 
-        {/* 右侧：练习和参考 */}
+        {/* 右侧：参考 */}
         <div className="workspace-right">
-          <div className="practice-section-compact">
-            <div className="section-title">
-              <Target size={18} />
-              <span>练习</span>
-            </div>
-            <div className="practice-content">
-              <p className="practice-question-compact">{practiceQuestions[currentPractice].question}</p>
-              <div className="practice-input-group-compact">
-                <input
-                  type="text"
-                  value={practiceAnswer}
-                  onChange={(e) => setPracticeAnswer(e.target.value)}
-                  placeholder="输入答案"
-                  className="practice-input-compact"
-                  onKeyPress={(e) => e.key === 'Enter' && checkPractice()}
-                />
-                <button onClick={checkPractice} className="check-btn-compact">✓</button>
-              </div>
-              {practiceResult && (
-                <div className={`practice-result-compact ${practiceResult}`}>
-                  {practiceResult === 'correct' ? '✓ 正确' : '✗ 错误'}
-                </div>
-              )}
-              <div className="practice-hint-compact">
-                💡 {practiceQuestions[currentPractice].hint}
-              </div>
-            </div>
-          </div>
-
           <div className="reference-section-compact">
             <div className="section-title">
-              <span>常用参考</span>
+              <span>📚 常用子网掩码参考</span>
             </div>
+            <p style={{ fontSize: '0.85rem', color: 'var(--text-light)', margin: '0.5rem 0 1rem 0', lineHeight: '1.6' }}>
+              点击任意一项快速填充，数字越大网络越小（能容纳的设备越少）
+            </p>
             <div className="reference-list">
               {[
                 { cidr: '/24', mask: '255.255.255.0', hosts: 254 },
@@ -690,6 +654,194 @@ export default function SubnetMask() {
           </div>
         </div>
       </div>
+
+      {/* 练习部分 - 放在最底部 */}
+      <div className="practice-section-compact">
+        <div className="section-title">
+          <Target size={18} />
+          <span>子网掩码 练习</span>
+        </div>
+        <div className="practice-content">
+          <p className="practice-question-compact">{practiceQuestions[currentPractice].question}</p>
+          <div className="practice-input-group-compact">
+            <input
+              type="text"
+              value={practiceAnswer}
+              onChange={(e) => setPracticeAnswer(e.target.value)}
+              placeholder="输入答案"
+              className="practice-input-compact"
+              onKeyPress={(e) => e.key === 'Enter' && checkPractice()}
+            />
+            <button onClick={checkPractice} className="check-btn-compact">✓</button>
+          </div>
+          {practiceResult && (
+            <div className={`practice-result-compact ${practiceResult}`}>
+              {practiceResult === 'correct' ? '✓ 正确' : '✗ 错误'}
+            </div>
+          )}
+          <div className="practice-hint-compact">
+            💡 {practiceQuestions[currentPractice].hint}
+          </div>
+        </div>
+      </div>
+
+      {/* 动画演示区域 - 放在最底部 */}
+      <motion.div 
+        className="subnet-animation-demo"
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3, duration: 0.5 }}
+      >
+        <div className="animation-demo-header">
+          <h2>🎬 子网掩码动画演示</h2>
+          <p>通过动画直观理解子网掩码如何划分IP地址</p>
+        </div>
+        
+        <div className="animation-demo-content">
+          <div className="animation-visualization">
+            {/* IP地址展示 */}
+            <div className="animation-ip-section">
+              <div className="animation-label">IP地址（完整地址）</div>
+              <div className="animation-ip-display">
+                {ipAddress.split('.').map((octet, i) => (
+                  <motion.div
+                    key={i}
+                    className="animation-octet"
+                    initial={{ scale: 0.8, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ delay: i * 0.1, duration: 0.3 }}
+                  >
+                    <span className="octet-value">{octet}</span>
+                    <span className="octet-binary">
+                      {parseInt(octet).toString(2).padStart(8, '0')}
+                    </span>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            {/* 子网掩码展示 */}
+            <div className="animation-mask-section">
+              <div className="animation-label">子网掩码（划分尺子）</div>
+              <div className="animation-mask-display">
+                {subnetMask.split('.').map((octet, i) => (
+                  <motion.div
+                    key={i}
+                    className="animation-octet"
+                    initial={{ scale: 0.8, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ delay: (i + 4) * 0.1, duration: 0.3 }}
+                  >
+                    <span className="octet-value">{octet}</span>
+                    <span className="octet-binary">
+                      {parseInt(octet).toString(2).padStart(8, '0')}
+                    </span>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            {/* AND运算动画 */}
+            <div className="animation-operation">
+              <motion.div
+                className="operation-symbol-animated"
+                animate={{ 
+                  scale: [1, 1.2, 1],
+                  opacity: [0.5, 1, 0.5]
+                }}
+                transition={{ 
+                  duration: 2,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              >
+                🔀 AND 运算
+              </motion.div>
+            </div>
+
+            {/* 结果展示 */}
+            {subnetInfo && (
+              <div className="animation-result-section">
+                <div className="animation-label">网络地址（街道名）</div>
+                <div className="animation-result-display">
+                  {subnetInfo.networkAddress.split('.').map((octet, i) => {
+                    const ipOctet = parseInt(ipAddress.split('.')[i])
+                    const maskOctet = parseInt(subnetMask.split('.')[i])
+                    const networkOctet = parseInt(octet)
+                    const isNetworkPart = maskOctet === 255
+                    
+                    return (
+                      <motion.div
+                        key={i}
+                        className={`animation-octet result ${isNetworkPart ? 'network-part' : 'host-part'}`}
+                        initial={{ scale: 0.8, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        transition={{ delay: (i + 8) * 0.1, duration: 0.3 }}
+                        whileHover={{ scale: 1.1 }}
+                      >
+                        <span className="octet-value">{octet}</span>
+                        <span className="octet-binary">
+                          {networkOctet.toString(2).padStart(8, '0')}
+                        </span>
+                        <span className="octet-label">
+                          {isNetworkPart ? '🏠 网络' : '💻 主机'}
+                        </span>
+                      </motion.div>
+                    )
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* 说明文字 */}
+            <div className="animation-explanation">
+              <motion.div
+                className="explanation-card"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1, duration: 0.5 }}
+              >
+                <h3>💡 工作原理</h3>
+                <p>子网掩码就像一把<strong>"尺子"</strong>，用来划分IP地址：</p>
+                <ul>
+                  <li><strong>🟢 绿色部分（网络）</strong>：同一网络的设备可以互相通信，就像同一街道的房子</li>
+                  <li><strong>🔵 蓝色部分（主机）</strong>：具体是哪台设备，就像门牌号</li>
+                </ul>
+                <div className="example-box">
+                  <strong>📌 例子：</strong>192.168.1.100 / 255.255.255.0<br/>
+                  <span className="network-highlight">192.168.1</span> 是街道（网络部分）<br/>
+                  <span className="host-highlight">100</span> 是门牌号（主机部分）
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* 右下角说明框 - 默认隐藏，鼠标悬停显示 */}
+      <motion.div 
+        className="subnet-explanation-fixed"
+        initial={{ opacity: 0, x: 100 }}
+        whileHover={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.3 }}
+      >
+        <div className="explanation-fixed-header">
+          <Lightbulb size={18} />
+          <span>子网掩码是什么？</span>
+        </div>
+        <div className="explanation-fixed-content">
+          <p>子网掩码就像一把<strong>"尺子"</strong>，用来划分IP地址：</p>
+          <ul>
+            <li><strong>网络部分</strong>（街道名）</li>
+            <li><strong>主机部分</strong>（门牌号）</li>
+          </ul>
+          <div className="explanation-fixed-example">
+            <strong>例如：</strong>192.168.1.100 / 255.255.255.0<br/>
+            <span className="network-part">192.168.1</span> 是街道<br/>
+            <span className="host-part">100</span> 是门牌号
+          </div>
+        </div>
+      </motion.div>
     </div>
   )
 }

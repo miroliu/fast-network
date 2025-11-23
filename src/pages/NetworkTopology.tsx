@@ -21,7 +21,7 @@ export default function NetworkTopology() {
   const [selectedTopology, setSelectedTopology] = useState<'star' | 'bus' | 'ring' | 'mesh'>('star')
   const [nodes, setNodes] = useState<Node[]>([])
   const [links, setLinks] = useState<Link[]>([])
-  const [dataPackets, setDataPackets] = useState<Array<{id: number, progress: number, linkIndex: number, stage: 'encapsulating' | 'transmitting' | 'decapsulating'}>>([])
+  const [dataPackets, setDataPackets] = useState<Array<{id: number, progress: number, linkIndex: number, stage: 'encapsulating' | 'transmitting' | 'decapsulating', linkIndices?: number[]}>>([])
   const [isAnimating, setIsAnimating] = useState(false)
   const [encapsulationStage, setEncapsulationStage] = useState<number>(0) // 0-4: 应用层到物理层
   const [showEncapsulation, setShowEncapsulation] = useState(false)
@@ -52,6 +52,7 @@ export default function NetworkTopology() {
       name: '总线型拓扑',
       description: '所有设备连接到一条共享总线，简单但容易产生冲突',
       nodes: [
+        { id: 'bus', label: '总线', type: 'switch' as const },
         { id: 'n1', label: '服务器', type: 'server' as const },
         { id: 'n2', label: '客户端1', type: 'client' as const },
         { id: 'n3', label: '客户端2', type: 'client' as const },
@@ -59,10 +60,11 @@ export default function NetworkTopology() {
         { id: 'n5', label: '客户端4', type: 'client' as const }
       ],
       links: [
-        { source: 'n1', target: 'n2' },
-        { source: 'n2', target: 'n3' },
-        { source: 'n3', target: 'n4' },
-        { source: 'n4', target: 'n5' }
+        { source: 'bus', target: 'n1' },
+        { source: 'bus', target: 'n2' },
+        { source: 'bus', target: 'n3' },
+        { source: 'bus', target: 'n4' },
+        { source: 'bus', target: 'n5' }
       ]
     },
     ring: {
@@ -139,19 +141,53 @@ export default function NetworkTopology() {
             const topology = topologies[selectedTopology]
             const currentLinks = topology.links
             const packetId = Date.now()
-            setDataPackets([{ id: packetId, progress: 0, linkIndex: 0, stage: 'transmitting' }])
+            
+            // 对于总线型拓扑，选择源节点和目标节点，通过总线传输
+            let linkIndices: number[] = []
+            if (selectedTopology === 'bus') {
+              // 选择一个非总线节点作为源，另一个非总线节点作为目标
+              const nonBusNodes = topology.nodes.filter(n => n.id !== 'bus')
+              if (nonBusNodes.length >= 2) {
+                const sourceNode = nonBusNodes[0]
+                const targetNode = nonBusNodes[1]
+                // 找到从源->总线和总线->目标的链路索引
+                const sourceToBusIndex = currentLinks.findIndex(l => 
+                  (l.source === sourceNode.id && l.target === 'bus') || 
+                  (l.target === sourceNode.id && l.source === 'bus')
+                )
+                const busToTargetIndex = currentLinks.findIndex(l => 
+                  (l.source === 'bus' && l.target === targetNode.id) || 
+                  (l.target === 'bus' && l.source === targetNode.id)
+                )
+                if (sourceToBusIndex !== -1 && busToTargetIndex !== -1) {
+                  linkIndices = [sourceToBusIndex, busToTargetIndex]
+                }
+              }
+            } else {
+              // 对于其他拓扑，使用所有链路
+              linkIndices = currentLinks.map((_, index) => index)
+            }
+            
+            // 如果没有找到合适的链路，使用所有链路
+            if (linkIndices.length === 0) {
+              linkIndices = currentLinks.map((_, index) => index)
+            }
+            
+            setDataPackets([{ id: packetId, progress: 0, linkIndex: 0, stage: 'transmitting', linkIndices }])
             
             const interval = setInterval(() => {
               setDataPackets((prev) => {
                 return prev.map((p) => {
+                  const effectiveLinks = p.linkIndices || linkIndices
                   const newProgress = p.progress + 2
-                  if (newProgress >= 100 && p.linkIndex < currentLinks.length - 1) {
+                  if (newProgress >= 100 && p.linkIndex < effectiveLinks.length - 1) {
                     return { ...p, progress: 0, linkIndex: p.linkIndex + 1, stage: 'transmitting' }
                   }
                   return { ...p, progress: Math.min(newProgress, 100), stage: p.stage }
                 }).filter((p) => {
+                  const effectiveLinks = p.linkIndices || linkIndices
                   // 如果到达最后一个节点，开始解封装
-                  if (p.progress >= 100 && p.linkIndex >= currentLinks.length - 1 && p.stage === 'transmitting') {
+                  if (p.progress >= 100 && p.linkIndex >= effectiveLinks.length - 1 && p.stage === 'transmitting') {
                     // 开始解封装过程
                     setDataPackets((prev) => prev.map(pp => 
                       pp.id === p.id ? { ...pp, stage: 'decapsulating' } : pp
@@ -211,8 +247,20 @@ export default function NetworkTopology() {
     const height = 500
     svg.attr('width', width).attr('height', height)
 
+    // 为总线型拓扑设置特殊布局
+    const isBusTopology = selectedTopology === 'bus'
+    const busNode = isBusTopology ? nodes.find(n => n.id === 'bus') : null
+    
+    // 如果是总线型拓扑，固定总线节点在中心
+    if (isBusTopology && busNode) {
+      ;(busNode as any).x = width / 2
+      ;(busNode as any).y = height / 2
+      ;(busNode as any).fx = width / 2
+      ;(busNode as any).fy = height / 2
+    }
+    
     const simulation = d3.forceSimulation(nodes as any)
-      .force('link', d3.forceLink(links).id((d: any) => d.id).distance(100))
+      .force('link', d3.forceLink(links).id((d: any) => d.id).distance(isBusTopology ? 80 : 100))
       .force('charge', d3.forceManyBody().strength(-300))
       .force('center', d3.forceCenter(width / 2, height / 2))
 
@@ -222,15 +270,27 @@ export default function NetworkTopology() {
       .enter()
       .append('line')
       .attr('stroke', (d: any, i: number) => {
-        const activePacket = dataPackets.find(p => p.linkIndex === i)
+        const activePacket = dataPackets.find(p => {
+          const effectiveLinks = p.linkIndices || []
+          const actualLinkIndex = effectiveLinks[p.linkIndex]
+          return actualLinkIndex === i
+        })
         return activePacket ? '#3b82f6' : '#94a3b8'
       })
       .attr('stroke-width', (d: any, i: number) => {
-        const activePacket = dataPackets.find(p => p.linkIndex === i)
+        const activePacket = dataPackets.find(p => {
+          const effectiveLinks = p.linkIndices || []
+          const actualLinkIndex = effectiveLinks[p.linkIndex]
+          return actualLinkIndex === i
+        })
         return activePacket ? 4 : 2
       })
       .attr('opacity', (d: any, i: number) => {
-        const activePacket = dataPackets.find(p => p.linkIndex === i)
+        const activePacket = dataPackets.find(p => {
+          const effectiveLinks = p.linkIndices || []
+          const actualLinkIndex = effectiveLinks[p.linkIndex]
+          return actualLinkIndex === i
+        })
         return activePacket ? 1 : 0.6
       })
 
@@ -307,16 +367,22 @@ export default function NetworkTopology() {
       // 更新数据包位置
       packetGroup.selectAll('circle.packet')
         .attr('cx', (d: any) => {
-          if (d.linkIndex >= links.length) return 0
-          const linkData = links[d.linkIndex] as any
+          const effectiveLinks = d.linkIndices || links.map((_, i) => i)
+          if (d.linkIndex >= effectiveLinks.length) return 0
+          const actualLinkIndex = effectiveLinks[d.linkIndex]
+          if (actualLinkIndex >= links.length) return 0
+          const linkData = links[actualLinkIndex] as any
           const sourceNode = nodes.find(n => n.id === linkData.source) as any
           const targetNode = nodes.find(n => n.id === linkData.target) as any
           if (!sourceNode || !targetNode) return 0
           return sourceNode.x + (targetNode.x - sourceNode.x) * (d.progress / 100)
         })
         .attr('cy', (d: any) => {
-          if (d.linkIndex >= links.length) return 0
-          const linkData = links[d.linkIndex] as any
+          const effectiveLinks = d.linkIndices || links.map((_, i) => i)
+          if (d.linkIndex >= effectiveLinks.length) return 0
+          const actualLinkIndex = effectiveLinks[d.linkIndex]
+          if (actualLinkIndex >= links.length) return 0
+          const linkData = links[actualLinkIndex] as any
           const sourceNode = nodes.find(n => n.id === linkData.source) as any
           const targetNode = nodes.find(n => n.id === linkData.target) as any
           if (!sourceNode || !targetNode) return 0
