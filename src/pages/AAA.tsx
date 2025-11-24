@@ -209,7 +209,7 @@ export default function AAA() {
 
     let stepIndex = 0
     const interval = setInterval(() => {
-      if (stepIndex < messageSequence.length) {
+      if (stepIndex < messageSequence.length && messageSequence[stepIndex]) {
         setMessages(prev => [...prev, messageSequence[stepIndex]])
         
         // 更新步骤
@@ -412,7 +412,7 @@ export default function AAA() {
 
             {/* 消息流动动画 */}
             <AnimatePresence>
-              {messages.map((message, index) => {
+              {messages.filter(message => message && message.from && message.to).map((message, index) => {
                 const fromDevice = devices.find(d => 
                   (message.from === 'client' && d.type === 'client') ||
                   (message.from === 'nas' && d.type === 'nas') ||
@@ -424,7 +424,7 @@ export default function AAA() {
                   (message.to === 'server' && d.type === 'server')
                 )
                 
-                if (!fromDevice || !toDevice) return null
+                if (!fromDevice || !toDevice || !message) return null
 
                 return (
                   <motion.div
@@ -493,10 +493,10 @@ export default function AAA() {
           >
             <h3>📨 {messages.length > 0 ? (isAnimating ? '当前消息详情' : '演示完成 - 最后消息详情') : '消息详情'}</h3>
             <div className="message-detail-card" style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: messages.length > 0 ? 'flex-start' : 'center' }}>
-              {messages.length > 0 ? (
+              {messages.length > 0 && messages[messages.length - 1] ? (
                 <>
                   <div className="message-header">
-                    <span className={`message-badge ${messages[messages.length - 1].type.toLowerCase()}`}>
+                    <span className={`message-badge ${messages[messages.length - 1].type?.toLowerCase() || 'authentication'}`}>
                       {messages[messages.length - 1].type}
                     </span>
                     <span className="message-direction">
@@ -510,7 +510,7 @@ export default function AAA() {
                   </div>
                   <p className="message-text">{messages[messages.length - 1].content}</p>
                   <div className="message-detail-list">
-                    {messages[messages.length - 1].details.map((detail, idx) => (
+                    {messages[messages.length - 1].details?.map((detail, idx) => (
                       <div key={idx} className="detail-item">
                         <Activity size={14} />
                         {detail}
