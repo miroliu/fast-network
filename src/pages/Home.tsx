@@ -47,6 +47,13 @@ export default function Home() {
       color: '#f59e0b'
     },
     {
+      icon: Network,
+      title: 'DHCP协议',
+      description: '动态主机配置协议详解',
+      path: '/dhcp',
+      color: '#06b6d4'
+    },
+    {
       icon: Route,
       title: '高级路由',
       description: 'IS-IS、OSPF、BGP、STP详解',

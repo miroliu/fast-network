@@ -9,6 +9,7 @@ import Protocols from './pages/Protocols'
 import Quiz from './pages/Quiz'
 import SubnetMask from './pages/SubnetMask'
 import AdvancedRouting from './pages/AdvancedRouting'
+import DHCP from './pages/DHCP'
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
           <Route path="/protocols" element={<Protocols />} />
           <Route path="/quiz" element={<Quiz />} />
           <Route path="/subnet-mask" element={<SubnetMask />} />
+          <Route path="/dhcp" element={<DHCP />} />
           <Route path="/advanced-routing" element={<AdvancedRouting />} />
         </Routes>
       </Layout>

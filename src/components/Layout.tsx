@@ -38,6 +38,7 @@ export default function Layout({ children }: LayoutProps) {
       items: [
         { path: '/protocols', label: '网络协议', icon: BookOpen },
         { path: '/subnet-mask', label: '子网掩码', icon: Calculator },
+        { path: '/dhcp', label: 'DHCP协议', icon: Network },
       ]
     },
     {
