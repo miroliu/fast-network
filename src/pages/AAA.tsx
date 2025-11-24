@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { 
   Lightbulb, 
@@ -57,6 +57,7 @@ export default function AAA() {
     'nas': 'idle',
     'server': 'idle'
   })
+  const animationIntervalRef = useRef<NodeJS.Timeout | null>(null)
 
   const devices: Device[] = [
     { id: 'client', type: 'client', name: '用户设备', x: 100, y: 250, status: deviceStates['client'] || 'idle' },
@@ -145,6 +146,11 @@ export default function AAA() {
   ]
 
   const startAnimation = () => {
+    // 清除之前的动画
+    if (animationIntervalRef.current) {
+      clearInterval(animationIntervalRef.current)
+    }
+    
     setIsAnimating(true)
     setMessages([])
     setCurrentStep(0)
@@ -208,9 +214,25 @@ export default function AAA() {
     ]
 
     let stepIndex = 0
+    const messageDelay = 2000 / animationSpeed
+    const animationDuration = 1500 / animationSpeed
+    
     const interval = setInterval(() => {
       if (stepIndex < messageSequence.length && messageSequence[stepIndex]) {
-        setMessages(prev => [...prev, messageSequence[stepIndex]])
+        // 添加唯一 ID 和时间戳
+        const messageWithId = {
+          ...messageSequence[stepIndex],
+          id: `msg-${stepIndex}-${Date.now()}`,
+          timestamp: Date.now()
+        }
+        
+        // 添加新消息
+        setMessages(prev => [...prev, messageWithId])
+        
+        // 在动画完成后自动清除该消息
+        setTimeout(() => {
+          setMessages(prev => prev.filter(msg => (msg as any).id !== messageWithId.id))
+        }, animationDuration + 100)
         
         // 更新步骤
         if (stepIndex < 2) {
@@ -229,7 +251,7 @@ export default function AAA() {
               'client': 'authenticated',
               'server': 'authenticated'
             }))
-          }, 500)
+          }, animationDuration * 0.3)
         } else if (stepIndex === 4) {
           setTimeout(() => {
             setDeviceStates(prev => ({
@@ -237,22 +259,33 @@ export default function AAA() {
               'client': 'authorized',
               'nas': 'authorized'
             }))
-          }, 500)
+          }, animationDuration * 0.3)
         }
         
         stepIndex++
       } else {
         clearInterval(interval)
+        animationIntervalRef.current = null
         setIsAnimating(false)
       }
-    }, 2000 / animationSpeed)
+    }, messageDelay)
+    
+    animationIntervalRef.current = interval
   }
 
   const stopAnimation = () => {
+    if (animationIntervalRef.current) {
+      clearInterval(animationIntervalRef.current)
+      animationIntervalRef.current = null
+    }
     setIsAnimating(false)
   }
 
   const resetAnimation = () => {
+    if (animationIntervalRef.current) {
+      clearInterval(animationIntervalRef.current)
+      animationIntervalRef.current = null
+    }
     setIsAnimating(false)
     setMessages([])
     setCurrentStep(0)
@@ -262,6 +295,15 @@ export default function AAA() {
       'server': 'idle'
     })
   }
+
+  // 组件卸载时清理
+  useEffect(() => {
+    return () => {
+      if (animationIntervalRef.current) {
+        clearInterval(animationIntervalRef.current)
+      }
+    }
+  }, [])
 
   const checkPractice = () => {
     const correctAnswer = practiceQuestions[currentPractice].answer.toLowerCase()
@@ -406,13 +448,29 @@ export default function AAA() {
 
             {/* 连接线 */}
             <svg className="connection-lines" viewBox="0 0 600 350" preserveAspectRatio="none">
-              <line x1="100" y1="250" x2="300" y2="250" stroke="var(--border)" strokeWidth="2" strokeDasharray="5,5" />
-              <line x1="300" y1="250" x2="500" y2="250" stroke="var(--border)" strokeWidth="2" strokeDasharray="5,5" />
+              <line 
+                x1={devices[0].x + 40} 
+                y1={devices[0].y + 40} 
+                x2={devices[1].x + 40} 
+                y2={devices[1].y + 40} 
+                stroke="var(--border)" 
+                strokeWidth="2" 
+                strokeDasharray="5,5" 
+              />
+              <line 
+                x1={devices[1].x + 40} 
+                y1={devices[1].y + 40} 
+                x2={devices[2].x + 40} 
+                y2={devices[2].y + 40} 
+                stroke="var(--border)" 
+                strokeWidth="2" 
+                strokeDasharray="5,5" 
+              />
             </svg>
 
             {/* 消息流动动画 */}
-            <AnimatePresence>
-              {messages.filter(message => message && message.from && message.to).map((message, index) => {
+            <AnimatePresence mode="wait">
+              {messages.filter(message => message && message.from && message.to).map((message) => {
                 const fromDevice = devices.find(d => 
                   (message.from === 'client' && d.type === 'client') ||
                   (message.from === 'nas' && d.type === 'nas') ||
@@ -426,24 +484,40 @@ export default function AAA() {
                 
                 if (!fromDevice || !toDevice || !message) return null
 
+                // 精确计算设备节点中心点（设备节点是 80x80px）
+                const DEVICE_WIDTH = 80
+                const DEVICE_HEIGHT = 80
+                const fromCenterX = fromDevice.x + DEVICE_WIDTH / 2
+                const fromCenterY = fromDevice.y + DEVICE_HEIGHT / 2
+                const toCenterX = toDevice.x + DEVICE_WIDTH / 2
+                const toCenterY = toDevice.y + DEVICE_HEIGHT / 2
+
                 return (
                   <motion.div
-                    key={index}
+                    key={(message as any).id || `msg-${message.from}-${message.to}`}
                     className="message-flow"
                     initial={{ 
-                      x: fromDevice.x - 75,
-                      y: fromDevice.y - 40,
+                      left: `${fromCenterX}px`,
+                      top: `${fromCenterY}px`,
                       opacity: 0,
-                      scale: 0
+                      scale: 0.5
                     }}
                     animate={{ 
-                      x: toDevice.x - 75,
-                      y: toDevice.y - 40,
-                      opacity: 1,
-                      scale: 1
+                      left: `${toCenterX}px`,
+                      top: `${toCenterY}px`,
+                      opacity: [0, 1, 1, 0],
+                      scale: [0.5, 1, 1, 0.5]
                     }}
-                    exit={{ opacity: 0, scale: 0 }}
-                    transition={{ duration: 1.5 / animationSpeed }}
+                    exit={{ 
+                      opacity: 0, 
+                      scale: 0.5,
+                      transition: { duration: 0.2 }
+                    }}
+                    transition={{ 
+                      duration: 1.5 / animationSpeed,
+                      ease: "linear",
+                      times: [0, 0.1, 0.9, 1]
+                    }}
                   >
                     <div className={`message-bubble ${message.type.toLowerCase()}`}>
                       <div className="message-type">{message.type}</div>

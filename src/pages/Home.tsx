@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { BookOpen, BarChart3, Zap, Brain, Network, Layers, Calculator, Route, Shield } from 'lucide-react'
+import { BookOpen, BarChart3, Zap, Brain, Network, Layers, Calculator, Route, Shield, Boxes } from 'lucide-react'
 import './Home.css'
 
 export default function Home() {
@@ -66,6 +66,13 @@ export default function Home() {
       description: 'RADIUS、TACACS+认证详解',
       path: '/aaa',
       color: '#10b981'
+    },
+    {
+      icon: Boxes,
+      title: 'VLAN配置',
+      description: '虚拟局域网配置与管理',
+      path: '/vlan',
+      color: '#667eea'
     },
     {
       icon: Brain,
