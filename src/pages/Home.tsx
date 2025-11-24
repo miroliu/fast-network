@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { BookOpen, BarChart3, Zap, Brain, Network, Layers, Calculator, Route } from 'lucide-react'
+import { BookOpen, BarChart3, Zap, Brain, Network, Layers, Calculator, Route, Shield } from 'lucide-react'
 import './Home.css'
 
 export default function Home() {
@@ -59,6 +59,13 @@ export default function Home() {
       description: 'IS-IS、OSPF、BGP、STP详解',
       path: '/advanced-routing',
       color: '#ec4899'
+    },
+    {
+      icon: Shield,
+      title: 'AAA认证',
+      description: 'RADIUS、TACACS+认证详解',
+      path: '/aaa',
+      color: '#10b981'
     },
     {
       icon: Brain,

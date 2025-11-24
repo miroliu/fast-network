@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { Network, BookOpen, Brain, BarChart3, Calculator, Route, ChevronDown } from 'lucide-react'
+import { Network, BookOpen, Brain, BarChart3, Calculator, Route, ChevronDown, Shield } from 'lucide-react'
 import { useState, useRef, useEffect } from 'react'
 import './Layout.css'
 
@@ -45,6 +45,7 @@ export default function Layout({ children }: LayoutProps) {
       label: '高级',
       items: [
         { path: '/advanced-routing', label: '高级路由', icon: Route },
+        { path: '/aaa', label: 'AAA认证', icon: Shield },
       ]
     }
   ]
