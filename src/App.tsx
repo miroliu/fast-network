@@ -12,6 +12,7 @@ import AdvancedRouting from './pages/AdvancedRouting'
 import DHCP from './pages/DHCP'
 import AAA from './pages/AAA'
 import VLAN from './pages/VLAN'
+import STP from './pages/STP'
 
 function App() {
   return (
@@ -35,6 +36,7 @@ function App() {
           <Route path="/advanced-routing" element={<AdvancedRouting />} />
           <Route path="/aaa" element={<AAA />} />
           <Route path="/vlan" element={<VLAN />} />
+          <Route path="/stp" element={<STP />} />
         </Routes>
       </Layout>
     </Router>
