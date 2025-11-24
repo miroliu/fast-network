@@ -56,6 +56,8 @@ interface Packet {
   from: string
   to: string
   vlanId: number
+  path: Array<{x: number, y: number}>
+  currentPathIndex: number
 }
 
 export default function VLAN() {
@@ -82,13 +84,13 @@ export default function VLAN() {
       id: 'switch1', 
       type: 'switch', 
       name: '核心交换机', 
-      x: 400, 
-      y: 200,
+      x: 350, 
+      y: 250,
       ports: Array.from({ length: 8 }, (_, i) => ({
         id: i + 1,
         vlanId: vlans.find(v => v.ports.includes(i + 1))?.id,
         status: vlans.find(v => v.ports.includes(i + 1)) ? 'access' : 'disabled',
-        connectedDevice: i < 6 ? `pc${i + 1}` : undefined
+        connectedDevice: i < 7 ? `pc${i + 1}` : undefined
       }))
     },
     { 
@@ -96,15 +98,15 @@ export default function VLAN() {
       type: 'router', 
       name: '路由器', 
       x: 200, 
-      y: 200,
+      y: 250,
       ports: []
     },
     { 
       id: 'pc1', 
       type: 'pc', 
       name: 'PC1', 
-      x: 100, 
-      y: 100,
+      x: 50, 
+      y: 80,
       ports: [],
       vlanId: 1
     },
@@ -112,8 +114,8 @@ export default function VLAN() {
       id: 'pc2', 
       type: 'pc', 
       name: 'PC2', 
-      x: 100, 
-      y: 150,
+      x: 50, 
+      y: 160,
       ports: [],
       vlanId: 1
     },
@@ -121,8 +123,8 @@ export default function VLAN() {
       id: 'pc3', 
       type: 'pc', 
       name: 'PC3', 
-      x: 100, 
-      y: 250,
+      x: 50, 
+      y: 280,
       ports: [],
       vlanId: 2
     },
@@ -130,8 +132,8 @@ export default function VLAN() {
       id: 'pc4', 
       type: 'pc', 
       name: 'PC4', 
-      x: 100, 
-      y: 300,
+      x: 50, 
+      y: 360,
       ports: [],
       vlanId: 2
     },
@@ -139,8 +141,8 @@ export default function VLAN() {
       id: 'pc5', 
       type: 'pc', 
       name: 'PC5', 
-      x: 100, 
-      y: 350,
+      x: 50, 
+      y: 440,
       ports: [],
       vlanId: 2
     },
@@ -148,8 +150,8 @@ export default function VLAN() {
       id: 'pc6', 
       type: 'pc', 
       name: 'PC6', 
-      x: 100, 
-      y: 400,
+      x: 50, 
+      y: 520,
       ports: [],
       vlanId: 3
     },
@@ -157,8 +159,8 @@ export default function VLAN() {
       id: 'pc7', 
       type: 'pc', 
       name: 'PC7', 
-      x: 100, 
-      y: 450,
+      x: 50, 
+      y: 600,
       ports: [],
       vlanId: 3
     }
@@ -247,6 +249,44 @@ export default function VLAN() {
     }))
   }
 
+  const calculatePacketPath = (fromId: string, toId: string): Array<{x: number, y: number}> => {
+    const fromDevice = devices.find(d => d.id === fromId)
+    const toDevice = devices.find(d => d.id === toId)
+    const switchDevice = devices.find(d => d.type === 'switch')
+    const routerDevice = devices.find(d => d.type === 'router')
+    
+    if (!fromDevice || !toDevice || !switchDevice) return []
+    
+    const fromVlan = fromDevice.vlanId
+    const toVlan = toDevice.vlanId
+    
+    // 同VLAN通信：PC -> Switch -> 目标PC
+    if (fromVlan === toVlan) {
+      return [
+        { x: fromDevice.x + 40, y: fromDevice.y + 40 },
+        { x: switchDevice.x + 40, y: switchDevice.y + 40 },
+        { x: toDevice.x + 40, y: toDevice.y + 40 }
+      ]
+    }
+    
+    // 跨VLAN通信：PC -> Switch -> Router -> Switch -> 目标PC
+    if (routerDevice) {
+      return [
+        { x: fromDevice.x + 40, y: fromDevice.y + 40 },
+        { x: switchDevice.x + 40, y: switchDevice.y + 40 },
+        { x: routerDevice.x + 40, y: routerDevice.y + 40 },
+        { x: switchDevice.x + 40, y: switchDevice.y + 40 },
+        { x: toDevice.x + 40, y: toDevice.y + 40 }
+      ]
+    }
+    
+    return [
+      { x: fromDevice.x + 40, y: fromDevice.y + 40 },
+      { x: switchDevice.x + 40, y: switchDevice.y + 40 },
+      { x: toDevice.x + 40, y: toDevice.y + 40 }
+    ]
+  }
+
   const startAnimation = () => {
     if (animationIntervalRef.current) {
       clearInterval(animationIntervalRef.current)
@@ -256,36 +296,42 @@ export default function VLAN() {
     setPackets([])
     
     // 创建VLAN间通信的数据包
-    const packetSequence: Array<{from: string, to: string, vlanId: number}> = [
-      { from: 'pc1', to: 'pc2', vlanId: 1 }, // 同VLAN通信
-      { from: 'pc3', to: 'pc1', vlanId: 2 }, // 跨VLAN通信
-      { from: 'pc6', to: 'pc7', vlanId: 3 }, // 同VLAN通信
-      { from: 'pc1', to: 'pc3', vlanId: 1 }  // 跨VLAN通信
+    const packetSequence: Array<{from: string, to: string}> = [
+      { from: 'pc1', to: 'pc2' }, // 同VLAN通信 (VLAN 1 -> VLAN 1)
+      { from: 'pc3', to: 'pc1' }, // 跨VLAN通信 (VLAN 2 -> VLAN 1)
+      { from: 'pc6', to: 'pc7' }, // 同VLAN通信 (VLAN 3 -> VLAN 3)
+      { from: 'pc1', to: 'pc3' }  // 跨VLAN通信 (VLAN 1 -> VLAN 2)
     ]
 
     let packetIndex = 0
-    const packetDelay = 2000 / animationSpeed
+    const packetDelay = 3500 / animationSpeed
     
     const interval = setInterval(() => {
       if (packetIndex < packetSequence.length) {
         const packetInfo = packetSequence[packetIndex]
         const fromDevice = devices.find(d => d.id === packetInfo.from)
-        const toDevice = devices.find(d => d.id === packetInfo.to)
+        const path = calculatePacketPath(packetInfo.from, packetInfo.to)
         
-        if (fromDevice && toDevice) {
+        if (path.length > 0 && fromDevice) {
           const packet: Packet = {
             id: `packet-${packetIndex}-${Date.now()}`,
             from: packetInfo.from,
             to: packetInfo.to,
-            vlanId: packetInfo.vlanId
+            vlanId: fromDevice.vlanId || 1,
+            path: path,
+            currentPathIndex: 0
           }
           
           setPackets(prev => [...prev, packet])
           
+          // 根据路径长度计算动画持续时间（每段1.2秒）
+          const segmentDuration = 1200 / animationSpeed
+          const animationDuration = (path.length - 1) * segmentDuration
+          
           // 使用setTimeout在动画完成后移除数据包
           setTimeout(() => {
             setPackets(prev => prev.filter(p => p.id !== packet.id))
-          }, (2000 / animationSpeed) + 100)
+          }, animationDuration + 100)
         }
         
         packetIndex++
@@ -612,15 +658,17 @@ export default function VLAN() {
             <AnimatePresence>
               {packets.map(packet => {
                 const vlan = vlans.find(v => v.id === packet.vlanId)
-                const fromDevice = devices.find(d => d.id === packet.from)
-                const toDevice = devices.find(d => d.id === packet.to)
                 
-                if (!fromDevice || !toDevice) return null
+                if (!packet.path || packet.path.length < 2) return null
                 
-                const fromX = fromDevice.x + 40
-                const fromY = fromDevice.y + 40
-                const toX = toDevice.x + 40
-                const toY = toDevice.y + 40
+                // 构建关键帧数组，使数据包沿着路径移动
+                const xKeyframes = packet.path.map(p => p.x)
+                const yKeyframes = packet.path.map(p => p.y)
+                const segmentDuration = 1.2 / animationSpeed
+                const totalDuration = (packet.path.length - 1) * segmentDuration
+                
+                // 为每个路径点创建时间点（均匀分布）
+                const pathTimes = packet.path.map((_, i) => i / (packet.path.length - 1))
                 
                 return (
                   <motion.div
@@ -630,21 +678,34 @@ export default function VLAN() {
                       backgroundColor: vlan?.color || '#666'
                     }}
                     initial={{ 
-                      x: fromX,
-                      y: fromY,
+                      x: packet.path[0].x,
+                      y: packet.path[0].y,
                       scale: 0
                     }}
                     animate={{ 
-                      x: toX,
-                      y: toY,
-                      scale: 1
+                      x: xKeyframes,
+                      y: yKeyframes,
+                      scale: [0, 1, 1, 0]
                     }}
                     exit={{ 
                       scale: 0
                     }}
                     transition={{ 
-                      duration: 1.5 / animationSpeed,
-                      ease: "easeInOut"
+                      x: {
+                        duration: totalDuration,
+                        ease: "easeInOut",
+                        times: pathTimes
+                      },
+                      y: {
+                        duration: totalDuration,
+                        ease: "easeInOut",
+                        times: pathTimes
+                      },
+                      scale: {
+                        times: [0, 0.1, 0.9, 1],
+                        duration: totalDuration,
+                        ease: "easeInOut"
+                      }
                     }}
                   >
                     <Activity size={16} />
