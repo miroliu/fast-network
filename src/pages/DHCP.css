@@ -228,6 +228,12 @@
   border-radius: 12px;
   padding: 1.5rem;
   border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  min-height: 600px;
+  height: 100%;
+  max-height: calc(100vh - 200px);
+  overflow: visible;
 }
 
 .visualization-header {
@@ -421,6 +427,7 @@
   gap: 0.5rem;
   margin-bottom: 1.5rem;
   flex-wrap: wrap;
+  flex-shrink: 0;
 }
 
 .step-indicator {
@@ -478,6 +485,10 @@
   border-radius: 8px;
   padding: 1rem;
   border: 1px solid var(--border);
+  flex-shrink: 0;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
 }
 
 .message-details h3 {
@@ -490,6 +501,9 @@
   background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(139, 92, 246, 0.05));
   border-radius: 8px;
   padding: 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .message-header {
