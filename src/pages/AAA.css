@@ -1,15 +1,12 @@
 .aaa-page {
   animation: fadeIn 0.5s ease-in;
   width: 100%;
-  height: 100%;
   margin: 0;
   padding: 1rem 2rem;
   min-height: calc(100vh - 80px);
-  height: calc(100vh - 80px);
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  overflow-y: auto;
   overflow-x: hidden;
 }
 
@@ -210,6 +207,7 @@
   flex: 1;
   min-height: 0;
   align-items: start;
+  width: 100%;
 }
 
 @media (max-width: 1200px) {
@@ -227,7 +225,8 @@
   display: flex;
   flex-direction: column;
   min-height: 600px;
-  overflow: visible;
+  overflow: hidden;
+  position: relative;
 }
 
 .visualization-header {
@@ -244,6 +243,7 @@
   margin: 0;
   font-size: 1.5rem;
   color: var(--text);
+  flex-shrink: 0;
 }
 
 .animation-controls {
@@ -339,6 +339,7 @@
   margin-bottom: 1.5rem;
   overflow: hidden;
   flex-shrink: 0;
+  isolation: isolate;
 }
 
 .connection-lines {
@@ -422,7 +423,11 @@
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   min-width: 150px;
+  max-width: 200px;
   border: 2px solid;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .message-bubble.authentication {
@@ -625,6 +630,8 @@
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  width: 100%;
+  min-width: 0;
 }
 
 .details-section {
@@ -632,6 +639,8 @@
   border-radius: 12px;
   padding: 1.5rem;
   border: 1px solid var(--border);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .details-section h2 {
@@ -813,6 +822,8 @@
   padding: 1.5rem;
   margin-bottom: 2rem;
   border: 1px solid var(--border);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .section-title {
@@ -913,6 +924,8 @@
   border-radius: 12px;
   padding: 1.5rem;
   border: 1px solid var(--border);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .knowledge-extension h2 {

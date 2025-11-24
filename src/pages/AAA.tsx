@@ -431,14 +431,14 @@ export default function AAA() {
                     key={index}
                     className="message-flow"
                     initial={{ 
-                      left: `${fromDevice.x}px`, 
-                      top: `${fromDevice.y}px`,
+                      x: fromDevice.x - 75,
+                      y: fromDevice.y - 40,
                       opacity: 0,
                       scale: 0
                     }}
                     animate={{ 
-                      left: `${toDevice.x}px`, 
-                      top: `${toDevice.y}px`,
+                      x: toDevice.x - 75,
+                      y: toDevice.y - 40,
                       opacity: 1,
                       scale: 1
                     }}
