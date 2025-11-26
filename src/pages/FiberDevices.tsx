@@ -214,7 +214,7 @@ export default function FiberDevices() {
             <strong>{lossEstimate.margin} dB</strong>
           </div>
         </div>
-        <p className="hint">余量 > 3 dB 则较健康，若为负数需要调整分光比或增加光放大器。</p>
+        <p className="hint">余量 &gt; 3 dB 较健康，若为负数需要调整分光比或增加光放大器。</p>
       </section>
     </div>
   )

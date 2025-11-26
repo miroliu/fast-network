@@ -1,0 +1,176 @@
+.fiber-cables-page {
+  padding: 2.5rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  color: #0f172a;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.page-hero {
+  text-align: center;
+}
+
+.page-hero h1 {
+  font-size: 2.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.page-hero p {
+  color: #475569;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.cable-selector,
+.connector-section,
+.delay-section,
+.quick-facts {
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 1.3rem;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+
+.cable-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.9rem;
+}
+
+.cable-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1rem;
+  text-align: left;
+  background: #f8fafc;
+}
+
+.cable-card.active {
+  border-color: #22d3ee;
+  box-shadow: 0 14px 35px rgba(34, 211, 238, 0.2);
+}
+
+.cable-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-bottom: 0.4rem;
+}
+
+.cable-detail {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.8rem;
+}
+
+.cable-detail ul {
+  padding-left: 1rem;
+  margin: 0.4rem 0 0;
+  color: #475569;
+}
+
+.connector-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+}
+
+.connector-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1rem;
+  background: #f8fafc;
+  text-align: left;
+}
+
+.connector-face {
+  height: 80px;
+  border-radius: 12px;
+  margin: 0.5rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.connector-face.upc {
+  background: #bfdbfe;
+}
+
+.connector-face.apc {
+  background: #bbf7d0;
+}
+
+.fiber-line {
+  position: absolute;
+  top: 35px;
+  left: 10px;
+  right: 10px;
+  height: 3px;
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.reflection {
+  position: absolute;
+  top: 25px;
+  right: 10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  animation: blink 1.5s infinite;
+}
+
+.delay-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.8rem;
+}
+
+.delay-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-weight: 600;
+}
+
+.delay-result {
+  margin-top: 0.6rem;
+  font-size: 1.1rem;
+  color: #0f172a;
+}
+
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.8rem;
+}
+
+.fact-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 0.9rem;
+  background: #f8fafc;
+}
+
+@keyframes blink {
+  0% { opacity: 0; }
+  50% { opacity: 0.8; }
+  100% { opacity: 0; }
+}
+
+@media (max-width: 640px) {
+  .fiber-cables-page {
+    padding: 2rem 1rem;
+  }
+}
+
+

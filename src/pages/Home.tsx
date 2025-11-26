@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { BookOpen, BarChart3, Zap, Network, Layers, Calculator, Shield, Boxes, Server, Globe2, Share2, Wifi, Wrench, Activity, Command, Zap as Bolt } from 'lucide-react'
+import { BookOpen, BarChart3, Zap, Network, Layers, Calculator, Shield, Boxes, Server, Globe2, Share2, Wifi, Wrench, Activity, Command, Zap as Bolt, Sparkles } from 'lucide-react'
 import './Home.css'
 
 export default function Home() {
@@ -66,6 +66,13 @@ export default function Home() {
       description: 'OLT/ONU/DWDM 能力与排障工具',
       path: '/fiber-devices',
       color: '#22d3ee'
+    },
+    {
+      icon: Sparkles,
+      title: '光纤线区别',
+      description: '单模/多模、UPC/APC 动画讲解',
+      path: '/fiber-cables',
+      color: '#f59e0b'
     },
     {
       icon: Command,
