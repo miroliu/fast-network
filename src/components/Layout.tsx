@@ -152,6 +152,13 @@ export default function Layout({ children }: LayoutProps) {
             <Wrench size={18} />
             <span>网络工具箱</span>
           </Link>
+          <Link
+            to="/vendor-commands"
+            className={`nav-item ${isActive('/vendor-commands') ? 'active' : ''}`}
+          >
+            <Command size={18} />
+            <span>厂商命令</span>
+          </Link>
 
         </div>
       </nav>

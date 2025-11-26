@@ -25,11 +25,17 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .section-header h2 {
   margin: 0;
+}
+
+.section-header p {
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: #475569;
 }
 
 .label-section,

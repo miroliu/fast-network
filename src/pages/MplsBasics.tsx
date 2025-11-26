@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Layers, Tag, Activity, ShieldCheck, Copy } from 'lucide-react'
+import { Layers, Tag, Activity, ShieldCheck, Copy, PackageCheck, Waypoints } from 'lucide-react'
 import './MplsBasics.css'
 
 const labelStacks = [
@@ -55,18 +55,19 @@ export default function MplsBasics() {
   return (
     <div className="mpls-basics-page">
       <header className="page-hero">
-        <h1>什么是 MPLS？</h1>
-        <p>Multi-Protocol Label Switching：把复杂的路由查表变成“贴标签快递”，一眼看懂入网路径与常见场景。</p>
+        <h1>用快递故事讲清 MPLS</h1>
+        <p>把每个数据包想象成快递包裹：入口 PE 是揽件员，贴上“客户标签 + 快递路线”，骨干节点只认标签不拆包，从而实现跨网的高速转发。</p>
       </header>
 
       <section className="label-section">
         <div className="section-header">
           <Tag size={18} />
-          <h2>标签栈互动</h2>
+          <h2>快递单有几层？</h2>
+          <p>调节滑杆，理解“一层/两层/三层标签”的常见含义。</p>
         </div>
         <div className="label-controls">
           <label>
-            <span>标签数量</span>
+            <span>快递单层数</span>
             <input
               type="range"
               min={1}
@@ -81,7 +82,7 @@ export default function MplsBasics() {
         <div className="label-stack">
           {Array.from({ length: labelCount }).map((_, idx) => (
             <div key={idx} className="label-chip">
-              Label {labelCount - idx}
+              {idx === labelCount - 1 ? '里层：客户/VRF' : idx === labelCount - 2 ? '外层：传输/骨干' : '额外：TE / QoS'}
             </div>
           ))}
         </div>
@@ -90,7 +91,8 @@ export default function MplsBasics() {
       <section className="flow-section">
         <div className="section-header">
           <Activity size={18} />
-          <h2>PE → P → PE 动画</h2>
+          <h2>数据包走一遍</h2>
+          <p>点击节点，看“快递包裹”在各角色的动作。</p>
         </div>
         <div className="flow-board">
           {nodeFlow.map(node => (
@@ -109,7 +111,8 @@ export default function MplsBasics() {
       <section className="flavor-section">
         <div className="section-header">
           <Layers size={18} />
-          <h2>应用场景图解</h2>
+          <h2>常见玩法</h2>
+          <p>选择一个，看看标签组合与适用场景。</p>
         </div>
         <div className="flavor-grid">
           {labelStacks.map(stack => (
@@ -130,8 +133,9 @@ export default function MplsBasics() {
 
       <section className="traffic-section">
         <div className="section-header">
-          <Activity size={18} />
-          <h2>主备流量滑杆</h2>
+          <Waypoints size={18} />
+          <h2>主备分流模拟</h2>
+          <p>调节滑杆，模拟主/备路径拆分的偏好。</p>
         </div>
         <label className="traffic-slider">
           <span>主路径承载比例</span>
@@ -150,7 +154,7 @@ export default function MplsBasics() {
       <section className="command-section">
         <div className="section-header">
           <ShieldCheck size={18} />
-          <h2>快速启用 MPLS 环境</h2>
+          <h2>常用启用命令</h2>
         </div>
         <div className="command-grid">
           {commandSnippets.map(snippet => (
@@ -162,6 +166,7 @@ export default function MplsBasics() {
                 </button>
               </div>
               <pre>{snippet.content}</pre>
+              <p className="command-note"><PackageCheck size={14} />贴好标签的“快递单”（LDP）才能在骨干上行走。</p>
             </div>
           ))}
         </div>
