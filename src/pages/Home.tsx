@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { BookOpen, BarChart3, Zap, Brain, Network, Layers, Calculator, Shield, Boxes, Server } from 'lucide-react'
+import { BookOpen, BarChart3, Zap, Brain, Network, Layers, Calculator, Shield, Boxes, Server, Globe2 } from 'lucide-react'
 import './Home.css'
 
 export default function Home() {
@@ -66,6 +66,13 @@ export default function Home() {
       description: 'RADIUS、TACACS+认证详解',
       path: '/aaa',
       color: '#10b981'
+    },
+    {
+      icon: Globe2,
+      title: '组网技术',
+      description: 'VPN、IPSec、SD-WAN交互式指南',
+      path: '/network-tech',
+      color: '#3b82f6'
     },
     {
       icon: Boxes,
@@ -136,6 +143,12 @@ export default function Home() {
           <div className="step-arrow">→</div>
           <div className="step">
             <div className="step-number">5</div>
+            <h3>组网技术</h3>
+            <p>理解VPN、IPSec、SD-WAN场景组合</p>
+          </div>
+          <div className="step-arrow">→</div>
+          <div className="step">
+            <div className="step-number">6</div>
             <h3>实践测试</h3>
             <p>通过测验巩固所学知识</p>
           </div>
