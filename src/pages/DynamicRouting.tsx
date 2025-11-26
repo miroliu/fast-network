@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Activity, ListTree, Map, Radio, RefreshCcw, Settings2, ShieldCheck, Wifi } from 'lucide-react'
+import { Activity, ListTree, Map, Radio, RefreshCcw, Settings2, ShieldCheck, Wifi, Lightbulb } from 'lucide-react'
 import './DynamicRouting.css'
 
 type ProtocolId = 'rip' | 'ospf' | 'eigrp' | 'bgp'
@@ -141,6 +141,29 @@ const metricLabel: Record<ProtocolId, string> = {
   eigrp: '综合度量',
   bgp: 'LocalPref'
 }
+
+const quickGuide = [
+  {
+    title: '1. 先选协议',
+    detail: '根据网络规模选择 RIP/OSPF/EIGRP/BGP，卡片上有最佳场景提示。',
+    icon: Settings2
+  },
+  {
+    title: '2. 填关键参数',
+    detail: '定时器、区域号、K值等必须与邻居一致，可直接在左侧表单调整。',
+    icon: Activity
+  },
+  {
+    title: '3. 看邻居与同步',
+    detail: '右侧进度条展示“发现 → 同步 → 计算 → 安装”的过程，点自动演示即可循环播放。',
+    icon: RefreshCcw
+  },
+  {
+    title: '4. 校验接口与路由',
+    detail: '底部接口表与路由表实时反映度量结果，关闭接口可立刻看到收敛变化。',
+    icon: Wifi
+  }
+]
 
 export default function DynamicRouting() {
   const [protocol, setProtocol] = useState<ProtocolId>('rip')
@@ -508,6 +531,27 @@ export default function DynamicRouting() {
           </button>
         </div>
       </header>
+
+      <section className="plain-guide">
+        <div className="guide-heading">
+          <Lightbulb size={18} />
+          <span>四步理解/操作提示</span>
+        </div>
+        <div className="guide-grid">
+          {quickGuide.map(item => {
+            const Icon = item.icon
+            return (
+              <div key={item.title} className="guide-card">
+                <Icon size={18} />
+                <div>
+                  <strong>{item.title}</strong>
+                  <p>{item.detail}</p>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </section>
 
       <section className="protocol-selector">
         {protocolCards.map(card => (
