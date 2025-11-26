@@ -8,21 +8,24 @@ const deviceTypes = [
     name: 'OLT（光线路终端）',
     description: '机房“光交换机”，把一束光拆分成很多支路，服务多个用户。',
     highlights: ['PON 口密度', '保护/倒换', '多业务板卡（语音/视频）'],
-    notes: '常见 GPON / XG(S)-PON，需关注电源冗余和热插拔板卡。'
+    notes: '常见 GPON / XG(S)-PON，需关注电源冗余和热插拔板卡。',
+    checklist: ['确认 PON 接口类型与许可', '规划分光比（1:32 / 1:64）', '配置 DBA / QoS 策略']
   },
   {
     id: 'onu',
     name: 'ONU/ONT（用户侧光猫）',
     description: '用户端的小盒子，把光信号“翻译”成网线/Wi-Fi/语音。',
     highlights: ['桥模式/路由模式', 'FXS 语音口', 'Wi-Fi 6 / 多 GE 端口'],
-    notes: '需检查 SN/LOID、光功率在 -27~-8 dBm 之间。'
+    notes: '需检查 SN/LOID、光功率在 -27~-8 dBm 之间。',
+    checklist: ['绑定 SN/LOID 与 VLAN', '测量 ONU 光功率', '设置 Wi-Fi / 语音参数']
   },
   {
     id: 'dwdm',
     name: 'DWDM/CWDM 传输设备',
     description: '把多束不同颜色的光叠在一根光纤里，实现超大带宽传输。',
     highlights: ['波分复用/解复用', 'EDFA 光放大', 'ROADM 动态调度'],
-    notes: '部署前要算好光功率预算，必要时加放大器。'
+    notes: '部署前要算好光功率预算，必要时加放大器。',
+    checklist: ['规划波长与网元', '配置保护/倒换', '开启光层 OTDR 监控']
   }
 ]
 

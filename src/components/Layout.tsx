@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { Network, BookOpen, BarChart3, Calculator, ChevronDown, Shield, Boxes, GitBranch, Activity, Server, Globe2, Share2, Wifi, Wrench, Command, Layers, Zap, Sparkles } from 'lucide-react'
+import { Network, BookOpen, BarChart3, Calculator, ChevronDown, Shield, Boxes, GitBranch, Activity, Server, Globe2, Share2, Wifi, Wrench, Command, Layers, Zap, Sparkles, CircuitBoard } from 'lucide-react'
 import { useState, useRef, useEffect } from 'react'
 import './Layout.css'
 
@@ -57,6 +57,7 @@ export default function Layout({ children }: LayoutProps) {
         { path: '/aaa', label: 'AAA认证', icon: Shield },
         { path: '/vlan', label: 'VLAN配置', icon: Boxes },
         { path: '/stp', label: 'STP/RSTP/MSTP', icon: GitBranch },
+        { path: '/sdn-intro', label: 'SDN基础', icon: CircuitBoard },
       ]
     }
   ]

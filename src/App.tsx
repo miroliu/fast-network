@@ -17,6 +17,7 @@ import RoutingSwitch from './pages/RoutingSwitch'
 import WlanInfrastructure from './pages/WlanInfrastructure'
 import NetworkTools from './pages/NetworkTools'
 import VendorCommands from './pages/VendorCommands'
+import SdnIntro from './pages/SdnIntro'
 import DynamicRouting from './pages/DynamicRouting'
 import DHCP from './pages/DHCP'
 import AAA from './pages/AAA'
@@ -51,6 +52,7 @@ function App() {
           <Route path="/wlan" element={<WlanInfrastructure />} />
           <Route path="/network-tools" element={<NetworkTools />} />
           <Route path="/vendor-commands" element={<VendorCommands />} />
+          <Route path="/sdn-intro" element={<SdnIntro />} />
           <Route path="/dynamic-routing" element={<DynamicRouting />} />
           <Route path="/aaa" element={<AAA />} />
           <Route path="/vlan" element={<VLAN />} />
