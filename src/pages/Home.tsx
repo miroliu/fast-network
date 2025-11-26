@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { BookOpen, BarChart3, Zap, Brain, Network, Layers, Calculator, Route, Shield, Boxes } from 'lucide-react'
+import { BookOpen, BarChart3, Zap, Brain, Network, Layers, Calculator, Shield, Boxes } from 'lucide-react'
 import './Home.css'
 
 export default function Home() {
@@ -52,13 +52,6 @@ export default function Home() {
       description: '动态主机配置协议详解',
       path: '/dhcp',
       color: '#06b6d4'
-    },
-    {
-      icon: Route,
-      title: '高级路由',
-      description: 'IS-IS、OSPF、BGP、STP详解',
-      path: '/advanced-routing',
-      color: '#ec4899'
     },
     {
       icon: Shield,

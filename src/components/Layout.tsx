@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { Network, BookOpen, Brain, BarChart3, Calculator, Route, ChevronDown, Shield, Boxes, GitBranch, Activity } from 'lucide-react'
+import { Network, BookOpen, Brain, BarChart3, Calculator, ChevronDown, Shield, Boxes, GitBranch, Activity } from 'lucide-react'
 import { useState, useRef, useEffect } from 'react'
 import './Layout.css'
 
@@ -44,7 +44,6 @@ export default function Layout({ children }: LayoutProps) {
     {
       label: '高级',
       items: [
-        { path: '/advanced-routing', label: '高级路由', icon: Route },
         { path: '/dynamic-routing', label: '动态路由配置', icon: Activity },
         { path: '/aaa', label: 'AAA认证', icon: Shield },
         { path: '/vlan', label: 'VLAN配置', icon: Boxes },
