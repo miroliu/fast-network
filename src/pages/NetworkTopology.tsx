@@ -117,6 +117,51 @@ export default function NetworkTopology() {
     setDecapsulationStage(0)
   }, [selectedTopology])
 
+  const getPathLinkIndices = (startId: string, endId: string, linksList: Link[]) => {
+    const adj = new Map<string, string[]>()
+    linksList.forEach(link => {
+      adj.set(link.source, [...(adj.get(link.source) ?? []), link.target])
+      adj.set(link.target, [...(adj.get(link.target) ?? []), link.source])
+    })
+
+    const queue = [startId]
+    const prev = new Map<string, string | null>([[startId, null]])
+
+    while (queue.length > 0) {
+      const current = queue.shift() as string
+      if (current === endId) break
+      for (const next of adj.get(current) ?? []) {
+        if (!prev.has(next)) {
+          prev.set(next, current)
+          queue.push(next)
+        }
+      }
+    }
+
+    if (!prev.has(endId)) return []
+    const pathNodes: string[] = []
+    let node: string | null = endId
+    while (node) {
+      pathNodes.push(node)
+      node = prev.get(node) ?? null
+    }
+    pathNodes.reverse()
+
+    const linkIndices: number[] = []
+    for (let i = 0; i < pathNodes.length - 1; i++) {
+      const from = pathNodes[i]
+      const to = pathNodes[i + 1]
+      const index = linksList.findIndex(link =>
+        (link.source === from && link.target === to) ||
+        (link.source === to && link.target === from)
+      )
+      if (index !== -1) {
+        linkIndices.push(index)
+      }
+    }
+    return linkIndices
+  }
+
   const startDataFlow = () => {
     setIsAnimating(true)
     setShowEncapsulation(true)
@@ -164,8 +209,20 @@ export default function NetworkTopology() {
                 }
               }
             } else {
-              // 对于其他拓扑，使用所有链路
-              linkIndices = currentLinks.map((_, index) => index)
+              const sourceNode =
+                topology.nodes.find(n => n.type === 'client') ??
+                topology.nodes.find(n => n.type === 'router' || n.type === 'server') ??
+                topology.nodes[0]
+
+              const targetNode =
+                [...topology.nodes]
+                  .reverse()
+                  .find(n => n.id !== sourceNode?.id && (n.type === 'server' || n.type === 'client' || n.type === 'router')) ??
+                topology.nodes[topology.nodes.length - 1]
+
+              if (sourceNode && targetNode) {
+                linkIndices = getPathLinkIndices(sourceNode.id, targetNode.id, currentLinks)
+              }
             }
             
             // 如果没有找到合适的链路，使用所有链路
@@ -243,9 +300,14 @@ export default function NetworkTopology() {
     const svg = d3.select(svgRef.current)
     svg.selectAll('*').remove()
 
-    const width = 800
+    const containerWidth = svgRef.current.parentElement?.clientWidth ?? 800
+    const width = Math.min(900, containerWidth)
     const height = 500
-    svg.attr('width', width).attr('height', height)
+    svg
+      .attr('width', width)
+      .attr('height', height)
+      .attr('viewBox', `0 0 ${width} ${height}`)
+      .attr('preserveAspectRatio', 'xMidYMid meet')
 
     // 为总线型拓扑设置特殊布局
     const isBusTopology = selectedTopology === 'bus'
