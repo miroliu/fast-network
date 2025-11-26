@@ -38,12 +38,26 @@ const southProtocols = [
   { name: 'gRPC / gNMI', desc: '现代接口，配合 protobuf，实现高效遥测与配置。' }
 ]
 
+const sdnStory = [
+  { step: '01', title: '接收需求', detail: '业务系统提出“把 HR 系统限速”或“给语音会议优先级”。' },
+  { step: '02', title: '控制器算路线', detail: '控制器把需求翻译成策略：哪些 IP → 哪些 QoS / ACL / VLAN。' },
+  { step: '03', title: '设备执行', detail: '交换机收到流表，只需照做即可。出问题可以随时回滚。' }
+]
+
+const sdnFaq = [
+  { q: 'SDN 会替代传统网络吗？', a: '不是“替代”，而是把控制面抽出来集中管理。交换机仍然负责转发，只是听控制器的。' },
+  { q: '是不是只有 OpenFlow 才算 SDN？', a: '不一定。只要控制/转发分离、支持 API 和集中策略，都可以称为 SDN 思路。' },
+  { q: '对现有网络影响大吗？', a: '可以逐步引入，例如先用控制器管理核心交换机或 WAN，边界设备保持原有协议。' }
+]
+
 export default function SdnIntro() {
   const [activePlane, setActivePlane] = useState(planes[0])
   const [activeStep, setActiveStep] = useState(controllerFlows[0])
   const [automationLevel, setAutomationLevel] = useState(60)
   const [isLegacy, setIsLegacy] = useState(true)
   const [protocolIndex, setProtocolIndex] = useState(0)
+  const [usecaseIndex, setUsecaseIndex] = useState(0)
+  const [expandedFaq, setExpandedFaq] = useState<string | null>(null)
 
   const automationTip = useMemo(() => {
     if (automationLevel < 40) return '更多依赖人工配置，变更慢但较可控。'
@@ -61,6 +75,22 @@ export default function SdnIntro() {
         <h1>软件定义网络（SDN）</h1>
         <p>把控制权集中到“网络大脑”，交换机负责执行，控制器负责思考，让网络像自动驾驶一样可编程。</p>
       </header>
+
+      <section className="story-section">
+        <div className="section-header">
+          <Sparkles size={18} />
+          <h2>一句话故事版</h2>
+        </div>
+        <div className="story-grid">
+          {sdnStory.map(item => (
+            <div key={item.step} className="story-card">
+              <span>{item.step}</span>
+              <h4>{item.title}</h4>
+              <p>{item.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section className="plane-section">
         <div className="section-header">
@@ -176,13 +206,20 @@ export default function SdnIntro() {
           <h2>常见落地场景</h2>
         </div>
         <div className="usecase-grid">
-          {sdnUseCases.map(use => (
-            <div key={use.title} className="usecase-card">
+          {sdnUseCases.map((use, idx) => (
+            <button
+              key={use.title}
+              className={`usecase-card ${usecaseIndex === idx ? 'active' : ''}`}
+              onClick={() => setUsecaseIndex(idx)}
+            >
               <h4>{use.title}</h4>
               <p>{use.detail}</p>
-            </div>
+            </button>
           ))}
         </div>
+        <p className="usecase-tip">
+          当前聚焦：{sdnUseCases[usecaseIndex].title} —— {sdnUseCases[usecaseIndex].detail}
+        </p>
       </section>
 
       <section className="analogy-section">
@@ -196,6 +233,28 @@ export default function SdnIntro() {
               <h4>{item.title}</h4>
               <p>{item.detail}</p>
             </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="faq-section">
+        <div className="section-header">
+          <Info size={18} />
+          <h2>常见疑问</h2>
+        </div>
+        <div className="faq-list">
+          {sdnFaq.map(item => (
+            <button
+              key={item.q}
+              className={`faq-item ${expandedFaq === item.q ? 'open' : ''}`}
+              onClick={() => setExpandedFaq(prev => (prev === item.q ? null : item.q))}
+            >
+              <div className="faq-question">
+                <span>{item.q}</span>
+                <strong>{expandedFaq === item.q ? '-' : '+'}</strong>
+              </div>
+              {expandedFaq === item.q && <p>{item.a}</p>}
+            </button>
           ))}
         </div>
       </section>

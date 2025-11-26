@@ -28,6 +28,7 @@
   margin-bottom: 0.8rem;
 }
 
+.story-section,
 .plane-section,
 .comparison-section,
 .flow-section,
@@ -35,7 +36,8 @@
 .protocol-section,
 .automation-section,
 .usecase-section,
-.analogy-section {
+.analogy-section,
+.faq-section {
   border: 1px solid #e2e8f0;
   border-radius: 18px;
   padding: 1.3rem;
@@ -98,18 +100,29 @@
 }
 
 .benefit-grid,
-.usecase-grid {
+.usecase-grid,
+.analogy-grid,
+.protocol-grid,
+.faq-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 0.8rem;
 }
 
 .benefit-card,
-.usecase-card {
+.usecase-card,
+.analogy-card,
+.protocol-card {
   border: 1px solid #e2e8f0;
   border-radius: 14px;
   padding: 0.9rem;
   background: #f8fafc;
+}
+
+.usecase-card.active,
+.protocol-card.active {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.12);
 }
 
 .slider-field {
@@ -120,6 +133,64 @@
 }
 
 .automation-tip {
+  margin-top: 0.4rem;
+  color: #475569;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.8rem;
+}
+
+.story-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1rem;
+  background: #f8fafc;
+}
+
+.story-card span {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  background: #3b82f6;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.usecase-tip {
+  margin-top: 0.5rem;
+  color: #475569;
+}
+
+.faq-list {
+  grid-template-columns: 1fr;
+}
+
+.faq-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.8rem;
+  background: #fff;
+  text-align: left;
+}
+
+.faq-item.open {
+  border-color: #10b981;
+  background: #ecfdf5;
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.faq-item p {
   margin-top: 0.4rem;
   color: #475569;
 }
@@ -137,38 +208,6 @@
 .legacy-tip {
   margin-top: 0.5rem;
   color: #475569;
-}
-
-.protocol-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 0.8rem;
-}
-
-.protocol-card {
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 0.9rem;
-  background: #f8fafc;
-  text-align: left;
-}
-
-.protocol-card.active {
-  border-color: #3b82f6;
-  background: rgba(59, 130, 246, 0.12);
-}
-
-.analogy-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 0.8rem;
-}
-
-.analogy-card {
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 0.9rem;
-  background: #fff;
 }
 
 @media (max-width: 640px) {
