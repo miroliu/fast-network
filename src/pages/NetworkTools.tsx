@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Calculator, Clock, Copy, Info, MapPin, Search, Server } from 'lucide-react'
+import { Calculator, Clock, Copy, Info, MapPin, Search, Server, TerminalSquare, Layers3, ActivitySquare } from 'lucide-react'
 import './NetworkTools.css'
 
 const portReferences = [
@@ -24,6 +24,15 @@ export default function NetworkTools() {
   const [portSearch, setPortSearch] = useState('')
   const [distanceKm, setDistanceKm] = useState(500)
   const [mtu, setMtu] = useState(1500)
+  const [pingTarget, setPingTarget] = useState('8.8.8.8')
+  const [pingCount, setPingCount] = useState(5)
+  const [pingSize, setPingSize] = useState(64)
+  const [pingInterval, setPingInterval] = useState(1)
+  const [vlanPrefix, setVlanPrefix] = useState('VLAN')
+  const [vlanStart, setVlanStart] = useState(10)
+  const [vlanCount, setVlanCount] = useState(5)
+  const [bandwidthValue, setBandwidthValue] = useState(1)
+  const [bandwidthUnit, setBandwidthUnit] = useState<'Gbps' | 'Mbps' | 'MB/s'>('Gbps')
 
   const cidrResult = useMemo(() => {
     try {
@@ -71,6 +80,38 @@ export default function NetworkTools() {
   const copyToClipboard = (text: string) => {
     navigator.clipboard?.writeText(text).catch(() => {})
   }
+
+  const pingCommands = useMemo(() => {
+    const win = `ping ${pingTarget} -n ${pingCount} -l ${pingSize}`
+    const linux = `ping ${pingTarget} -c ${pingCount} -s ${pingSize} -i ${pingInterval}`
+    return { win, linux }
+  }, [pingTarget, pingCount, pingSize, pingInterval])
+
+  const vlanPlan = useMemo(() => {
+    return Array.from({ length: Math.max(0, vlanCount) }).map((_, idx) => {
+      const vlanId = vlanStart + idx
+      return {
+        vlanId,
+        name: `${vlanPrefix}-${vlanId}`,
+        subnet: `192.168.${vlanId}.0/24`
+      }
+    })
+  }, [vlanPrefix, vlanStart, vlanCount])
+
+  const bandwidthResult = useMemo(() => {
+    const bitsPerSec =
+      bandwidthUnit === 'Gbps'
+        ? bandwidthValue * 1_000_000_000
+        : bandwidthUnit === 'Mbps'
+          ? bandwidthValue * 1_000_000
+          : bandwidthValue * 8_000_000
+    return {
+      Gbps: (bitsPerSec / 1_000_000_000).toFixed(3),
+      Mbps: (bitsPerSec / 1_000_000).toFixed(1),
+      'MB/s': (bitsPerSec / 8_000_000).toFixed(1),
+      'Bytes/s': (bitsPerSec / 8).toLocaleString()
+    }
+  }, [bandwidthValue, bandwidthUnit])
 
   return (
     <div className="network-tools-page">
@@ -120,6 +161,109 @@ export default function NetworkTools() {
         ) : (
           <p className="hint">请输入合法的 IPv4/CIDR 表达式。</p>
         )}
+      </section>
+
+      <section className="tool-section">
+        <div className="section-header">
+          <TerminalSquare size={18} />
+          <h2>Ping/连通性命令生成</h2>
+        </div>
+        <div className="ping-grid">
+          <label>
+            <span>目标 IP / 域名</span>
+            <input value={pingTarget} onChange={e => setPingTarget(e.target.value)} />
+          </label>
+          <label>
+            <span>次数</span>
+            <input type="number" min={1} value={pingCount} onChange={e => setPingCount(Number(e.target.value))} />
+          </label>
+          <label>
+            <span>包长 (bytes)</span>
+            <input type="number" min={32} value={pingSize} onChange={e => setPingSize(Number(e.target.value))} />
+          </label>
+          <label>
+            <span>间隔 (s)</span>
+            <input type="number" min={1} value={pingInterval} onChange={e => setPingInterval(Number(e.target.value))} />
+          </label>
+        </div>
+        <div className="command-cards">
+          <div>
+            <h4>Windows</h4>
+            <code>{pingCommands.win}</code>
+            <button onClick={() => copyToClipboard(pingCommands.win)}>
+              <Copy size={14} />复制
+            </button>
+          </div>
+          <div>
+            <h4>Linux / macOS</h4>
+            <code>{pingCommands.linux}</code>
+            <button onClick={() => copyToClipboard(pingCommands.linux)}>
+              <Copy size={14} />复制
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section className="tool-section">
+        <div className="section-header">
+          <Layers3 size={18} />
+          <h2>VLAN 规划速览</h2>
+        </div>
+        <div className="vlan-grid">
+          <label>
+            <span>命名前缀</span>
+            <input value={vlanPrefix} onChange={e => setVlanPrefix(e.target.value)} />
+          </label>
+          <label>
+            <span>起始 VLAN</span>
+            <input type="number" min={1} max={4094} value={vlanStart} onChange={e => setVlanStart(Number(e.target.value))} />
+          </label>
+          <label>
+            <span>数量</span>
+            <input type="number" min={1} max={50} value={vlanCount} onChange={e => setVlanCount(Number(e.target.value))} />
+          </label>
+        </div>
+        <div className="vlan-table">
+          <div className="vlan-header">
+            <span>VLAN ID</span>
+            <span>名称</span>
+            <span>建议子网</span>
+          </div>
+          {vlanPlan.map(item => (
+            <div key={item.vlanId} className="vlan-row">
+              <span>{item.vlanId}</span>
+              <span>{item.name}</span>
+              <span>{item.subnet}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="tool-section">
+        <div className="section-header">
+          <ActivitySquare size={18} />
+          <h2>带宽/吞吐换算</h2>
+        </div>
+        <div className="bandwidth-grid">
+          <label>
+            <span>数值</span>
+            <input type="number" min={0} value={bandwidthValue} onChange={e => setBandwidthValue(Number(e.target.value))} />
+          </label>
+          <label>
+            <span>单位</span>
+            <select value={bandwidthUnit} onChange={e => setBandwidthUnit(e.target.value as typeof bandwidthUnit)}>
+              <option value="Gbps">Gbps</option>
+              <option value="Mbps">Mbps</option>
+              <option value="MB/s">MB/s</option>
+            </select>
+          </label>
+        </div>
+        <div className="bandwidth-result">
+          <div><span>Gbps</span><strong>{bandwidthResult.Gbps}</strong></div>
+          <div><span>Mbps</span><strong>{bandwidthResult.Mbps}</strong></div>
+          <div><span>MB/s</span><strong>{bandwidthResult['MB/s']}</strong></div>
+          <div><span>Bytes/s</span><strong>{bandwidthResult['Bytes/s']}</strong></div>
+        </div>
       </section>
 
       <section className="tool-section">

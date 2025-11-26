@@ -8,10 +8,12 @@ import PacketFlow from './pages/PacketFlow'
 import Protocols from './pages/Protocols'
 import SubnetMask from './pages/SubnetMask'
 import NetworkDevices from './pages/NetworkDevices'
+import MplsVpn from './pages/MplsVpn'
 import NetworkTech from './pages/NetworkTech'
 import RoutingSwitch from './pages/RoutingSwitch'
 import WlanInfrastructure from './pages/WlanInfrastructure'
 import NetworkTools from './pages/NetworkTools'
+import VendorCommands from './pages/VendorCommands'
 import DynamicRouting from './pages/DynamicRouting'
 import DHCP from './pages/DHCP'
 import AAA from './pages/AAA'
@@ -37,10 +39,12 @@ function App() {
           <Route path="/subnet-mask" element={<SubnetMask />} />
           <Route path="/dhcp" element={<DHCP />} />
           <Route path="/network-devices" element={<NetworkDevices />} />
+          <Route path="/mpls-vpn" element={<MplsVpn />} />
           <Route path="/network-tech" element={<NetworkTech />} />
           <Route path="/routing-switch" element={<RoutingSwitch />} />
           <Route path="/wlan" element={<WlanInfrastructure />} />
           <Route path="/network-tools" element={<NetworkTools />} />
+          <Route path="/vendor-commands" element={<VendorCommands />} />
           <Route path="/dynamic-routing" element={<DynamicRouting />} />
           <Route path="/aaa" element={<AAA />} />
           <Route path="/vlan" element={<VLAN />} />

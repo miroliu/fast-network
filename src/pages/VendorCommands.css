@@ -1,0 +1,134 @@
+.vendor-page {
+  padding: 2.5rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  color: #0f172a;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.page-hero {
+  text-align: center;
+}
+
+.page-hero h1 {
+  font-size: 2.3rem;
+  margin-bottom: 0.6rem;
+}
+
+.page-hero p {
+  color: #475569;
+}
+
+.selector-panel {
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 1.2rem;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.toggle-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.toggle-group button {
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  padding: 0.4rem 1.1rem;
+  background: #f8fafc;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle-group button.active {
+  border-color: #6366f1;
+  background: rgba(99, 102, 241, 0.12);
+  color: #3730a3;
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.4rem 0.6rem;
+}
+
+.search-field input {
+  border: none;
+  flex: 1;
+  font-size: 1rem;
+}
+
+.command-section {
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 1.3rem;
+  background: rgba(248, 250, 252, 0.9);
+}
+
+.command-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.command-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1rem;
+  background: #fff;
+}
+
+.command-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.6rem;
+  color: #0f172a;
+}
+
+.command-card pre {
+  white-space: pre-wrap;
+  font-family: 'Fira Code', Consolas, monospace;
+  font-size: 0.85rem;
+  margin: 0 0 0.6rem;
+  color: #1f2937;
+}
+
+.command-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.command-footer button {
+  border: none;
+  background: transparent;
+  color: #6366f1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+}
+
+.hint {
+  color: #94a3b8;
+}
+
+@media (max-width: 640px) {
+  .vendor-page {
+    padding: 2rem 1rem;
+  }
+}
+
+

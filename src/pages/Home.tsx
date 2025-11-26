@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { BookOpen, BarChart3, Zap, Network, Layers, Calculator, Shield, Boxes, Server, Globe2, Share2, Wifi, Wrench } from 'lucide-react'
+import { BookOpen, BarChart3, Zap, Network, Layers, Calculator, Shield, Boxes, Server, Globe2, Share2, Wifi, Wrench, Activity, TerminalSquare } from 'lucide-react'
 import './Home.css'
 
 export default function Home() {
@@ -59,6 +59,20 @@ export default function Home() {
       description: '路由器、交换机、防火墙部署指南',
       path: '/network-devices',
       color: '#ec4899'
+    },
+    {
+      icon: TerminalSquare,
+      title: '厂商命令',
+      description: '华为/思科/华三常用命令速查',
+      path: '/vendor-commands',
+      color: '#0ea5e9'
+    },
+    {
+      icon: Activity,
+      title: 'MPLS VPN',
+      description: 'PE/CE 配置流程与标签转发',
+      path: '/mpls-vpn',
+      color: '#22c55e'
     },
     {
       icon: Shield,

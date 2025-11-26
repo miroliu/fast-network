@@ -177,6 +177,113 @@
   margin: 0.2rem 0;
 }
 
+.ping-grid,
+.vlan-grid,
+.bandwidth-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.ping-grid label,
+.vlan-grid label,
+.bandwidth-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: #475569;
+}
+
+.ping-grid input,
+.vlan-grid input,
+.bandwidth-grid input,
+.bandwidth-grid select {
+  border: 1px solid #cbd5f5;
+  border-radius: 10px;
+  padding: 0.5rem 0.65rem;
+}
+
+.command-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.command-cards div {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 0.9rem;
+  background: #f8fafc;
+  position: relative;
+}
+
+.command-cards code {
+  display: block;
+  font-family: 'Fira Code', Consolas, monospace;
+  font-size: 0.85rem;
+  margin: 0.5rem 0;
+  color: #0f172a;
+}
+
+.command-cards button {
+  border: none;
+  background: transparent;
+  color: #6366f1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+}
+
+.vlan-table {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.vlan-header,
+.vlan-row {
+  display: grid;
+  grid-template-columns: 0.6fr 1fr 1.2fr;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+.vlan-header {
+  background: #f1f5f9;
+  font-weight: 600;
+}
+
+.vlan-row:nth-child(odd) {
+  background: #f8fafc;
+}
+
+.bandwidth-result {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.bandwidth-result div {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.8rem;
+  background: #f8fafc;
+  text-align: center;
+}
+
+.bandwidth-result span {
+  display: block;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.bandwidth-result strong {
+  font-size: 1.1rem;
+}
+
 .checklist {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
