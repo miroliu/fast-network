@@ -1,0 +1,205 @@
+.network-tools-page {
+  padding: 2.5rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  color: #0f172a;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.page-hero {
+  text-align: center;
+}
+
+.page-hero h1 {
+  font-size: 2.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.page-hero p {
+  color: #475569;
+}
+
+.tool-section {
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.05);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.input-inline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+.input-inline input {
+  border: 1px solid #cbd5f5;
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+  font-size: 1rem;
+}
+
+.cidr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.cidr-grid > div {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 0.9rem;
+  background: #f8fafc;
+  position: relative;
+}
+
+.cidr-grid span {
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.cidr-grid strong {
+  display: block;
+  font-size: 1.2rem;
+  margin-top: 0.35rem;
+}
+
+.cidr-grid button {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: center;
+  font-size: 0.78rem;
+  color: #6366f1;
+  cursor: pointer;
+}
+
+.hint {
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.range-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.range-group label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: #475569;
+}
+
+.range-group input {
+  border: 1px solid #cbd5f5;
+  border-radius: 10px;
+  padding: 0.55rem 0.75rem;
+}
+
+.distance-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.distance-presets button {
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  background: #fff;
+  font-weight: 600;
+}
+
+.latency-card {
+  border: 1px solid #c7d2fe;
+  border-radius: 16px;
+  padding: 1rem;
+  background: linear-gradient(135deg, #eef2ff, #fdf4ff);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.latency-card div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+}
+
+.latency-card strong {
+  font-size: 1.3rem;
+}
+
+.port-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.port-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 0.9rem;
+  background: #f8fafc;
+}
+
+.port-card strong {
+  font-size: 1.4rem;
+  color: #0f172a;
+}
+
+.port-card h4 {
+  margin: 0.2rem 0;
+}
+
+.checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.8rem;
+}
+
+.checklist > div {
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 0.9rem;
+  display: flex;
+  gap: 0.6rem;
+  background: #f8fafc;
+}
+
+.checklist strong {
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .network-tools-page {
+    padding: 2rem 1rem;
+  }
+}
+
+

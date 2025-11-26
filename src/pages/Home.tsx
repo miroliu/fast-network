@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { BookOpen, BarChart3, Zap, Network, Layers, Calculator, Shield, Boxes, Server, Globe2, Share2, Wifi } from 'lucide-react'
+import { BookOpen, BarChart3, Zap, Network, Layers, Calculator, Shield, Boxes, Server, Globe2, Share2, Wifi, Wrench } from 'lucide-react'
 import './Home.css'
 
 export default function Home() {
@@ -73,6 +73,13 @@ export default function Home() {
       description: 'AC/AP角色与部署调优',
       path: '/wlan',
       color: '#0ea5e9'
+    },
+    {
+      icon: Wrench,
+      title: '网络工具箱',
+      description: '子网/端口/时延速算工具',
+      path: '/network-tools',
+      color: '#f97316'
     },
     {
       icon: Share2,

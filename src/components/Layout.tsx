@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { Network, BookOpen, BarChart3, Calculator, ChevronDown, Shield, Boxes, GitBranch, Activity, Server, Globe2, Share2, Wifi } from 'lucide-react'
+import { Network, BookOpen, BarChart3, Calculator, ChevronDown, Shield, Boxes, GitBranch, Activity, Server, Globe2, Share2, Wifi, Wrench } from 'lucide-react'
 import { useState, useRef, useEffect } from 'react'
 import './Layout.css'
 
@@ -141,6 +141,14 @@ export default function Layout({ children }: LayoutProps) {
               </div>
             )
           })}
+
+          <Link
+            to="/network-tools"
+            className={`nav-item ${isActive('/network-tools') ? 'active' : ''}`}
+          >
+            <Wrench size={18} />
+            <span>网络工具箱</span>
+          </Link>
 
         </div>
       </nav>
