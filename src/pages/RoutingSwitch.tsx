@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { Share2, Network, Layers3, Cable, GaugeCircle, ShieldCheck } from 'lucide-react'
+import { Share2, Network, Layers3, Cable, GaugeCircle, ShieldCheck, Waypoints } from 'lucide-react'
 import './RoutingSwitch.css'
 
 type DeviceId = 'router' | 'layer3' | 'layer2'
@@ -67,10 +67,38 @@ const interactiveTips = [
   { id: 'resiliency', label: '冗余与协议', detail: '汇聚层常用VRRP/HSRP；路由器可实现双活、BGP多出口；二层则借助STP/MSTP。' }
 ]
 
+const simpleDifferences = [
+  {
+    id: 'roads',
+    title: '它们像不同的交通工具',
+    analogy: '二层交换机像同一小区里的穿梭巴士，三层交换机像城区快速路，路由器就是跨城高速收费站。',
+    takeaway: '越往上层，越擅长跨网段、跨城市，但管理也更复杂。'
+  },
+  {
+    id: 'broadcast',
+    title: '广播范围',
+    analogy: '二层广播会传到同一VLAN的所有设备；三层交换机会在芯片里“拦截”；路由器直接阻断不同网段的广播。',
+    takeaway: '如果担心广播风暴，就尽量把封锁点放在三层或路由器。'
+  },
+  {
+    id: 'brains',
+    title: '“脑力”分配',
+    analogy: '路由器CPU要算路由、做策略；三层交换机把结果塞进芯片；二层交换机则几乎全靠硬件记忆MAC地址。',
+    takeaway: '想要功能多选路由器，想要线速转发选三层交换机。'
+  }
+]
+
+const flowSteps = [
+  { id: 'devices', title: '终端接入', detail: '电脑/摄像头/IoT 先接入二层交换机，获取本地广播域内的地址。' },
+  { id: 'vlans', title: 'VLAN 汇聚', detail: '三层交换机在芯片中完成不同 VLAN 之间的路由，保证楼层之间互通。' },
+  { id: 'edge', title: '出口控制', detail: '业务流量到达路由器，执行策略/NAT/VPN 后再进入广域网或云端。' }
+]
+
 export default function RoutingSwitch() {
   const [selectedDevice, setSelectedDevice] = useState<DeviceProfile>(deviceProfiles[0])
   const [scaleValue, setScaleValue] = useState(300)
   const [activeTip, setActiveTip] = useState<string | null>(interactiveTips[0].id)
+  const [focusedDifference, setFocusedDifference] = useState(simpleDifferences[0])
 
   const scaleSuggestion = useMemo(() => {
     if (scaleValue < 100) {
@@ -138,6 +166,52 @@ export default function RoutingSwitch() {
               <div className="device-note">{selectedDevice.notes}</div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="plain-explain">
+        <div className="section-header">
+          <h2>一句话把差异讲清</h2>
+          <p>挑一个角度，下面立即给出类比和重点。</p>
+        </div>
+        <div className="difference-buttons">
+          {simpleDifferences.map(item => (
+            <button
+              key={item.id}
+              className={`difference-btn ${focusedDifference.id === item.id ? 'active' : ''}`}
+              onClick={() => setFocusedDifference(item)}
+            >
+              {item.title}
+            </button>
+          ))}
+        </div>
+        <div className="difference-card">
+          <span>类比</span>
+          <p>{focusedDifference.analogy}</p>
+          <strong>要点：{focusedDifference.takeaway}</strong>
+        </div>
+      </section>
+
+      <section className="flow-story">
+        <div className="section-header">
+          <h2>一段流量怎么走？</h2>
+          <p>按照这条路线记忆三种设备的配合方式。</p>
+        </div>
+        <div className="flow-steps">
+          {flowSteps.map((step, index) => (
+            <div key={step.id} className="flow-step">
+              <div className="step-icon">
+                {index === 0 && <Cable size={20} />}
+                {index === 1 && <Layers3 size={20} />}
+                {index === 2 && <Share2 size={20} />}
+              </div>
+              <div>
+                <h4>{step.title}</h4>
+                <p>{step.detail}</p>
+              </div>
+              {index < flowSteps.length - 1 && <Waypoints size={18} className="step-arrow" />}
+            </div>
+          ))}
         </div>
       </section>
 
