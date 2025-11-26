@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import { ShieldCheck, Lock, Globe2, RadioTower, Network, Sparkles, Shield } from 'lucide-react'
 import './NetworkTech.css'
@@ -102,14 +102,47 @@ const quickQuiz = [
   }
 ]
 
+const connectionStages = [
+  { id: 'discover', title: '线路探测', detail: '分支设备检测可用的 MPLS / 互联网链路并上报控制器。' },
+  { id: 'auth', title: '身份验证', detail: '控制器校验证书/密钥，分发临时令牌，建立安全控制通道。' },
+  { id: 'policy', title: '策略下发', detail: '根据业务标签下发应用识别、QoS、分流等策略。' },
+  { id: 'optimize', title: '链路优化', detail: '实时采集时延/丢包，执行负载分担与前向纠错。' },
+  { id: 'online', title: '业务上线', detail: '隧道稳定后业务流量切换至最佳路径，对端用户感知无缝。' }
+]
+
 export default function NetworkTech() {
   const [selectedTech, setSelectedTech] = useState<TechOption>(techOptions[0])
   const [activeScenario, setActiveScenario] = useState(scenarioMix[0])
   const [ipsecStage, setIpsecStage] = useState(0)
   const [revealedQuiz, setRevealedQuiz] = useState<string[]>([])
+  const [connectionStage, setConnectionStage] = useState(0)
+  const [isAnimating, setIsAnimating] = useState(false)
 
   const handleQuizToggle = (id: string) => {
     setRevealedQuiz(prev => prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id])
+  }
+
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | null = null
+    if (isAnimating) {
+      timer = setTimeout(() => {
+        setConnectionStage(prev => {
+          if (prev >= connectionStages.length - 1) {
+            setIsAnimating(false)
+            return prev
+          }
+          return prev + 1
+        })
+      }, 1500)
+    }
+    return () => {
+      if (timer) clearTimeout(timer)
+    }
+  }, [connectionStage, isAnimating])
+
+  const startConnectionAnimation = () => {
+    setConnectionStage(0)
+    setIsAnimating(true)
   }
 
   const handleStageChange = (direction: 'prev' | 'next') => {
@@ -125,7 +158,7 @@ export default function NetworkTech() {
     <div className="network-tech-page">
       <header className="page-hero">
         <div className="eyebrow">组网技术实验室</div>
-        <h1>VPN / IPSec / SD-WAN / PPTP 通俗互动指南</h1>
+        <h1>VPN / IPSec / SD-WAN / PPTP 互动指南</h1>
         <p>
           通过互动卡片与步骤动画，快速理解远程接入与组网技术的差异、优势与典型应用方式。
         </p>
@@ -223,6 +256,43 @@ export default function NetworkTech() {
         <div className="timeline-card">
           <h3>{ipsecSteps[ipsecStage].title}</h3>
           <p>{ipsecSteps[ipsecStage].detail}</p>
+        </div>
+      </section>
+
+      <section className="connection-simulator">
+        <div className="section-header">
+          <h2>互动连接动画</h2>
+          <p>点击播放，观察一条 SD-WAN 业务隧道从发现到上线的全过程。</p>
+        </div>
+        <div className="simulator-panel">
+          <div className="simulator-nodes">
+            <div className={`sim-node ${connectionStage >= 0 ? 'active' : ''}`}>
+              <span>分支</span>
+            </div>
+            <div className="sim-link">
+              <div className="link-track">
+                <div
+                  className="link-progress"
+                  style={{ width: `${(connectionStage / (connectionStages.length - 1)) * 100}%` }}
+                />
+              </div>
+              <div className="link-pulses">
+                {connectionStages.map((stage, index) => (
+                  <span key={stage.id} className={index <= connectionStage ? 'pulse active' : 'pulse'} />
+                ))}
+              </div>
+            </div>
+            <div className={`sim-node ${connectionStage === connectionStages.length - 1 ? 'active' : ''}`}>
+              <span>总部/云</span>
+            </div>
+          </div>
+          <button onClick={startConnectionAnimation} disabled={isAnimating}>
+            {isAnimating ? '动画进行中...' : '播放动画'}
+          </button>
+        </div>
+        <div className="simulator-detail">
+          <h3>{connectionStages[connectionStage].title}</h3>
+          <p>{connectionStages[connectionStage].detail}</p>
         </div>
       </section>
 
