@@ -171,6 +171,9 @@ export default function DynamicRouting() {
   const [interfaces, setInterfaces] = useState(defaultInterfaces)
   const [activeStep, setActiveStep] = useState(0)
   const [autoPlay, setAutoPlay] = useState(false)
+  const [stepLogs, setStepLogs] = useState<string[]>([])
+  const [highlightedRoute, setHighlightedRoute] = useState<string | null>(null)
+  const [highlightedInterface, setHighlightedInterface] = useState<string | null>(null)
 
   const enabledInterfaces = useMemo(
     () => interfaces.filter(intf => intf.enabled),
@@ -180,6 +183,21 @@ export default function DynamicRouting() {
   useEffect(() => {
     setActiveStep(0)
   }, [protocol, protocolConfigs, interfaces])
+  useEffect(() => {
+    setInterfaces(prev =>
+      prev.map(intf => {
+        if (protocol === 'bgp') {
+          if (intf.id === 'WAN0/0') return { ...intf, enabled: true }
+          return { ...intf, enabled: false }
+        }
+        if (intf.id === 'WAN0/0') return { ...intf, enabled: false }
+        return { ...intf, enabled: true }
+      })
+    )
+    setStepLogs([])
+    setHighlightedInterface(null)
+    setHighlightedRoute(null)
+  }, [protocol])
 
   const handleConfigChange = (key: string, value: string | number | boolean) => {
     setProtocolConfigs(prev => ({
@@ -288,7 +306,47 @@ export default function DynamicRouting() {
   useEffect(() => {
     if (!autoPlay) return
     setActiveStep(0)
+    setStepLogs([])
   }, [autoPlay, propagationSteps.length])
+  useEffect(() => {
+    const step = propagationSteps[activeStep]
+    if (!step) return
+    const timestamp = new Date().toLocaleTimeString('zh-CN', { minute: '2-digit', second: '2-digit' })
+    setStepLogs(prev => {
+      const next = [`[${timestamp}] ${step.title} · ${step.detail}`, ...prev]
+      return next.slice(0, 5)
+    })
+
+    if (step.title.includes('邻居') && enabledInterfaces[0]) {
+      setHighlightedInterface(enabledInterfaces[0].id)
+    } else if (step.title.includes('表同步') && enabledInterfaces[1]) {
+      setHighlightedInterface(enabledInterfaces[1].id)
+    } else {
+      setHighlightedInterface(null)
+    }
+
+    if (routeTable.length > 0) {
+      if (step.title.includes('度量')) {
+        setHighlightedRoute(routeTable[0].destination)
+      } else if (step.title.includes('路由安装')) {
+        setHighlightedRoute(routeTable[routeTable.length - 1].destination)
+      } else {
+        setHighlightedRoute(null)
+      }
+    }
+  }, [activeStep, propagationSteps, enabledInterfaces, routeTable])
+
+  useEffect(() => {
+    if (!highlightedRoute) return
+    const timer = setTimeout(() => setHighlightedRoute(null), 1500)
+    return () => clearTimeout(timer)
+  }, [highlightedRoute])
+
+  useEffect(() => {
+    if (!highlightedInterface) return
+    const timer = setTimeout(() => setHighlightedInterface(null), 1500)
+    return () => clearTimeout(timer)
+  }, [highlightedInterface])
 
   useEffect(() => {
     if (activeStep >= propagationSteps.length) {
@@ -632,6 +690,18 @@ export default function DynamicRouting() {
               </li>
             ))}
           </ul>
+          <div className="steps-log">
+            <h3>实时日志</h3>
+            {stepLogs.length === 0 ? (
+              <p className="log-empty">等待操作，以生成日志。</p>
+            ) : (
+              <ul>
+                {stepLogs.map((log, idx) => (
+                  <li key={`${log}-${idx}`}>{log}</li>
+                ))}
+              </ul>
+            )}
+          </div>
         </section>
       </div>
 
@@ -650,7 +720,10 @@ export default function DynamicRouting() {
             <span>状态</span>
           </div>
           {interfaces.map(intf => (
-            <div key={intf.id} className={`table-row ${intf.enabled ? '' : 'disabled'}`}>
+            <div
+              key={intf.id}
+              className={`table-row ${intf.enabled ? '' : 'disabled'} ${highlightedInterface === intf.id ? 'flash' : ''}`}
+            >
               <span>{intf.id}</span>
               <span>{intf.network}</span>
               <span>{intf.neighbor}</span>
@@ -704,7 +777,7 @@ export default function DynamicRouting() {
             </div>
           ) : (
             routeTable.map(route => (
-              <div key={route.destination} className="table-row">
+              <div key={route.destination} className={`table-row ${highlightedRoute === route.destination ? 'flash' : ''}`}>
                 <span>{route.destination}</span>
                 <span>{route.nextHop}</span>
                 <span>{route.metric}</span>
