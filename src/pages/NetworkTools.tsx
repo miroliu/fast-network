@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
-import { Calculator, Clock, Copy, Info, MapPin, Search, Server, TerminalSquare, Layers3, ActivitySquare } from 'lucide-react'
+import { Calculator, Clock, Copy, Info, MapPin, Search, Server, TerminalSquare, Layers3, ActivitySquare, Check } from 'lucide-react'
 import './NetworkTools.css'
+import { copyText } from '../utils/copyText'
 
 const portReferences = [
   { port: 22, name: 'SSH', desc: '安全远程登录/文件传输' },
@@ -33,6 +34,7 @@ export default function NetworkTools() {
   const [vlanCount, setVlanCount] = useState(5)
   const [bandwidthValue, setBandwidthValue] = useState(1)
   const [bandwidthUnit, setBandwidthUnit] = useState<'Gbps' | 'Mbps' | 'MB/s'>('Gbps')
+  const [copiedKey, setCopiedKey] = useState<string | null>(null)
 
   const cidrResult = useMemo(() => {
     try {
@@ -77,8 +79,12 @@ export default function NetworkTools() {
     }
   }, [distanceKm, mtu])
 
-  const copyToClipboard = (text: string) => {
-    navigator.clipboard?.writeText(text).catch(() => {})
+  const copyToClipboard = async (text: string, key: string) => {
+    const success = await copyText(text)
+    if (success) {
+      setCopiedKey(key)
+      setTimeout(() => setCopiedKey(null), 2000)
+    }
   }
 
   const pingCommands = useMemo(() => {
@@ -138,15 +144,15 @@ export default function NetworkTools() {
             <div>
               <span>网络地址</span>
               <strong>{cidrResult.network}</strong>
-              <button onClick={() => copyToClipboard(cidrResult.network)}>
-                <Copy size={14} />复制
+              <button onClick={() => copyToClipboard(cidrResult.network, 'cidr-network')}>
+                {copiedKey === 'cidr-network' ? <Check size={14} /> : <Copy size={14} />}复制
               </button>
             </div>
             <div>
               <span>广播地址</span>
               <strong>{cidrResult.broadcast}</strong>
-              <button onClick={() => copyToClipboard(cidrResult.broadcast)}>
-                <Copy size={14} />复制
+              <button onClick={() => copyToClipboard(cidrResult.broadcast, 'cidr-broadcast')}>
+                {copiedKey === 'cidr-broadcast' ? <Check size={14} /> : <Copy size={14} />}复制
               </button>
             </div>
             <div>
@@ -190,15 +196,15 @@ export default function NetworkTools() {
           <div>
             <h4>Windows</h4>
             <code>{pingCommands.win}</code>
-            <button onClick={() => copyToClipboard(pingCommands.win)}>
-              <Copy size={14} />复制
+            <button onClick={() => copyToClipboard(pingCommands.win, 'ping-win')}>
+              {copiedKey === 'ping-win' ? <Check size={14} /> : <Copy size={14} />}复制
             </button>
           </div>
           <div>
             <h4>Linux / macOS</h4>
             <code>{pingCommands.linux}</code>
-            <button onClick={() => copyToClipboard(pingCommands.linux)}>
-              <Copy size={14} />复制
+            <button onClick={() => copyToClipboard(pingCommands.linux, 'ping-linux')}>
+              {copiedKey === 'ping-linux' ? <Check size={14} /> : <Copy size={14} />}复制
             </button>
           </div>
         </div>

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Cable, Network, ShieldCheck, Waypoints, Layers3, Activity, Copy } from 'lucide-react'
 import './MplsVpn.css'
+import { copyText } from '../utils/copyText'
 
 const vpnFlavors = [
   {
@@ -203,7 +204,7 @@ export default function MplsVpn() {
             <div key={cmd.platform} className="command-card">
               <div className="command-header">
                 <h4>{cmd.platform}</h4>
-                <button onClick={() => navigator.clipboard?.writeText(cmd.content)}>
+                <button onClick={() => copyText(cmd.content)}>
                   <Copy size={14} />复制
                 </button>
               </div>

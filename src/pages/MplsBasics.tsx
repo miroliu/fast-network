@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Layers, Tag, Activity, ShieldCheck, Copy, PackageCheck, Waypoints } from 'lucide-react'
 import './MplsBasics.css'
+import { copyText } from '../utils/copyText'
 
 const labelStacks = [
   { id: 'l3vpn', name: 'L3VPN 双标签', labels: ['Inner (VPN)', 'Outer (LDP)'], note: '最常见的 MPLS 应用，内层标签指向 VRF。' },
@@ -161,7 +162,7 @@ export default function MplsBasics() {
             <div key={snippet.title} className="command-card">
               <div className="command-header">
                 <h4>{snippet.title}</h4>
-                <button onClick={() => navigator.clipboard?.writeText(snippet.content)}>
+                <button onClick={() => copyText(snippet.content)}>
                   <Copy size={14} />复制
                 </button>
               </div>

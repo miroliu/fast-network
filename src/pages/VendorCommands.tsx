@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Copy, Search, Command, Info } from 'lucide-react'
 import './VendorCommands.css'
+import { copyText } from '../utils/copyText'
 
 type Vendor = 'huawei' | 'cisco' | 'h3c'
 type Category = 'interface' | 'routing' | 'diagnostic'
@@ -241,7 +242,7 @@ export default function VendorCommands() {
                 </div>
                 <pre>{item.cmd}</pre>
                 <div className="command-footer">
-                  <button onClick={() => navigator.clipboard?.writeText(item.cmd)}>
+                  <button onClick={() => copyText(item.cmd)}>
                     <Copy size={14} />复制
                   </button>
                   <span><Info size={12} />{item.note}</span>
