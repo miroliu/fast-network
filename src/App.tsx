@@ -11,6 +11,7 @@ import SubnetMask from './pages/SubnetMask'
 import NetworkDevices from './pages/NetworkDevices'
 import NetworkTech from './pages/NetworkTech'
 import RoutingSwitch from './pages/RoutingSwitch'
+import WlanInfrastructure from './pages/WlanInfrastructure'
 import DynamicRouting from './pages/DynamicRouting'
 import DHCP from './pages/DHCP'
 import AAA from './pages/AAA'
@@ -39,6 +40,7 @@ function App() {
           <Route path="/network-devices" element={<NetworkDevices />} />
           <Route path="/network-tech" element={<NetworkTech />} />
           <Route path="/routing-switch" element={<RoutingSwitch />} />
+          <Route path="/wlan" element={<WlanInfrastructure />} />
           <Route path="/dynamic-routing" element={<DynamicRouting />} />
           <Route path="/aaa" element={<AAA />} />
           <Route path="/vlan" element={<VLAN />} />

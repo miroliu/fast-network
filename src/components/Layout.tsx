@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { Network, BookOpen, Brain, BarChart3, Calculator, ChevronDown, Shield, Boxes, GitBranch, Activity, Server, Globe2, Share2 } from 'lucide-react'
+import { Network, BookOpen, Brain, BarChart3, Calculator, ChevronDown, Shield, Boxes, GitBranch, Activity, Server, Globe2, Share2, Wifi } from 'lucide-react'
 import { useState, useRef, useEffect } from 'react'
 import './Layout.css'
 
@@ -48,6 +48,7 @@ export default function Layout({ children }: LayoutProps) {
         { path: '/dynamic-routing', label: '动态路由配置', icon: Activity },
         { path: '/network-tech', label: '组网技术', icon: Globe2 },
         { path: '/routing-switch', label: '路由器 vs 交换机', icon: Share2 },
+        { path: '/wlan', label: 'WLAN基础架构', icon: Wifi },
         { path: '/aaa', label: 'AAA认证', icon: Shield },
         { path: '/vlan', label: 'VLAN配置', icon: Boxes },
         { path: '/stp', label: 'STP/RSTP/MSTP', icon: GitBranch },

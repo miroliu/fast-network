@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { BookOpen, BarChart3, Zap, Brain, Network, Layers, Calculator, Shield, Boxes, Server, Globe2, Share2 } from 'lucide-react'
+import { BookOpen, BarChart3, Zap, Brain, Network, Layers, Calculator, Shield, Boxes, Server, Globe2, Share2, Wifi } from 'lucide-react'
 import './Home.css'
 
 export default function Home() {
@@ -66,6 +66,13 @@ export default function Home() {
       description: 'RADIUS、TACACS+认证详解',
       path: '/aaa',
       color: '#10b981'
+    },
+    {
+      icon: Wifi,
+      title: 'WLAN基础架构',
+      description: 'AC/AP角色与部署调优',
+      path: '/wlan',
+      color: '#0ea5e9'
     },
     {
       icon: Share2,

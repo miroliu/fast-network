@@ -46,6 +46,19 @@
   color: #fff;
 }
 
+.play-btn .spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .protocol-selector {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -188,6 +201,17 @@
 
 .steps-control input[type="range"] {
   flex: 1;
+}
+
+.steps-control input[type="range"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.steps-status {
+  font-size: 0.85rem;
+  color: #475569;
+  margin-bottom: 0.5rem;
 }
 
 .steps-list {

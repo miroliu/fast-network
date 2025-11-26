@@ -256,10 +256,15 @@ export default function DynamicRouting() {
 
   useEffect(() => {
     if (!autoPlay || propagationSteps.length === 0) return
-    const timer = setInterval(() => {
+    const timer = setTimeout(() => {
       setActiveStep(prev => (prev + 1) % propagationSteps.length)
-    }, 1800)
-    return () => clearInterval(timer)
+    }, 1400)
+    return () => clearTimeout(timer)
+  }, [autoPlay, propagationSteps.length, activeStep])
+
+  useEffect(() => {
+    if (!autoPlay) return
+    setActiveStep(0)
   }, [autoPlay, propagationSteps.length])
 
   useEffect(() => {
@@ -498,8 +503,8 @@ export default function DynamicRouting() {
         </div>
         <div className="header-actions">
           <button className={`play-btn ${autoPlay ? 'active' : ''}`} onClick={() => setAutoPlay(prev => !prev)}>
-            <RefreshCcw size={16} />
-            自动演示
+            <RefreshCcw size={16} className={autoPlay ? 'spin' : ''} />
+            {autoPlay ? '暂停演示' : '自动演示'}
           </button>
         </div>
       </header>
@@ -568,8 +573,12 @@ export default function DynamicRouting() {
               max={Math.max(0, propagationSteps.length - 1)}
               value={activeStep}
               onChange={e => setActiveStep(Number(e.target.value))}
+              disabled={autoPlay}
             />
             <span>{activeStep + 1}/{propagationSteps.length}</span>
+          </div>
+          <div className="steps-status">
+            {autoPlay ? '自动演示进行中，稍等片刻即可看到下一步。' : '可拖动上方滑块查看每个阶段。'}
           </div>
           <ul className="steps-list">
             {propagationSteps.map((step, idx) => (
