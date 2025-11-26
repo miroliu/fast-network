@@ -6,7 +6,6 @@ import TCPIP from './pages/TCPIP'
 import NetworkTopology from './pages/NetworkTopology'
 import PacketFlow from './pages/PacketFlow'
 import Protocols from './pages/Protocols'
-import Quiz from './pages/Quiz'
 import SubnetMask from './pages/SubnetMask'
 import NetworkDevices from './pages/NetworkDevices'
 import NetworkTech from './pages/NetworkTech'
@@ -34,7 +33,6 @@ function App() {
           <Route path="/topology" element={<NetworkTopology />} />
           <Route path="/packet-flow" element={<PacketFlow />} />
           <Route path="/protocols" element={<Protocols />} />
-          <Route path="/quiz" element={<Quiz />} />
           <Route path="/subnet-mask" element={<SubnetMask />} />
           <Route path="/dhcp" element={<DHCP />} />
           <Route path="/network-devices" element={<NetworkDevices />} />

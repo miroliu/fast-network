@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { Network, BookOpen, Brain, BarChart3, Calculator, ChevronDown, Shield, Boxes, GitBranch, Activity, Server, Globe2, Share2, Wifi } from 'lucide-react'
+import { Network, BookOpen, BarChart3, Calculator, ChevronDown, Shield, Boxes, GitBranch, Activity, Server, Globe2, Share2, Wifi } from 'lucide-react'
 import { useState, useRef, useEffect } from 'react'
 import './Layout.css'
 
@@ -142,13 +142,6 @@ export default function Layout({ children }: LayoutProps) {
             )
           })}
 
-          <Link
-            to="/quiz"
-            className={`nav-item ${isActive('/quiz') ? 'active' : ''}`}
-          >
-            <Brain size={18} />
-            <span>知识测验</span>
-          </Link>
         </div>
       </nav>
 

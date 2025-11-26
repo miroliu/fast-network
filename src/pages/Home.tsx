@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { BookOpen, BarChart3, Zap, Brain, Network, Layers, Calculator, Shield, Boxes, Server, Globe2, Share2, Wifi } from 'lucide-react'
+import { BookOpen, BarChart3, Zap, Network, Layers, Calculator, Shield, Boxes, Server, Globe2, Share2, Wifi } from 'lucide-react'
 import './Home.css'
 
 export default function Home() {
@@ -94,13 +94,6 @@ export default function Home() {
       description: '虚拟局域网配置与管理',
       path: '/vlan',
       color: '#667eea'
-    },
-    {
-      icon: Brain,
-      title: '知识测验',
-      description: '测试你的网络知识',
-      path: '/quiz',
-      color: '#06b6d4'
     }
   ]
 
@@ -159,12 +152,6 @@ export default function Home() {
             <div className="step-number">5</div>
             <h3>组网技术</h3>
             <p>理解VPN、IPSec、SD-WAN场景组合</p>
-          </div>
-          <div className="step-arrow">→</div>
-          <div className="step">
-            <div className="step-number">6</div>
-            <h3>实践测试</h3>
-            <p>通过测验巩固所学知识</p>
           </div>
         </div>
       </div>
