@@ -75,6 +75,13 @@ export default function Home() {
       color: '#22c55e'
     },
     {
+      icon: Layers,
+      title: 'MPLS基础',
+      description: '标签栈与PE/P节点直观讲解',
+      path: '/mpls-basics',
+      color: '#9333ea'
+    },
+    {
       icon: Shield,
       title: 'AAA认证',
       description: 'RADIUS、TACACS+认证详解',

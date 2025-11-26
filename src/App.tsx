@@ -9,6 +9,7 @@ import Protocols from './pages/Protocols'
 import SubnetMask from './pages/SubnetMask'
 import NetworkDevices from './pages/NetworkDevices'
 import MplsVpn from './pages/MplsVpn'
+import MplsBasics from './pages/MplsBasics'
 import NetworkTech from './pages/NetworkTech'
 import RoutingSwitch from './pages/RoutingSwitch'
 import WlanInfrastructure from './pages/WlanInfrastructure'
@@ -40,6 +41,7 @@ function App() {
           <Route path="/dhcp" element={<DHCP />} />
           <Route path="/network-devices" element={<NetworkDevices />} />
           <Route path="/mpls-vpn" element={<MplsVpn />} />
+          <Route path="/mpls-basics" element={<MplsBasics />} />
           <Route path="/network-tech" element={<NetworkTech />} />
           <Route path="/routing-switch" element={<RoutingSwitch />} />
           <Route path="/wlan" element={<WlanInfrastructure />} />
