@@ -249,6 +249,55 @@
   border-right: none;
 }
 
+.comparison-row.active > div {
+  background: rgba(99, 102, 241, 0.08);
+  font-weight: 600;
+}
+
+.comparison-hint {
+  margin-top: 1.25rem;
+  border-radius: 12px;
+  border: 1px dashed var(--primary);
+  padding: 1.25rem;
+  background: rgba(99, 102, 241, 0.05);
+}
+
+.hint-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.hint-header span {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+.hint-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.hint-tags span {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: white;
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+.hint-usecase {
+  flex: 1 1 100%;
+  background: rgba(16, 185, 129, 0.1) !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
 @media (max-width: 768px) {
   .protocols-grid {
     grid-template-columns: 1fr;

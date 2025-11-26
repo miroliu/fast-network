@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import './Protocols.css'
 
@@ -99,6 +99,12 @@ const protocols: Protocol[] = [
 export default function Protocols() {
   const [selectedProtocol, setSelectedProtocol] = useState<Protocol | null>(null)
   const [filter, setFilter] = useState<string>('all')
+  const comparisonProtocols = useMemo(() => protocols.slice(0, 5), [])
+  const [hoveredProtocolId, setHoveredProtocolId] = useState<string>(comparisonProtocols[0].id)
+  const hoveredProtocol = useMemo(
+    () => protocols.find(p => p.id === hoveredProtocolId) ?? comparisonProtocols[0],
+    [hoveredProtocolId, comparisonProtocols]
+  )
 
   const filteredProtocols = filter === 'all' 
     ? protocols 
@@ -201,8 +207,14 @@ export default function Protocols() {
             <div>连接方式</div>
             <div>可靠性</div>
           </div>
-          {protocols.slice(0, 5).map((protocol) => (
-            <div key={protocol.id} className="comparison-row">
+          {comparisonProtocols.map((protocol) => (
+            <div
+              key={protocol.id}
+              className={`comparison-row ${hoveredProtocolId === protocol.id ? 'active' : ''}`}
+              onMouseEnter={() => setHoveredProtocolId(protocol.id)}
+              onFocus={() => setHoveredProtocolId(protocol.id)}
+              tabIndex={0}
+            >
               <div><strong>{protocol.name}</strong></div>
               <div>{protocol.layer}</div>
               <div>
@@ -214,6 +226,23 @@ export default function Protocols() {
             </div>
           ))}
         </div>
+        {hoveredProtocol && (
+          <div className="comparison-hint">
+            <div className="hint-header">
+              <h3>更多提示 · {hoveredProtocol.name}</h3>
+              <span>{hoveredProtocol.layer}</span>
+            </div>
+            <p>{hoveredProtocol.description}</p>
+            <div className="hint-tags">
+              {hoveredProtocol.features.slice(0, 2).map(feature => (
+                <span key={feature}>{feature}</span>
+              ))}
+              <span className="hint-usecase">
+                常见应用：{hoveredProtocol.useCases.join('、')}
+              </span>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   )
