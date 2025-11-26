@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Copy, Search, TerminalSquare, Info } from 'lucide-react'
+import { Copy, Search, Command, Info } from 'lucide-react'
 import './VendorCommands.css'
 
 type Vendor = 'huawei' | 'cisco' | 'h3c'
@@ -235,7 +235,7 @@ export default function VendorCommands() {
             {commands.map((item, idx) => (
               <div key={`${item.title}-${idx}`} className="command-card">
                 <div className="command-title">
-                  <TerminalSquare size={16} />
+                  <Command size={16} />
                   <strong>{item.title}</strong>
                 </div>
                 <pre>{item.cmd}</pre>

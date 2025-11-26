@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { Wifi, RadioTower, Settings, ShieldCheck, SignalHigh, ActivitySquare } from 'lucide-react'
+import { Wifi, RadioTower, Settings, ShieldCheck, SignalHigh, ActivitySquare, GaugeCircle } from 'lucide-react'
 import './WlanInfrastructure.css'
 
 interface RoleCard {

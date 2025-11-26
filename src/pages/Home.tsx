@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { BookOpen, BarChart3, Zap, Network, Layers, Calculator, Shield, Boxes, Server, Globe2, Share2, Wifi, Wrench, Activity, TerminalSquare } from 'lucide-react'
+import { BookOpen, BarChart3, Zap, Network, Layers, Calculator, Shield, Boxes, Server, Globe2, Share2, Wifi, Wrench, Activity, Command } from 'lucide-react'
 import './Home.css'
 
 export default function Home() {
@@ -61,7 +61,7 @@ export default function Home() {
       color: '#ec4899'
     },
     {
-      icon: TerminalSquare,
+      icon: Command,
       title: '厂商命令',
       description: '华为/思科/华三常用命令速查',
       path: '/vendor-commands',
