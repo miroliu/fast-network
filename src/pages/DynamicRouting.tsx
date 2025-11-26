@@ -174,6 +174,7 @@ export default function DynamicRouting() {
   const [stepLogs, setStepLogs] = useState<string[]>([])
   const [highlightedRoute, setHighlightedRoute] = useState<string | null>(null)
   const [highlightedInterface, setHighlightedInterface] = useState<string | null>(null)
+  const [topologyState, setTopologyState] = useState({ from: 'R1', to: 'R2', label: '准备邻居探测' })
 
   const enabledInterfaces = useMemo(
     () => interfaces.filter(intf => intf.enabled),
@@ -319,10 +320,13 @@ export default function DynamicRouting() {
 
     if (step.title.includes('邻居') && enabledInterfaces[0]) {
       setHighlightedInterface(enabledInterfaces[0].id)
+      setTopologyState({ from: 'R1', to: enabledInterfaces[0].neighbor, label: 'Hello / Keepalive' })
     } else if (step.title.includes('表同步') && enabledInterfaces[1]) {
       setHighlightedInterface(enabledInterfaces[1].id)
+      setTopologyState({ from: 'R1', to: enabledInterfaces[1].neighbor, label: '同步 LSDB / 路由表' })
     } else {
       setHighlightedInterface(null)
+      setTopologyState({ from: 'R1', to: '全网', label: '度量计算/安装' })
     }
 
     if (routeTable.length > 0) {
@@ -608,6 +612,21 @@ export default function DynamicRouting() {
               </div>
             )
           })}
+        </div>
+      </section>
+
+      <section className="topology-section">
+        <div className="section-header inline">
+          <Map size={18} />
+          <h2>拓扑演示</h2>
+          <span className="topology-caption">随着步骤或自动演示，连线会跟着亮起来</span>
+        </div>
+        <div className="topology-board">
+          <div className="node core">R1<br /><small>正在模拟</small></div>
+          <div className={`link ${autoPlay ? 'animate' : ''}`}>
+            <span>{topologyState.label}</span>
+          </div>
+          <div className="node remote">R2/R3/R4<br /><small>{topologyState.to}</small></div>
         </div>
       </section>
 
