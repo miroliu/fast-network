@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { Network, BookOpen, Brain, BarChart3, Calculator, ChevronDown, Shield, Boxes, GitBranch, Activity } from 'lucide-react'
+import { Network, BookOpen, Brain, BarChart3, Calculator, ChevronDown, Shield, Boxes, GitBranch, Activity, Server } from 'lucide-react'
 import { useState, useRef, useEffect } from 'react'
 import './Layout.css'
 
@@ -39,6 +39,7 @@ export default function Layout({ children }: LayoutProps) {
         { path: '/protocols', label: '网络协议', icon: BookOpen },
         { path: '/subnet-mask', label: '子网掩码', icon: Calculator },
         { path: '/dhcp', label: 'DHCP协议', icon: Network },
+        { path: '/network-devices', label: '网络设备', icon: Server },
       ]
     },
     {

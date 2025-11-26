@@ -8,6 +8,7 @@ import PacketFlow from './pages/PacketFlow'
 import Protocols from './pages/Protocols'
 import Quiz from './pages/Quiz'
 import SubnetMask from './pages/SubnetMask'
+import NetworkDevices from './pages/NetworkDevices'
 import DynamicRouting from './pages/DynamicRouting'
 import DHCP from './pages/DHCP'
 import AAA from './pages/AAA'
@@ -33,6 +34,7 @@ function App() {
           <Route path="/quiz" element={<Quiz />} />
           <Route path="/subnet-mask" element={<SubnetMask />} />
           <Route path="/dhcp" element={<DHCP />} />
+          <Route path="/network-devices" element={<NetworkDevices />} />
           <Route path="/dynamic-routing" element={<DynamicRouting />} />
           <Route path="/aaa" element={<AAA />} />
           <Route path="/vlan" element={<VLAN />} />
