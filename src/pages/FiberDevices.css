@@ -1,0 +1,193 @@
+.fiber-page {
+  padding: 2.5rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  color: #0f172a;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.page-hero {
+  text-align: center;
+}
+
+.page-hero h1 {
+  font-size: 2.3rem;
+  margin-bottom: 0.6rem;
+}
+
+.page-hero p {
+  color: #475569;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.device-section,
+.faq-section,
+.diag-section,
+.budget-section {
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 1.3rem;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+}
+
+.device-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+}
+
+.device-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1rem;
+  text-align: left;
+  background: #f8fafc;
+}
+
+.device-card.active {
+  border-color: #22d3ee;
+  box-shadow: 0 14px 35px rgba(34, 211, 238, 0.2);
+}
+
+.device-detail {
+  margin-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 1rem;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+}
+
+.detail-grid ul {
+  margin: 0;
+  padding-left: 1rem;
+  color: #475569;
+}
+
+.scenario-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+}
+
+.scenario-list div {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.6rem;
+  background: #f8fafc;
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.4rem 0.6rem;
+  margin-bottom: 0.8rem;
+}
+
+.search-field input {
+  border: none;
+  flex: 1;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.8rem;
+}
+
+.faq-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 0.9rem;
+  background: #f8fafc;
+}
+
+.diag-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.8rem;
+}
+
+.diag-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 0.9rem;
+  background: #fff7ed;
+}
+
+.diag-card h4 {
+  margin: 0 0 0.3rem;
+}
+
+.diag-card p {
+  font-family: 'Fira Code', Consolas, monospace;
+  font-size: 0.9rem;
+  margin: 0.2rem 0;
+}
+
+.diag-card small {
+  color: #9a3412;
+}
+
+.budget-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.8rem;
+}
+
+.budget-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  color: #475569;
+}
+
+.budget-grid input {
+  border: 1px solid #cbd5f5;
+  border-radius: 10px;
+  padding: 0.5rem 0.7rem;
+}
+
+.budget-result {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.8rem;
+}
+
+.budget-result div {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.8rem;
+  background: #f8fafc;
+  text-align: center;
+}
+
+.hint {
+  color: #94a3b8;
+}
+
+@media (max-width: 640px) {
+  .fiber-page {
+    padding: 2rem 1rem;
+  }
+}
+
+

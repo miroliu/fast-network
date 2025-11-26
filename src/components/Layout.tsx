@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { Network, BookOpen, BarChart3, Calculator, ChevronDown, Shield, Boxes, GitBranch, Activity, Server, Globe2, Share2, Wifi, Wrench, Command, Layers } from 'lucide-react'
+import { Network, BookOpen, BarChart3, Calculator, ChevronDown, Shield, Boxes, GitBranch, Activity, Server, Globe2, Share2, Wifi, Wrench, Command, Layers, Zap } from 'lucide-react'
 import { useState, useRef, useEffect } from 'react'
 import './Layout.css'
 
@@ -40,6 +40,7 @@ export default function Layout({ children }: LayoutProps) {
         { path: '/subnet-mask', label: '子网掩码', icon: Calculator },
         { path: '/dhcp', label: 'DHCP协议', icon: Network },
         { path: '/network-devices', label: '网络设备', icon: Server },
+        { path: '/fiber-devices', label: '光纤设备', icon: Zap },
         { path: '/mpls-vpn', label: 'MPLS VPN', icon: Activity },
         { path: '/mpls-basics', label: 'MPLS 基础', icon: Layers },
         { path: '/vendor-commands', label: '厂商命令', icon: Command },

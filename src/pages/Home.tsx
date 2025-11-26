@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { BookOpen, BarChart3, Zap, Network, Layers, Calculator, Shield, Boxes, Server, Globe2, Share2, Wifi, Wrench, Activity, Command } from 'lucide-react'
+import { BookOpen, BarChart3, Zap, Network, Layers, Calculator, Shield, Boxes, Server, Globe2, Share2, Wifi, Wrench, Activity, Command, Zap as Bolt } from 'lucide-react'
 import './Home.css'
 
 export default function Home() {
@@ -59,6 +59,13 @@ export default function Home() {
       description: '路由器、交换机、防火墙部署指南',
       path: '/network-devices',
       color: '#ec4899'
+    },
+    {
+      icon: Bolt,
+      title: '光纤设备',
+      description: 'OLT/ONU/DWDM 能力与排障工具',
+      path: '/fiber-devices',
+      color: '#22d3ee'
     },
     {
       icon: Command,
