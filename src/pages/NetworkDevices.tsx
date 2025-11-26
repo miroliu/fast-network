@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { Network, Shield, Server, Wifi, Cpu } from 'lucide-react'
+import { Network, Shield, Server, Wifi, Cpu, SlidersHorizontal } from 'lucide-react'
 import './NetworkDevices.css'
 
 interface DeviceType {
@@ -61,6 +61,60 @@ const deviceTypes: DeviceType[] = [
   }
 ]
 
+interface ScenarioProfile {
+  id: string
+  name: string
+  description: string
+  scale: string
+  requirements: string[]
+  recommended: DeviceType['id'][]
+  tip: string
+}
+
+const scenarioProfiles: ScenarioProfile[] = [
+  {
+    id: 'branch',
+    name: '中小型分支',
+    description: '20-80终端，既要快速上线也要便于远程维护。',
+    scale: '分支/零售',
+    requirements: ['零接触部署', '无线优先', '集中策略下发'],
+    recommended: ['router', 'switch', 'wireless'],
+    tip: '优先选择带有SD-WAN/自动发现能力的路由器。'
+  },
+  {
+    id: 'campus',
+    name: '园区网络',
+    description: '多栋楼宇或楼层，需要大规模有线+无线覆盖。',
+    scale: '园区/高校',
+    requirements: ['多VLAN隔离', '堆叠/虚拟化', '访客/企业双域认证'],
+    recommended: ['switch', 'wireless', 'firewall'],
+    tip: '在汇聚层启用堆叠并结合WLC统一管理AP。'
+  },
+  {
+    id: 'dc',
+    name: '数据中心',
+    description: '高密度服务器与虚拟化工作负载，强调高可用与安全。',
+    scale: '数据中心',
+    requirements: ['线速转发', '零信任分段', '可编程接口'],
+    recommended: ['switch', 'firewall', 'server'],
+    tip: '核心层部署双活防火墙，并使用自动化平台推送配置。'
+  }
+]
+
+const focusTags = [
+  { id: 'security', label: '安全合规', detail: '启用微分段、零信任访问与集中日志审计。' },
+  { id: 'automation', label: '自动化运维', detail: '结合API/Ansible批量推送与回滚配置。' },
+  { id: 'availability', label: '高可用', detail: '使用堆叠+链路聚合，配合VRRP/HSRP冗余。' },
+  { id: 'wireless-first', label: '无线优先', detail: '动态射频调优并结合WIPS监测干扰与非法设备。' }
+]
+
+const deploymentChecklist = [
+  { id: 'baseline', text: '完成设备安全基线与默认口令更改' },
+  { id: 'monitoring', text: '接入NetFlow/SNMP/日志到统一监控' },
+  { id: 'backup', text: '配置与映像纳入备份&版本控制' },
+  { id: 'test-plan', text: '制定切换回退&压测方案并演练' }
+]
+
 const layerProfiles = [
   {
     name: '接入层',
@@ -88,6 +142,30 @@ const deploymentTips = [
 
 export default function NetworkDevices() {
   const [selectedDevice, setSelectedDevice] = useState<DeviceType>(deviceTypes[0])
+  const [selectedScenario, setSelectedScenario] = useState<ScenarioProfile>(scenarioProfiles[0])
+  const [activeFocus, setActiveFocus] = useState<string[]>([])
+  const [completedChecklist, setCompletedChecklist] = useState<string[]>([])
+
+  const deviceMap = useMemo(() => {
+    return deviceTypes.reduce<Record<string, DeviceType>>((acc, device) => {
+      acc[device.id] = device
+      return acc
+    }, {})
+  }, [])
+
+  const scenarioDevices = selectedScenario.recommended
+    .map(id => deviceMap[id])
+    .filter(Boolean) as DeviceType[]
+
+  const checklistProgress = Math.round((completedChecklist.length / deploymentChecklist.length) * 100)
+
+  const toggleFocus = (id: string) => {
+    setActiveFocus(prev => prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id])
+  }
+
+  const toggleChecklist = (id: string) => {
+    setCompletedChecklist(prev => prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id])
+  }
 
   return (
     <div className="network-devices-page">
@@ -136,6 +214,110 @@ export default function NetworkDevices() {
             ))}
           </ul>
         </div>
+      </section>
+
+      <section className="scenario-planner">
+        <div className="section-header">
+          <h2>场景化选型助手</h2>
+          <p>选择部署场景，快速获得需要重点投入的设备组合与配置要点。</p>
+        </div>
+        <div className="scenario-toggle">
+          {scenarioProfiles.map(scenario => (
+            <button
+              key={scenario.id}
+              className={`scenario-button ${selectedScenario.id === scenario.id ? 'active' : ''}`}
+              onClick={() => setSelectedScenario(scenario)}
+            >
+              <SlidersHorizontal size={16} />
+              <div>
+                <strong>{scenario.name}</strong>
+                <span>{scenario.scale}</span>
+              </div>
+            </button>
+          ))}
+        </div>
+        <div className="scenario-detail">
+          <div>
+            <h3>{selectedScenario.name}</h3>
+            <p>{selectedScenario.description}</p>
+            <ul>
+              {selectedScenario.requirements.map(item => <li key={item}>{item}</li>)}
+            </ul>
+            <div className="scenario-tip">{selectedScenario.tip}</div>
+          </div>
+          <div className="scenario-devices">
+            {scenarioDevices.map(device => {
+              const Icon = device.icon
+              return (
+                <div key={device.id} className="scenario-device-card">
+                  <span style={{ backgroundColor: `${device.color}10`, color: device.color }}>
+                    <Icon size={22} />
+                  </span>
+                  <strong>{device.name}</strong>
+                  <p>{device.bestFor}</p>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="capability-focus">
+        <div className="section-header">
+          <h2>关注能力标签</h2>
+          <p>勾选当前最关注的能力维度，快速形成实施优先级。</p>
+        </div>
+        <div className="focus-tags">
+          {focusTags.map(tag => (
+            <button
+              key={tag.id}
+              className={`focus-tag ${activeFocus.includes(tag.id) ? 'active' : ''}`}
+              onClick={() => toggleFocus(tag.id)}
+            >
+              {tag.label}
+            </button>
+          ))}
+        </div>
+        <div className="focus-output">
+          {activeFocus.length === 0 ? (
+            <p className="focus-placeholder">选择一个或多个能力标签，系统会提示需要优先落实的动作。</p>
+          ) : (
+            <ul>
+              {activeFocus.map(id => {
+                const detail = focusTags.find(tag => tag.id === id)?.detail
+                return <li key={id}>{detail}</li>
+              })}
+            </ul>
+          )}
+        </div>
+      </section>
+
+      <section className="checklist-tracker">
+        <div className="section-header">
+          <h2>部署 Checklist 进度</h2>
+          <p>配合实施节奏逐项确认，避免遗漏关键安全与运维步骤。</p>
+        </div>
+        <div className="progress-bar">
+          <div className="progress-value" style={{ width: `${checklistProgress}%` }} />
+        </div>
+        <div className="progress-meta">
+          <span>{checklistProgress}% 完成</span>
+          <span>{completedChecklist.length}/{deploymentChecklist.length}</span>
+        </div>
+        <ul className="checklist-items">
+          {deploymentChecklist.map(item => (
+            <li key={item.id}>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={completedChecklist.includes(item.id)}
+                  onChange={() => toggleChecklist(item.id)}
+                />
+                <span>{item.text}</span>
+              </label>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="layer-design">
