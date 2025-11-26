@@ -1,0 +1,281 @@
+.routing-switch-page {
+  padding: 2.5rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  color: #0f172a;
+}
+
+.page-hero {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.page-hero h1 {
+  font-size: 2.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.page-hero p {
+  color: #475569;
+}
+
+.section-header {
+  margin-bottom: 1.25rem;
+}
+
+.section-header h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.section-header p {
+  color: #475569;
+  margin: 0;
+}
+
+.device-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.device-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 1.1rem;
+  background: #fff;
+  display: flex;
+  gap: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.device-card:hover {
+  border-color: #94a3b8;
+}
+
+.device-card.active {
+  border-color: #6366f1;
+  box-shadow: 0 18px 40px rgba(99, 102, 241, 0.18);
+}
+
+.device-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #eef2ff;
+  color: #4338ca;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.device-card h3 {
+  margin: 0 0 0.35rem;
+}
+
+.device-card p {
+  margin: 0;
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+.device-detail-panel {
+  margin-top: 1.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 22px;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #eef2ff, #fdf4ff);
+}
+
+.detail-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.detail-columns h4 {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  color: #312e81;
+}
+
+.detail-columns ul {
+  margin: 0;
+  padding-left: 1rem;
+  color: #4338ca;
+}
+
+.device-note {
+  margin-top: 0.5rem;
+  padding: 0.85rem;
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #e0e7ff;
+  color: #1e1b4b;
+  font-size: 0.92rem;
+}
+
+.scale-planner {
+  margin-top: 2.5rem;
+}
+
+.scale-slider input[type="range"] {
+  width: 100%;
+  accent-color: #6366f1;
+}
+
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin-bottom: 0.35rem;
+}
+
+.scale-output {
+  margin-top: 0.85rem;
+  border: 2px solid;
+  border-radius: 16px;
+  padding: 0.9rem 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #fff;
+}
+
+.scale-output p {
+  margin: 0;
+  color: #475569;
+}
+
+.scale-output span {
+  margin-left: auto;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.comparison-section {
+  margin-top: 2.5rem;
+}
+
+.comparison-table {
+  display: grid;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.comparison-head,
+.comparison-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+}
+
+.comparison-head > div {
+  background: #1f2937;
+  color: #fff;
+  padding: 0.85rem;
+  font-weight: 600;
+}
+
+.comparison-row > div {
+  padding: 0.85rem;
+  border-bottom: 1px solid #e2e8f0;
+  border-right: 1px solid #e2e8f0;
+  background: #fff;
+}
+
+.comparison-row > div:last-child {
+  border-right: none;
+}
+
+.comparison-row:last-child > div {
+  border-bottom: none;
+}
+
+.tip-cards {
+  margin-top: 2.5rem;
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.tip-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 1rem;
+  text-align: left;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tip-card.active {
+  border-color: #10b981;
+  box-shadow: 0 18px 36px rgba(16, 185, 129, 0.18);
+}
+
+.tip-card h4 {
+  margin: 0;
+}
+
+.tip-card p {
+  margin: 0;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.callout {
+  margin-top: 2.5rem;
+  border-radius: 20px;
+  padding: 1.5rem;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.callout h3 {
+  margin: 0 0 0.35rem;
+}
+
+.callout p {
+  margin: 0;
+  color: #065f46;
+}
+
+@media (max-width: 640px) {
+  .routing-switch-page {
+    padding: 2rem 1rem;
+  }
+
+  .comparison-head,
+  .comparison-row {
+    grid-template-columns: 1fr;
+  }
+
+  .comparison-row > div {
+    border-right: none;
+  }
+
+  .scale-output {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .scale-output span {
+    margin-left: 0;
+  }
+}
+
+

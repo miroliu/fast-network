@@ -10,6 +10,7 @@ import Quiz from './pages/Quiz'
 import SubnetMask from './pages/SubnetMask'
 import NetworkDevices from './pages/NetworkDevices'
 import NetworkTech from './pages/NetworkTech'
+import RoutingSwitch from './pages/RoutingSwitch'
 import DynamicRouting from './pages/DynamicRouting'
 import DHCP from './pages/DHCP'
 import AAA from './pages/AAA'
@@ -37,6 +38,7 @@ function App() {
           <Route path="/dhcp" element={<DHCP />} />
           <Route path="/network-devices" element={<NetworkDevices />} />
           <Route path="/network-tech" element={<NetworkTech />} />
+          <Route path="/routing-switch" element={<RoutingSwitch />} />
           <Route path="/dynamic-routing" element={<DynamicRouting />} />
           <Route path="/aaa" element={<AAA />} />
           <Route path="/vlan" element={<VLAN />} />
