@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Copy, Search, Command, Info } from 'lucide-react'
+import { Copy, Search, Command, Info, Check } from 'lucide-react'
 import './VendorCommands.css'
 import { copyText } from '../utils/copyText'
 
@@ -183,6 +183,15 @@ export default function VendorCommands() {
   const [vendor, setVendor] = useState<Vendor>('huawei')
   const [category, setCategory] = useState<Category>('interface')
   const [keyword, setKeyword] = useState('')
+  const [copiedKey, setCopiedKey] = useState<string | null>(null)
+
+  const handleCopy = async (text: string, key: string) => {
+    const success = await copyText(text)
+    if (success) {
+      setCopiedKey(key)
+      setTimeout(() => setCopiedKey(null), 2000)
+    }
+  }
 
   const commands = commandLibrary[vendor][category].filter(item =>
     item.title.toLowerCase().includes(keyword.toLowerCase()) ||
@@ -242,8 +251,8 @@ export default function VendorCommands() {
                 </div>
                 <pre>{item.cmd}</pre>
                 <div className="command-footer">
-                  <button onClick={() => copyText(item.cmd)}>
-                    <Copy size={14} />复制
+                  <button onClick={() => handleCopy(item.cmd, `${item.title}-${idx}`)}>
+                    {copiedKey === `${item.title}-${idx}` ? <Check size={14} /> : <Copy size={14} />}复制
                   </button>
                   <span><Info size={12} />{item.note}</span>
                 </div>
