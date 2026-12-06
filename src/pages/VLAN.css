@@ -53,11 +53,11 @@
 }
 
 .tutorial-panel {
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--overlay-95);
   border-radius: 12px;
   padding: 2rem;
   margin-bottom: 2rem;
-  color: #333;
+  color: var(--text);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
   overflow: hidden;
 }
@@ -68,11 +68,11 @@
   align-items: center;
   margin-bottom: 1.5rem;
   padding-bottom: 1rem;
-  border-bottom: 2px solid #e5e7eb;
+  border-bottom: 2px solid var(--border);
 }
 
 .tutorial-header h2 {
-  color: #667eea;
+  color: var(--accent-indigo);
   font-size: 1.8rem;
 }
 
@@ -80,15 +80,15 @@
   background: none;
   border: none;
   cursor: pointer;
-  color: #666;
+  color: var(--text-light);
   padding: 0.5rem;
   border-radius: 4px;
   transition: all 0.2s;
 }
 
 .tutorial-header button:hover {
-  background: #f3f4f6;
-  color: #333;
+  background: var(--bg-soft);
+  color: var(--text);
 }
 
 .tutorial-content {
@@ -105,20 +105,20 @@
 .tutorial-step {
   padding: 1.5rem;
   border-radius: 8px;
-  border: 2px solid #e5e7eb;
+  border: 2px solid var(--border);
   cursor: pointer;
   transition: all 0.3s ease;
-  background: #fff;
+  background: var(--card-bg);
 }
 
 .tutorial-step:hover {
-  border-color: #667eea;
+  border-color: var(--accent-indigo);
   transform: translateX(5px);
   box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
 }
 
 .tutorial-step.active {
-  border-color: #667eea;
+  border-color: var(--accent-indigo);
   background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
 }
 
@@ -133,32 +133,32 @@
 }
 
 .step-content h3 {
-  color: #667eea;
+  color: var(--accent-indigo);
   margin-bottom: 0.5rem;
   font-size: 1.3rem;
 }
 
 .step-content p {
-  color: #666;
+  color: var(--text-light);
   line-height: 1.6;
   margin-bottom: 1rem;
 }
 
 .step-example {
-  background: #f9fafb;
+  background: var(--bg-panel);
   padding: 1rem;
   border-radius: 6px;
   border-left: 4px solid #667eea;
 }
 
 .step-example strong {
-  color: #667eea;
+  color: var(--accent-indigo);
   display: block;
   margin-bottom: 0.5rem;
 }
 
 .step-example p {
-  color: #555;
+  color: var(--text-light);
   margin: 0;
   white-space: pre-line;
 }
@@ -169,12 +169,12 @@
   align-items: center;
   margin-top: 2rem;
   padding-top: 1.5rem;
-  border-top: 2px solid #e5e7eb;
+  border-top: 2px solid var(--border);
 }
 
 .tutorial-navigation button {
   padding: 0.75rem 1.5rem;
-  background: #667eea;
+  background: var(--accent-indigo);
   color: #fff;
   border: none;
   border-radius: 6px;
@@ -184,7 +184,7 @@
 }
 
 .tutorial-navigation button:hover:not(:disabled) {
-  background: #5568d3;
+  background: var(--accent-indigo-strong);
   transform: translateY(-2px);
 }
 
@@ -195,15 +195,15 @@
 
 .tutorial-navigation span {
   font-weight: bold;
-  color: #667eea;
+  color: var(--accent-indigo);
 }
 
 .vlan-form-panel {
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--overlay-95);
   border-radius: 12px;
   padding: 2rem;
   margin-bottom: 2rem;
-  color: #333;
+  color: var(--text);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
 }
 
@@ -213,11 +213,11 @@
   align-items: center;
   margin-bottom: 1.5rem;
   padding-bottom: 1rem;
-  border-bottom: 2px solid #e5e7eb;
+  border-bottom: 2px solid var(--border);
 }
 
 .form-header h3 {
-  color: #667eea;
+  color: var(--accent-indigo);
   font-size: 1.5rem;
 }
 
@@ -225,15 +225,15 @@
   background: none;
   border: none;
   cursor: pointer;
-  color: #666;
+  color: var(--text-light);
   padding: 0.5rem;
   border-radius: 4px;
   transition: all 0.2s;
 }
 
 .form-header button:hover {
-  background: #f3f4f6;
-  color: #333;
+  background: var(--bg-soft);
+  color: var(--text);
 }
 
 .form-content {
@@ -250,12 +250,12 @@
 
 .form-group label {
   font-weight: 600;
-  color: #555;
+  color: var(--text-light);
 }
 
 .form-group input {
   padding: 0.75rem;
-  border: 2px solid #e5e7eb;
+  border: 2px solid var(--border);
   border-radius: 6px;
   font-size: 1rem;
   transition: all 0.3s;
@@ -263,13 +263,13 @@
 
 .form-group input:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: var(--accent-indigo);
   box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
 .submit-btn {
   padding: 0.75rem 1.5rem;
-  background: #667eea;
+  background: var(--accent-indigo);
   color: #fff;
   border: none;
   border-radius: 6px;
@@ -280,7 +280,7 @@
 }
 
 .submit-btn:hover {
-  background: #5568d3;
+  background: var(--accent-indigo-strong);
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
 }
@@ -294,10 +294,10 @@
 
 .vlan-list-panel,
 .vlan-port-panel {
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--overlay-95);
   border-radius: 12px;
   padding: 1.5rem;
-  color: #333;
+  color: var(--text);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
   max-height: 750px;
   overflow-y: auto;
@@ -305,11 +305,11 @@
 
 .vlan-list-panel h3,
 .vlan-port-panel h3 {
-  color: #667eea;
+  color: var(--accent-indigo);
   margin-bottom: 1rem;
   font-size: 1.3rem;
   padding-bottom: 0.5rem;
-  border-bottom: 2px solid #e5e7eb;
+  border-bottom: 2px solid var(--border);
 }
 
 .vlan-list {
@@ -321,11 +321,11 @@
 .vlan-item {
   padding: 1rem;
   border-radius: 8px;
-  border: 2px solid #e5e7eb;
+  border: 2px solid var(--border);
   border-left-width: 4px;
   cursor: pointer;
   transition: all 0.3s ease;
-  background: #fff;
+  background: var(--card-bg);
 }
 
 .vlan-item:hover {
@@ -335,7 +335,7 @@
 
 .vlan-item.selected {
   background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
-  border-color: #667eea;
+  border-color: var(--accent-indigo);
 }
 
 .vlan-header {
@@ -350,15 +350,15 @@
 }
 
 .vlan-info h4 {
-  color: #333;
+  color: var(--text);
   margin-bottom: 0.25rem;
   font-size: 1.1rem;
 }
 
 .vlan-id {
   font-size: 0.85rem;
-  color: #666;
-  background: #f3f4f6;
+  color: var(--text-light);
+  background: var(--bg-soft);
   padding: 0.25rem 0.5rem;
   border-radius: 4px;
   display: inline-block;
@@ -373,7 +373,7 @@
   background: none;
   border: none;
   cursor: pointer;
-  color: #666;
+  color: var(--text-light);
   padding: 0.25rem;
   border-radius: 4px;
   transition: all 0.2s;
@@ -383,12 +383,12 @@
 }
 
 .icon-btn:hover {
-  background: #f3f4f6;
-  color: #667eea;
+  background: var(--bg-soft);
+  color: var(--accent-indigo);
 }
 
 .vlan-description {
-  color: #666;
+  color: var(--text-light);
   font-size: 0.9rem;
   margin-bottom: 0.5rem;
 }
@@ -398,7 +398,7 @@
   flex-direction: column;
   gap: 0.25rem;
   font-size: 0.85rem;
-  color: #888;
+  color: var(--text-lighter);
 }
 
 .vlan-edit-form {
@@ -410,21 +410,21 @@
 
 .vlan-edit-form input {
   padding: 0.5rem;
-  border: 2px solid #e5e7eb;
+  border: 2px solid var(--border);
   border-radius: 4px;
   font-size: 0.9rem;
 }
 
 .vlan-edit-form input:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: var(--accent-indigo);
 }
 
 .vlan-visualization {
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--overlay-95);
   border-radius: 12px;
   padding: 1.5rem;
-  color: #333;
+  color: var(--text);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
   display: flex;
   flex-direction: column;
@@ -436,11 +436,11 @@
   align-items: center;
   margin-bottom: 1.5rem;
   padding-bottom: 1rem;
-  border-bottom: 2px solid #e5e7eb;
+  border-bottom: 2px solid var(--border);
 }
 
 .visualization-header h3 {
-  color: #667eea;
+  color: var(--accent-indigo);
   font-size: 1.3rem;
 }
 
@@ -456,7 +456,7 @@
   align-items: center;
   gap: 0.5rem;
   font-size: 0.9rem;
-  color: #666;
+  color: var(--text-light);
 }
 
 .animation-controls input[type="range"] {
@@ -466,7 +466,7 @@
 .play-btn,
 .reset-btn {
   padding: 0.5rem 1rem;
-  background: #667eea;
+  background: var(--accent-indigo);
   color: #fff;
   border: none;
   border-radius: 6px;
@@ -480,7 +480,7 @@
 
 .play-btn:hover,
 .reset-btn:hover {
-  background: #5568d3;
+  background: var(--accent-indigo-strong);
   transform: translateY(-2px);
 }
 
@@ -489,7 +489,7 @@
   width: 100%;
   min-height: 700px;
   height: 700px;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background: linear-gradient(135deg, var(--bg-panel) 0%, var(--border-strong) 100%);
   border-radius: 8px;
   overflow: auto;
   scrollbar-width: thin;
@@ -519,7 +519,7 @@
   position: absolute;
   width: 80px;
   height: 80px;
-  background: #fff;
+  background: var(--card-bg);
   border: 3px solid;
   border-radius: 12px;
   display: flex;
@@ -532,21 +532,21 @@
 }
 
 .device-switch {
-  border-color: #8b5cf6;
+  border-color: var(--secondary);
 }
 
 .device-router {
-  border-color: #ec4899;
+  border-color: var(--accent-pink);
 }
 
 .device-pc {
-  border-color: #10b981;
+  border-color: var(--success);
 }
 
 .device-name {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #333;
+  color: var(--text);
   margin-top: 0.25rem;
   text-align: center;
 }
@@ -595,7 +595,7 @@
 }
 
 .switch-ports h4 {
-  color: #667eea;
+  color: var(--accent-indigo);
   margin-bottom: 1rem;
   font-size: 1.1rem;
 }
@@ -613,7 +613,7 @@
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.3s ease;
-  background: #fff;
+  background: var(--card-bg);
   text-align: center;
 }
 
@@ -628,7 +628,7 @@
 
 .port-number {
   font-weight: 600;
-  color: #333;
+  color: var(--text);
   margin-bottom: 0.5rem;
 }
 
@@ -639,15 +639,15 @@
 
 .port-status {
   font-size: 0.85rem;
-  color: #999;
+  color: var(--text-lighter);
 }
 
 .port-hint {
   font-size: 0.85rem;
-  color: #666;
+  color: var(--text-light);
   text-align: center;
   padding: 0.75rem;
-  background: #f9fafb;
+  background: var(--bg-panel);
   border-radius: 6px;
   margin-top: 1rem;
 }

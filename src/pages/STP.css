@@ -5,7 +5,7 @@
 }
 
 .stp-header {
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--overlay-95);
   border-radius: 16px;
   padding: 24px;
   margin-bottom: 20px;
@@ -25,19 +25,19 @@
 }
 
 .header-title svg {
-  color: #667eea;
+  color: var(--accent-indigo);
 }
 
 .header-title h1 {
   margin: 0;
   font-size: 28px;
-  color: #1e293b;
+  color: var(--text);
   font-weight: 700;
 }
 
 .header-title p {
   margin: 4px 0 0 0;
-  color: #64748b;
+  color: var(--text-light);
   font-size: 14px;
 }
 
@@ -48,12 +48,12 @@
 
 .info-btn,
 .tutorial-btn {
-  background: #f1f5f9;
+  background: var(--bg-soft);
   border: none;
   border-radius: 8px;
   padding: 10px;
   cursor: pointer;
-  color: #475569;
+  color: var(--text-strong);
   transition: all 0.3s;
   display: flex;
   align-items: center;
@@ -62,13 +62,13 @@
 
 .info-btn:hover,
 .tutorial-btn:hover {
-  background: #e2e8f0;
-  color: #667eea;
+  background: var(--border-strong);
+  color: var(--accent-indigo);
   transform: translateY(-2px);
 }
 
 .info-panel {
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--overlay-95);
   border-radius: 12px;
   padding: 20px;
   margin-bottom: 20px;
@@ -77,7 +77,7 @@
 
 .info-content h3 {
   margin: 0 0 16px 0;
-  color: #1e293b;
+  color: var(--text);
   font-size: 18px;
 }
 
@@ -89,14 +89,14 @@
 
 .protocol-item {
   padding: 12px;
-  background: #f8fafc;
+  background: var(--bg-panel);
   border-radius: 8px;
-  color: #475569;
+  color: var(--text-strong);
   font-size: 14px;
 }
 
 .protocol-item strong {
-  color: #667eea;
+  color: var(--accent-indigo);
   margin-right: 8px;
 }
 
@@ -130,11 +130,11 @@
 }
 
 .stp-sidebar::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.5);
+  background: var(--overlay-50);
 }
 
 .config-section {
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--overlay-95);
   border-radius: 16px;
   padding: 20px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -146,17 +146,17 @@
   gap: 10px;
   margin-bottom: 20px;
   padding-bottom: 12px;
-  border-bottom: 2px solid #e2e8f0;
+  border-bottom: 2px solid var(--border);
 }
 
 .section-header svg {
-  color: #667eea;
+  color: var(--accent-indigo);
 }
 
 .section-header h3 {
   margin: 0;
   font-size: 18px;
-  color: #1e293b;
+  color: var(--text);
   font-weight: 600;
 }
 
@@ -167,7 +167,7 @@
 .protocol-selector label {
   display: block;
   margin-bottom: 10px;
-  color: #475569;
+  color: var(--text-strong);
   font-weight: 500;
   font-size: 14px;
 }
@@ -180,24 +180,24 @@
 
 .protocol-buttons button {
   padding: 12px;
-  border: 2px solid #e2e8f0;
+  border: 2px solid var(--border);
   border-radius: 8px;
-  background: white;
-  color: #64748b;
+  background: var(--card-bg);
+  color: var(--text-light);
   font-weight: 500;
   cursor: pointer;
   transition: all 0.3s;
 }
 
 .protocol-buttons button:hover {
-  border-color: #667eea;
-  color: #667eea;
+  border-color: var(--accent-indigo);
+  color: var(--accent-indigo);
 }
 
 .protocol-buttons button.active {
-  background: #667eea;
+  background: var(--accent-indigo);
   color: white;
-  border-color: #667eea;
+  border-color: var(--accent-indigo);
 }
 
 .param-group {
@@ -207,7 +207,7 @@
 .param-group label {
   display: block;
   margin-bottom: 8px;
-  color: #475569;
+  color: var(--text-strong);
   font-weight: 500;
   font-size: 14px;
 }
@@ -215,7 +215,7 @@
 .param-group input {
   width: 100%;
   padding: 10px;
-  border: 2px solid #e2e8f0;
+  border: 2px solid var(--border);
   border-radius: 8px;
   font-size: 14px;
   transition: all 0.3s;
@@ -224,7 +224,7 @@
 
 .param-group input:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: var(--accent-indigo);
   box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
@@ -277,8 +277,8 @@
 }
 
 .switch-item {
-  background: #f8fafc;
-  border: 2px solid #e2e8f0;
+  background: var(--bg-panel);
+  border: 2px solid var(--border);
   border-radius: 12px;
   padding: 16px;
   cursor: pointer;
@@ -286,19 +286,19 @@
 }
 
 .switch-item:hover {
-  border-color: #667eea;
+  border-color: var(--accent-indigo);
   box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
 }
 
 .switch-item.selected {
-  border-color: #667eea;
-  background: #f0f4ff;
+  border-color: var(--accent-indigo);
+  background: var(--indigo-soft);
   box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
 }
 
 .switch-item.root-bridge {
-  border-color: #10b981;
-  background: #f0fdf4;
+  border-color: var(--success);
+  background: var(--success-light);
 }
 
 .switch-header {
@@ -313,16 +313,16 @@
   align-items: center;
   gap: 8px;
   font-weight: 600;
-  color: #1e293b;
+  color: var(--text);
   font-size: 16px;
 }
 
 .crown-icon {
-  color: #fbbf24;
+  color: var(--accent-amber);
 }
 
 .root-badge {
-  background: #10b981;
+  background: var(--success);
   color: white;
   padding: 4px 10px;
   border-radius: 12px;
@@ -342,7 +342,7 @@
   justify-content: space-between;
   align-items: center;
   font-size: 13px;
-  color: #64748b;
+  color: var(--text-light);
 }
 
 .detail-item span:first-child {
@@ -352,7 +352,7 @@
 .priority-input {
   width: 80px;
   padding: 6px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 6px;
   font-size: 13px;
   text-align: center;
@@ -360,7 +360,7 @@
 
 .priority-input:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: var(--accent-indigo);
 }
 
 .switch-ports {
@@ -369,12 +369,12 @@
   gap: 8px;
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--border);
 }
 
 .port-item {
-  background: white;
-  border: 1px solid #e2e8f0;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
   border-radius: 8px;
   padding: 12px;
 }
@@ -388,7 +388,7 @@
 
 .port-name {
   font-weight: 600;
-  color: #1e293b;
+  color: var(--text);
   font-size: 13px;
 }
 
@@ -401,23 +401,23 @@
 }
 
 .port-role.root {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--warning-light);
+  color: var(--warning-text);
 }
 
 .port-role.designated {
-  background: #d1fae5;
-  color: #065f46;
+  background: var(--success-light);
+  color: var(--success-text-strong);
 }
 
 .port-role.alternate {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--danger-light);
+  color: var(--danger-text-strong);
 }
 
 .port-role.backup {
-  background: #e0e7ff;
-  color: #3730a3;
+  background: var(--indigo-soft);
+  color: var(--indigo-text);
 }
 
 .port-info {
@@ -444,14 +444,14 @@
 }
 
 .port-config label {
-  color: #64748b;
+  color: var(--text-light);
   font-weight: 500;
 }
 
 .port-input {
   width: 70px;
   padding: 4px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 4px;
   font-size: 12px;
   text-align: center;
@@ -459,7 +459,7 @@
 
 .port-input:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: var(--accent-indigo);
 }
 
 .mst-instances {
@@ -469,8 +469,8 @@
 }
 
 .mst-instance {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
   border-radius: 8px;
   padding: 12px;
 }
@@ -481,22 +481,22 @@
   align-items: center;
   margin-bottom: 8px;
   font-weight: 600;
-  color: #1e293b;
+  color: var(--text);
 }
 
 .vlan-count {
   font-size: 12px;
-  color: #64748b;
+  color: var(--text-light);
   font-weight: normal;
 }
 
 .instance-root {
   font-size: 12px;
-  color: #64748b;
+  color: var(--text-light);
 }
 
 .stp-topology {
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--overlay-95);
   border-radius: 16px;
   padding: 20px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -510,13 +510,13 @@
   align-items: center;
   margin-bottom: 20px;
   padding-bottom: 16px;
-  border-bottom: 2px solid #e2e8f0;
+  border-bottom: 2px solid var(--border);
 }
 
 .topology-header h3 {
   margin: 0;
   font-size: 18px;
-  color: #1e293b;
+  color: var(--text);
   font-weight: 600;
 }
 
@@ -531,7 +531,7 @@
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: #64748b;
+  color: var(--text-light);
 }
 
 .legend-color {
@@ -543,7 +543,7 @@
 .topology-canvas {
   flex: 1;
   position: relative;
-  background: #f8fafc;
+  background: var(--bg-panel);
   border-radius: 12px;
   overflow: hidden;
   min-height: 500px;

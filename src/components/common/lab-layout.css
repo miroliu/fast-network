@@ -1,0 +1,238 @@
+/* ============ 实验页外壳 ============ */
+.lab-page {
+  max-width: var(--page-max, 1080px);
+  margin: 0 auto;
+}
+
+.lab-head {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.25rem;
+}
+
+.lab-head-top {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+}
+
+.lab-head-progress {
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+.lab-head h1 {
+  font-size: 1.9rem;
+  letter-spacing: -0.02em;
+}
+
+.lab-sub {
+  color: var(--text-light);
+  margin-top: 0.35rem;
+}
+
+.lab-oneliner {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  background: var(--warning-light);
+  border-left: 4px solid var(--warning);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  margin-top: 1rem;
+  font-size: 0.92rem;
+  color: var(--warning-text);
+  line-height: 1.7;
+}
+
+.lab-oneliner svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.lab-objectives {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.lab-objectives li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--text-light);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+}
+
+.lab-objectives svg {
+  color: var(--success);
+}
+
+.lab-body {
+  margin-bottom: 1.25rem;
+}
+
+/* ============ 提示卡 ============ */
+.lab-tips .card-grid {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.tip-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+}
+
+.tip-card h4 {
+  font-size: 0.95rem;
+  margin-bottom: 0.35rem;
+  color: var(--text);
+}
+
+.tip-card p {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  line-height: 1.7;
+}
+
+/* ============ 自测 ============ */
+.quiz-q {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  padding: 0.65rem 0.9rem;
+  font-size: 0.9rem;
+  color: var(--text);
+  transition: all 0.2s ease;
+}
+
+.quiz-option:hover:not(.right):not(.wrong) {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.quiz-option.right {
+  border-color: var(--success);
+  background: var(--success-light);
+  color: var(--success-text);
+}
+
+.quiz-option.wrong {
+  border-color: var(--danger);
+  background: var(--danger-light);
+  color: var(--danger-text);
+}
+
+.quiz-explain {
+  margin-top: 0.8rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius);
+  font-size: 0.87rem;
+  line-height: 1.7;
+}
+
+.quiz-explain.ok {
+  background: var(--success-light);
+  color: var(--success-text-strong);
+}
+
+.quiz-explain.no {
+  background: var(--danger-light);
+  color: var(--danger-text-strong);
+}
+
+.quiz-next {
+  margin-top: 0.8rem;
+}
+
+/* ============ 底部导航 ============ */
+.lab-nav-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.lab-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.55rem 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  max-width: 42%;
+}
+
+.lab-nav-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.lab-nav-btn span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.lab-nav-btn small {
+  font-size: 0.7rem;
+  color: var(--text-lighter);
+  font-weight: 400;
+}
+
+.lab-nav-btn.next {
+  text-align: right;
+}
+
+.lab-done-btn {
+  flex-shrink: 0;
+}
+
+.lab-back-all {
+  margin-top: 1rem;
+}
+
+@media (max-width: 640px) {
+  .lab-nav-btn {
+    max-width: 100%;
+    flex: 1;
+  }
+  .lab-head h1 {
+    font-size: 1.5rem;
+  }
+}

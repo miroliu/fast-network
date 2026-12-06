@@ -1,24 +1,17 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { 
-  Lightbulb, 
-  Play, 
-  Pause, 
-  RotateCcw, 
-  Server, 
-  Laptop, 
-  Router, 
-  ArrowRight, 
-  CheckCircle, 
+import {
+  Lightbulb,
+  Play,
+  Pause,
+  RotateCcw,
+  Server,
+  Laptop,
+  Router,
+  ArrowRight,
+  CheckCircle,
   XCircle,
   Target,
-  Shield,
-  Key,
-  FileText,
-  Lock,
-  Unlock,
-  UserCheck,
-  Settings,
   Activity
 } from 'lucide-react'
 import './AAA.css'
@@ -57,7 +50,7 @@ export default function AAA() {
     'nas': 'idle',
     'server': 'idle'
   })
-  const animationIntervalRef = useRef<NodeJS.Timeout | null>(null)
+  const animationIntervalRef = useRef<number | null>(null)
 
   const devices: Device[] = [
     { id: 'client', type: 'client', name: '用户设备', x: 100, y: 250, status: deviceStates['client'] || 'idle' },

@@ -1,0 +1,480 @@
+/* ============ 通用实验页共用样式 ============ */
+.lab-toolbar {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.lab-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.25rem;
+}
+
+.lab-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.9rem;
+}
+
+/* 双栏 */
+.lab-2col {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.lab-2col > * {
+  min-width: 0;
+}
+
+/* 数据表 */
+.lab-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  display: table;
+  overflow-x: auto;
+}
+
+.lab-table th,
+.lab-table td {
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.lab-table th {
+  background: var(--bg-soft);
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.lab-table tbody tr:hover {
+  background: var(--primary-light);
+}
+
+.lab-table code {
+  font-size: 0.82em;
+}
+
+/* 代码块 */
+.lab-code {
+  background: var(--code-bg);
+  color: var(--code-text);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+  font-family: 'Cascadia Code', 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 0.8rem;
+  line-height: 1.75;
+  overflow-x: auto;
+  white-space: pre;
+  margin: 0;
+}
+
+.lab-code .c { color: var(--text-light); }
+.lab-code .k { color: #c084fc; }
+.lab-code .s { color: #86efac; }
+.lab-code .n { color: var(--accent-amber); }
+.lab-code .t { color: #7dd3fc; }
+
+/* 键值列表 */
+.lab-kv {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.6rem;
+}
+
+.lab-kv-item {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.8rem;
+}
+
+.lab-kv-item b {
+  display: block;
+  font-size: 1.15rem;
+  color: var(--primary);
+  font-family: 'Cascadia Code', 'Courier New', monospace;
+  line-height: 1.3;
+}
+
+.lab-kv-item span {
+  font-size: 0.76rem;
+  color: var(--text-light);
+}
+
+/* 徽章组 */
+.lab-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.lab-chip {
+  font-size: 0.78rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-light);
+}
+
+.lab-chip.on {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  color: var(--primary-text);
+  font-weight: 600;
+}
+
+.lab-chip.good {
+  border-color: var(--success);
+  background: var(--success-light);
+  color: var(--success-text);
+  font-weight: 600;
+}
+
+.lab-chip.bad {
+  border-color: var(--danger);
+  background: var(--danger-light);
+  color: var(--danger-text);
+  font-weight: 600;
+}
+
+/* 高亮变化 */
+.lab-hl {
+  transition: all 0.3s ease;
+}
+
+.lab-hl.dim {
+  opacity: 0.32;
+}
+
+.lab-hl.on {
+  background: var(--primary-light);
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+
+/* 网格 */
+.lab-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.85rem;
+}
+
+.lab-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 0.85rem;
+}
+
+.lab-mini-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+}
+
+.lab-mini-card h4 {
+  font-size: 0.95rem;
+  margin-bottom: 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.lab-mini-card p {
+  font-size: 0.84rem;
+  color: var(--text-light);
+  line-height: 1.75;
+}
+
+/* 步骤点 */
+.lab-dotrow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.lab-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--bg-soft);
+  border: 2px solid var(--border-strong);
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.lab-dot.done {
+  background: var(--success);
+  border-color: var(--success);
+  color: #fff;
+}
+
+.lab-dot.current {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  transform: scale(1.15);
+  box-shadow: 0 0 0 4px var(--primary-light);
+}
+
+.lab-dot-label {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  margin-right: 0.5rem;
+}
+
+/* 对比表 */
+.lab-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.lab-compare-col {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.lab-compare-head {
+  padding: 0.55rem 0.9rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #fff;
+}
+
+.lab-compare-col.a .lab-compare-head { background: var(--text-light); }
+.lab-compare-col.b .lab-compare-head { background: var(--primary); }
+
+.lab-compare-body {
+  padding: 0.7rem 0.9rem;
+  font-size: 0.85rem;
+  line-height: 1.85;
+}
+
+.lab-compare-body li {
+  list-style: none;
+  padding-left: 1rem;
+  position: relative;
+}
+
+.lab-compare-body li::before {
+  content: '•';
+  position: absolute;
+  left: 0.2rem;
+  color: var(--text-lighter);
+}
+
+.lab-compare-body ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+/* 滑块 */
+.lab-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.lab-slider label {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  display: flex;
+  justify-content: space-between;
+}
+
+.lab-slider input[type='range'] {
+  width: 100%;
+  accent-color: var(--primary);
+}
+
+/* 文本输入 */
+.lab-input {
+  width: 100%;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-family: 'Cascadia Code', 'Courier New', monospace;
+  background: var(--card-bg);
+  color: var(--text);
+}
+
+.lab-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+/* 提示条 */
+.lab-note {
+  background: var(--bg-soft);
+  border-left: 4px solid var(--text-lighter);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.9rem;
+  font-size: 0.85rem;
+  color: var(--text-light);
+  line-height: 1.75;
+}
+
+.lab-note.warn {
+  border-color: var(--warning);
+  background: var(--warning-light);
+  color: var(--warning-text);
+}
+
+.lab-note.ok {
+  border-color: var(--success);
+  background: var(--success-light);
+  color: var(--success-text-strong);
+}
+
+.lab-note.danger {
+  border-color: var(--danger);
+  background: var(--danger-light);
+  color: var(--danger-text-strong);
+}
+
+/* 二进制视图 */
+.lab-binary {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.8rem 1rem;
+}
+
+.lab-binary-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.lab-binary-label {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  width: 40px;
+  flex-shrink: 0;
+}
+
+.lab-binary-bits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.lb-bit {
+  width: 15px;
+  height: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  font-family: 'Cascadia Code', 'Courier New', monospace;
+}
+
+.lb-bit.net.on {
+  background: var(--primary);
+  color: #fff;
+}
+
+.lb-bit.net.off {
+  background: var(--primary-light);
+  color: var(--primary-text);
+}
+
+.lb-bit.host.on {
+  background: var(--success);
+  color: #fff;
+}
+
+.lb-bit.host.off {
+  background: var(--success-light);
+  color: var(--success-text);
+}
+
+.lab-binary-legend {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.lb-chip {
+  font-size: 0.72rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.lb-chip.net {
+  background: var(--primary-light);
+  color: var(--primary-text);
+}
+
+.lb-chip.host {
+  background: var(--success-light);
+  color: var(--success-text);
+}
+
+.lab-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+/* 企业级分层标题 */
+.learn-tier {
+  margin-bottom: 1.5rem;
+}
+
+.learn-tier-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid;
+}
+
+.learn-tier-head h3 {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.learn-tier-head .lct-desc {
+  font-size: 0.82rem;
+  color: var(--text-light);
+}
+
+@media (max-width: 960px) {
+  .lab-2col {
+    grid-template-columns: 1fr;
+  }
+}
+

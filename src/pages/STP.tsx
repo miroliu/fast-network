@@ -1,23 +1,14 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { 
-  Network, 
-  Settings, 
-  Play, 
-  Pause, 
-  RotateCcw, 
-  Info, 
+import {
+  Network,
+  Settings,
+  Info,
   Crown,
   Activity,
   Zap,
   Shield,
-  CheckCircle,
-  XCircle,
-  AlertCircle,
-  ChevronDown,
-  ChevronUp,
-  BookOpen,
-  Lightbulb
+  BookOpen
 } from 'lucide-react'
 import './STP.css'
 
@@ -146,7 +137,6 @@ export default function STP() {
   const [isCalculating, setIsCalculating] = useState(false)
   const [showTutorial, setShowTutorial] = useState(false)
   const [selectedSwitch, setSelectedSwitch] = useState<string | null>(null)
-  const [editingSwitch, setEditingSwitch] = useState<string | null>(null)
   const [showInfo, setShowInfo] = useState(false)
 
   // 计算生成树
@@ -172,10 +162,10 @@ export default function STP() {
       const switchesWithRootPorts = updatedSwitches.map(sw => {
         if (sw.rootBridge) return sw
         
-        const rootPort = findRootPort(sw, updatedSwitches, links, rootBridgeId)
+        const rootPort = findRootPort(sw, links)
         const updatedPorts = sw.ports.map(port => {
           if (port.id === rootPort?.id) {
-            return { ...port, role: 'root', state: 'forwarding' }
+            return { ...port, role: 'root' as const, state: 'forwarding' as const }
           }
           return port
         })
@@ -183,7 +173,7 @@ export default function STP() {
       })
 
       // 4. 选择指定端口
-      const finalSwitches = selectDesignatedPorts(switchesWithRootPorts, links, rootBridgeId)
+      const finalSwitches = selectDesignatedPorts(switchesWithRootPorts, links)
 
       // 5. 更新 MSTP 实例根桥（如果使用 MSTP）
       if (protocol === 'mstp') {
@@ -230,7 +220,7 @@ export default function STP() {
     return Infinity
   }
 
-  const findRootPort = (sw: Switch, allSwitches: Switch[], allLinks: Link[], rootBridgeId: string): Port | null => {
+  const findRootPort = (sw: Switch, allLinks: Link[]): Port | null => {
     // 找到到根桥成本最低的端口
     const pathsToRoot = sw.ports
       .filter(port => port.connectedTo)
@@ -246,7 +236,7 @@ export default function STP() {
     return pathsToRoot[0]?.port || null
   }
 
-  const selectDesignatedPorts = (switches: Switch[], allLinks: Link[], rootBridgeId: string): Switch[] => {
+  const selectDesignatedPorts = (switches: Switch[], allLinks: Link[]): Switch[] => {
     // 创建副本以避免直接修改
     const updatedSwitches = switches.map(sw => ({
       ...sw,
@@ -335,16 +325,6 @@ export default function STP() {
       case 'blocking': return '#ef4444'
       case 'discarding': return '#ef4444'
       default: return '#94a3b8'
-    }
-  }
-
-  const getPortRoleIcon = (role: string) => {
-    switch (role) {
-      case 'root': return <Crown size={12} />
-      case 'designated': return <CheckCircle size={12} />
-      case 'alternate': return <XCircle size={12} />
-      case 'backup': return <AlertCircle size={12} />
-      default: return <Activity size={12} />
     }
   }
 

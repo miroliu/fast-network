@@ -1,0 +1,279 @@
+/* ============ 播放控制条 ============ */
+.play-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.speed-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--text-light);
+  padding-left: 0.5rem;
+  border-left: 1px solid var(--border);
+}
+
+.speed-picker input {
+  width: 90px;
+  accent-color: var(--primary);
+}
+
+.speed-picker b {
+  color: var(--primary);
+  min-width: 2rem;
+}
+
+.play-label {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  margin-left: auto;
+}
+
+/* ============ 拓扑画布 ============ */
+.lab-canvas {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+
+.lab-canvas-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.lab-edge {
+  transition: stroke 0.3s ease, stroke-width 0.3s ease;
+}
+
+.lab-edge-flow {
+  animation: flowDash 0.9s linear infinite;
+}
+
+.lab-edge-label {
+  font-size: 11px;
+  fill: var(--text-light);
+  font-family: inherit;
+  paint-order: stroke;
+  stroke: var(--bg-soft);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.lab-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  z-index: 5;
+  width: 110px;
+  pointer-events: none;
+}
+
+.lab-node-anchor {
+  position: relative;
+  display: block;
+  width: 46px;
+  height: 46px;
+}
+
+.lab-node-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: 2px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+
+.lab-node-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.lab-node-sub {
+  font-size: 0.68rem;
+  color: var(--text-light);
+  font-family: 'Cascadia Code', 'Courier New', monospace;
+  text-align: center;
+}
+
+.lab-node-ring {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 46px;
+  height: 46px;
+  border: 2px solid;
+  border-radius: 12px;
+  animation: pulseRing 1.4s infinite;
+  pointer-events: none;
+}
+
+/* ============ 飞行数据包 ============ */
+.flying-packet {
+  position: absolute;
+  z-index: 20;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);
+  pointer-events: none;
+}
+
+/* ============ 头部堆叠 ============ */
+.header-stack {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.35rem;
+}
+
+.header-layer {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.7rem;
+  background: var(--bg);
+  opacity: 0.55;
+  transition: all 0.35s ease;
+}
+
+.header-layer.added {
+  opacity: 1;
+  border-left-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.header-layer.current {
+  box-shadow: 0 0 0 2px var(--primary) inset;
+}
+
+.header-layer-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.header-layer-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.header-layer-desc {
+  font-size: 0.78rem;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+/* ============ 信息面板 ============ */
+.info-panel {
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+  border-left: 4px solid var(--primary);
+  background: var(--primary-light);
+}
+
+.info-panel h4 {
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+  color: var(--text);
+}
+
+.info-panel-body {
+  font-size: 0.88rem;
+  color: var(--text-light);
+  line-height: 1.7;
+}
+
+.info-panel.tone-green { border-color: var(--success); background: var(--success-light); }
+.info-panel.tone-amber { border-color: var(--warning); background: var(--warning-light); }
+.info-panel.tone-red { border-color: var(--danger); background: var(--danger-light); }
+.info-panel.tone-purple { border-color: var(--secondary); background: var(--secondary-light); }
+
+/* ============ 步骤时间轴 ============ */
+.step-timeline {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.timeline-step {
+  flex: 1 0 150px;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  padding: 0.7rem 0.8rem;
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.timeline-step:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.timeline-step.current {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  box-shadow: var(--shadow);
+}
+
+.timeline-step.done {
+  border-color: var(--success);
+}
+
+.timeline-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg-soft);
+  color: var(--text-light);
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.timeline-step.current .timeline-dot { background: var(--primary); color: #fff; }
+.timeline-step.done .timeline-dot { background: var(--success); color: #fff; }
+
+.timeline-title {
+  display: block;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.timeline-desc {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-light);
+  margin-top: 2px;
+  line-height: 1.5;
+}

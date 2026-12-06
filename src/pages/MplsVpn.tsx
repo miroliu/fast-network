@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Cable, Network, ShieldCheck, Waypoints, Layers3, Activity, Copy } from 'lucide-react'
+import { Cable, Network, ShieldCheck, Waypoints, Layers3, Copy } from 'lucide-react'
 import './MplsVpn.css'
 import { copyText } from '../utils/copyText'
 

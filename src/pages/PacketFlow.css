@@ -74,18 +74,18 @@
 }
 
 .device-client .device-icon {
-  background: #f59e0b;
+  background: var(--warning);
   border-color: #d97706;
 }
 
 .device-router .device-icon {
-  background: #3b82f6;
-  border-color: #2563eb;
+  background: var(--primary);
+  border-color: var(--primary-text);
 }
 
 .device-server .device-icon {
-  background: #10b981;
-  border-color: #059669;
+  background: var(--success);
+  border-color: var(--success-text);
 }
 
 .device-label {

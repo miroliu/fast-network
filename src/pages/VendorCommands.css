@@ -1,8 +1,8 @@
 .vendor-page {
   padding: 2.5rem 2rem;
-  max-width: 1100px;
+  max-width: var(--page-max, 1100px);
   margin: 0 auto;
-  color: #0f172a;
+  color: var(--text);
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -18,14 +18,14 @@
 }
 
 .page-hero p {
-  color: #475569;
+  color: var(--text-strong);
 }
 
 .selector-panel {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 18px;
   padding: 1.2rem;
-  background: #fff;
+  background: var(--card-bg);
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
@@ -38,25 +38,25 @@
 }
 
 .toggle-group button {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 999px;
   padding: 0.4rem 1.1rem;
-  background: #f8fafc;
+  background: var(--bg-panel);
   font-weight: 600;
   cursor: pointer;
 }
 
 .toggle-group button.active {
-  border-color: #6366f1;
+  border-color: var(--accent-indigo);
   background: rgba(99, 102, 241, 0.12);
-  color: #3730a3;
+  color: var(--indigo-text);
 }
 
 .search-field {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 0.4rem 0.6rem;
 }
@@ -68,7 +68,7 @@
 }
 
 .command-section {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 20px;
   padding: 1.3rem;
   background: rgba(248, 250, 252, 0.9);
@@ -81,10 +81,10 @@
 }
 
 .command-card {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 1rem;
-  background: #fff;
+  background: var(--card-bg);
 }
 
 .command-title {
@@ -92,7 +92,7 @@
   align-items: center;
   gap: 0.4rem;
   margin-bottom: 0.6rem;
-  color: #0f172a;
+  color: var(--text);
 }
 
 .command-card pre {
@@ -100,7 +100,7 @@
   font-family: 'Fira Code', Consolas, monospace;
   font-size: 0.85rem;
   margin: 0 0 0.6rem;
-  color: #1f2937;
+  color: var(--text);
 }
 
 .command-footer {
@@ -108,13 +108,13 @@
   justify-content: space-between;
   align-items: center;
   font-size: 0.85rem;
-  color: #475569;
+  color: var(--text-strong);
 }
 
 .command-footer button {
   border: none;
   background: transparent;
-  color: #6366f1;
+  color: var(--accent-indigo);
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -122,7 +122,7 @@
 }
 
 .hint {
-  color: #94a3b8;
+  color: var(--text-lighter);
 }
 
 @media (max-width: 640px) {

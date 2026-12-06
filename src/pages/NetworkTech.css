@@ -1,8 +1,8 @@
 .network-tech-page {
   padding: 2.5rem 2rem;
-  max-width: 1100px;
+  max-width: var(--page-max, 1100px);
   margin: 0 auto;
-  color: #0f172a;
+  color: var(--text);
 }
 
 .page-hero {
@@ -14,8 +14,8 @@
   display: inline-block;
   padding: 0.25rem 0.9rem;
   border-radius: 999px;
-  background: #f1f5f9;
-  color: #475569;
+  background: var(--bg-soft);
+  color: var(--text-strong);
   font-size: 0.85rem;
   margin-bottom: 0.8rem;
 }
@@ -26,7 +26,7 @@
 }
 
 .page-hero p {
-  color: #475569;
+  color: var(--text-strong);
 }
 
 .tech-selector,
@@ -47,7 +47,7 @@
 }
 
 .section-header p {
-  color: #475569;
+  color: var(--text-strong);
   margin: 0;
 }
 
@@ -58,9 +58,9 @@
 }
 
 .tech-card {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 18px;
-  background: #fff;
+  background: var(--card-bg);
   padding: 1.2rem;
   display: flex;
   gap: 1rem;
@@ -69,12 +69,12 @@
 }
 
 .tech-card:hover {
-  border-color: #a5b4fc;
+  border-color: var(--accent-indigo-soft);
   transform: translateY(-2px);
 }
 
 .tech-card.active {
-  border-color: #6366f1;
+  border-color: var(--accent-indigo);
   box-shadow: 0 18px 40px rgba(99, 102, 241, 0.16);
 }
 
@@ -82,8 +82,8 @@
   width: 48px;
   height: 48px;
   border-radius: 12px;
-  background: #eef2ff;
-  color: #4338ca;
+  background: var(--indigo-soft);
+  color: var(--indigo-text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -95,15 +95,15 @@
 
 .tech-card p {
   margin: 0;
-  color: #475569;
+  color: var(--text-strong);
   font-size: 0.92rem;
 }
 
 .tech-detail {
   margin-top: 1.3rem;
   border-radius: 18px;
-  border: 1px solid #c7d2fe;
-  background: linear-gradient(135deg, #eef2ff, #fdf4ff);
+  border: 1px solid var(--primary-light);
+  background: linear-gradient(135deg, var(--indigo-soft), var(--secondary-light));
   padding: 1.5rem;
 }
 
@@ -112,7 +112,7 @@
   gap: 0.3rem;
   align-items: center;
   font-size: 0.85rem;
-  color: #4338ca;
+  color: var(--indigo-text);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -126,12 +126,12 @@
 .tech-detail ul {
   padding-left: 1.1rem;
   margin: 0 0 0.6rem;
-  color: #1f2937;
+  color: var(--text);
 }
 
 .detail-note {
   margin: 0;
-  color: #831843;
+  color: var(--text-pink-deep);
   font-weight: 500;
 }
 
@@ -143,26 +143,26 @@
 }
 
 .scenario-pill {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 999px;
   padding: 0.45rem 1.2rem;
-  background: #fff;
+  background: var(--card-bg);
   font-weight: 500;
-  color: #475569;
+  color: var(--text-strong);
   transition: all 0.2s ease;
 }
 
 .scenario-pill.active {
-  border-color: #ec4899;
+  border-color: var(--accent-pink);
   background: rgba(236, 72, 153, 0.12);
-  color: #9d174d;
+  color: var(--text-rose-deep);
 }
 
 .scenario-panel {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 20px;
   padding: 1.8rem;
-  background: #fff;
+  background: var(--card-bg);
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1.5rem;
@@ -173,7 +173,7 @@
 }
 
 .panel-description p {
-  color: #475569;
+  color: var(--text-strong);
 }
 
 .stack-list {
@@ -186,8 +186,8 @@
 .stack-chip {
   border-radius: 12px;
   padding: 0.3rem 0.9rem;
-  background: #eef2ff;
-  color: #312e81;
+  background: var(--indigo-soft);
+  color: var(--indigo-text);
   font-weight: 600;
   font-size: 0.9rem;
 }
@@ -198,17 +198,17 @@
   align-items: center;
   padding: 0.65rem 0.9rem;
   border-radius: 12px;
-  background: #fff7ed;
-  color: #9a3412;
+  background: var(--warning-light);
+  color: var(--warning-text);
   font-weight: 500;
 }
 
 .panel-visual {
-  border: 1px dashed #cbd5f5;
+  border: 1px dashed var(--border-strong);
   border-radius: 18px;
   padding: 1.5rem;
   text-align: center;
-  color: #475569;
+  color: var(--text-strong);
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -224,9 +224,9 @@
 }
 
 .timeline-controls button {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 999px;
-  background: #fff;
+  background: var(--card-bg);
   padding: 0.45rem 1.2rem;
   font-weight: 600;
 }
@@ -240,7 +240,7 @@
   flex: 1;
   height: 10px;
   border-radius: 999px;
-  background: #e2e7ff;
+  background: var(--indigo-soft);
   overflow: hidden;
 }
 
@@ -252,10 +252,10 @@
 
 .timeline-card {
   border-radius: 18px;
-  border: 1px solid #c7d2fe;
-  background: #eef2ff;
+  border: 1px solid var(--primary-light);
+  background: var(--indigo-soft);
   padding: 1.5rem;
-  color: #1e1b4b;
+  color: var(--text-deep);
 }
 
 .quiz-grid {
@@ -266,8 +266,8 @@
 
 .quiz-card {
   border-radius: 18px;
-  border: 1px solid #e2e8f0;
-  background: #fff;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
   padding: 1.2rem;
   text-align: left;
   min-height: 120px;
@@ -276,21 +276,21 @@
 
 .quiz-card p {
   margin: 0;
-  color: #0f172a;
+  color: var(--text);
   line-height: 1.4;
 }
 
 .quiz-card.revealed {
-  background: #ecfccb;
-  border-color: #bef264;
+  background: var(--accent-lime-soft);
+  border-color: var(--accent-lime);
   transform: rotateX(180deg);
 }
 
 .connection-simulator .simulator-panel {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 20px;
   padding: 1.5rem;
-  background: #fff;
+  background: var(--card-bg);
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -313,14 +313,14 @@
   align-items: center;
   justify-content: center;
   font-weight: 600;
-  color: #64748b;
+  color: var(--text-light);
   transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
 .sim-node.active {
   border-color: #34d399;
-  background: #ecfdf5;
-  color: #047857;
+  background: var(--success-light);
+  color: var(--success-text);
 }
 
 .sim-link {
@@ -334,7 +334,7 @@
   width: 100%;
   height: 12px;
   border-radius: 999px;
-  background: #e2e7ff;
+  background: var(--indigo-soft);
   overflow: hidden;
 }
 
@@ -353,7 +353,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #cbd5f5;
+  background: var(--primary-light);
   transition: background 0.2s ease;
 }
 
@@ -381,10 +381,10 @@
 .simulator-detail {
   margin-top: 1rem;
   border-radius: 18px;
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
+  background: var(--success-light);
+  border: 1px solid var(--success);
   padding: 1.2rem;
-  color: #065f46;
+  color: var(--success-text-strong);
 }
 
 @media (max-width: 640px) {

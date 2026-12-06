@@ -1,0 +1,379 @@
+.learn-page {
+  max-width: var(--page-max, 1180px);
+  margin: 0 auto;
+}
+
+/* ============ Hero ============ */
+.learn-hero {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #4c1d95 100%);
+  border-radius: var(--radius-xl);
+  padding: 2rem 2.25rem;
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.learn-hero::after {
+  content: '';
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.35), transparent 70%);
+}
+
+.learn-hero-text {
+  flex: 1;
+  position: relative;
+  z-index: 2;
+}
+
+.learn-hero .badge {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.learn-hero h1 {
+  font-size: 2.1rem;
+  margin: 0.6rem 0 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.learn-hero p {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.95rem;
+  max-width: 68ch;
+  line-height: 1.8;
+}
+
+.learn-hero p b {
+  color: #fff;
+}
+
+.learn-hero-stats {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.lstat {
+  display: flex;
+  flex-direction: column;
+}
+
+.lstat b {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.lstat span {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.learn-ring-wrap {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.learn-ring {
+  width: 150px;
+  height: 150px;
+}
+
+.learn-ring-num {
+  font-size: 1.5rem;
+  font-weight: 800;
+  fill: #fff;
+}
+
+.learn-ring-label {
+  font-size: 0.68rem;
+  fill: rgba(255, 255, 255, 0.75);
+}
+
+/* ============ 继续学习 ============ */
+.learn-continue {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--warning-light);
+  border: 1px solid #fcd34d;
+  border-radius: var(--radius);
+  padding: 0.7rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: var(--warning-text);
+  flex-wrap: wrap;
+}
+
+.learn-continue .btn {
+  margin-left: auto;
+}
+
+/* ============ 过滤 ============ */
+.learn-filter {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+/* ============ 层级 ============ */
+.learn-level {
+  margin-bottom: 1.75rem;
+}
+
+.learn-level-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-left: 5px solid;
+  border-radius: var(--radius-lg);
+  padding: 1.15rem 1.35rem;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.lll-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.lll-main {
+  flex: 1;
+  min-width: 220px;
+}
+
+.lll-main h2 {
+  font-size: 1.4rem;
+  letter-spacing: -0.01em;
+}
+
+.lll-sub {
+  color: var(--text-light);
+  font-size: 0.88rem;
+}
+
+.lll-goal {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.83rem;
+  color: var(--text-light);
+  margin-top: 0.3rem;
+}
+
+.lll-goal svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.lll-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 160px;
+}
+
+.lll-bar {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+
+.lll-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.lll-progress span {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  font-weight: 600;
+}
+
+/* ============ 章节 ============ */
+.learn-chapter {
+  margin-bottom: 1.25rem;
+}
+
+.learn-chapter-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin-bottom: 0.75rem;
+  padding-left: 0.25rem;
+}
+
+.lct-icon {
+  font-size: 1.15rem;
+}
+
+.learn-chapter-title h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.lct-desc {
+  font-size: 0.82rem;
+  color: var(--text-light);
+}
+
+/* ============ 课时卡 ============ */
+.learn-lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 0.85rem;
+}
+
+.learn-lesson {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.85rem 0.9rem;
+  transition: all 0.25s ease;
+}
+
+.learn-lesson:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.learn-lesson.done {
+  background: linear-gradient(180deg, var(--success-light) 0%, var(--card-bg) 55%);
+  border-color: var(--success);
+}
+
+.learn-lesson.is-lab {
+  border-left: 3px solid var(--secondary);
+}
+
+.ll-check {
+  background: none;
+  border: none;
+  padding: 0;
+  flex-shrink: 0;
+  line-height: 0;
+  transition: transform 0.2s ease;
+}
+
+.ll-check:hover {
+  transform: scale(1.15);
+}
+
+.ll-body {
+  text-decoration: none;
+  color: inherit;
+  flex: 1;
+  min-width: 0;
+}
+
+.ll-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ll-title-row h4 {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.learn-lesson:hover .ll-title-row h4 {
+  color: var(--primary);
+}
+
+.ll-body p {
+  font-size: 0.84rem;
+  color: var(--text-light);
+  line-height: 1.65;
+  margin: 0.2rem 0 0.4rem;
+}
+
+.ll-meta {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--text-lighter);
+}
+
+.ll-lab {
+  color: var(--secondary);
+  font-weight: 600;
+}
+
+/* ============ CTA ============ */
+.learn-cta {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.4rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.learn-cta svg {
+  color: var(--warning);
+  flex-shrink: 0;
+}
+
+.learn-cta-icon2 {
+  color: var(--success) !important;
+  margin-left: auto;
+}
+
+.learn-cta h3 {
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.learn-cta p {
+  font-size: 0.87rem;
+  color: var(--text-light);
+  line-height: 1.8;
+}
+
+@media (max-width: 860px) {
+  .learn-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+  .learn-hero h1 {
+    font-size: 1.6rem;
+  }
+  .learn-ring {
+    width: 120px;
+    height: 120px;
+  }
+}

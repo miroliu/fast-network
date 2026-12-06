@@ -1,8 +1,8 @@
 .sdn-page {
   padding: 2.5rem 2rem;
-  max-width: 1100px;
+  max-width: var(--page-max, 1100px);
   margin: 0 auto;
-  color: #0f172a;
+  color: var(--text);
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -18,7 +18,7 @@
 }
 
 .page-hero p {
-  color: #475569;
+  color: var(--text-strong);
 }
 
 .section-header {
@@ -38,10 +38,10 @@
 .usecase-section,
 .analogy-section,
 .faq-section {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 18px;
   padding: 1.3rem;
-  background: #fff;
+  background: var(--card-bg);
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
 }
 
@@ -52,15 +52,15 @@
 }
 
 .plane-card {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 1rem;
-  background: #f8fafc;
+  background: var(--bg-panel);
   text-align: left;
 }
 
 .plane-card.active {
-  border-color: #22d3ee;
+  border-color: var(--accent-cyan);
   box-shadow: 0 14px 35px rgba(34, 211, 238, 0.2);
 }
 
@@ -71,32 +71,32 @@
 }
 
 .flow-card {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 0.9rem;
-  background: #f8fafc;
+  background: var(--bg-panel);
   text-align: left;
 }
 
 .flow-card.active {
-  border-color: #10b981;
-  background: #ecfdf5;
+  border-color: var(--success);
+  background: var(--success-light);
 }
 
 .step-dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #10b981;
+  background: var(--success);
   margin-top: 0.4rem;
 }
 
 .switch-animation {
   margin-top: 1rem;
-  border: 1px dashed #cbd5f5;
+  border: 1px dashed var(--border-strong);
   border-radius: 16px;
   padding: 1rem;
-  background: #f8fafc;
+  background: var(--bg-panel);
 }
 
 .benefit-grid,
@@ -113,15 +113,15 @@
 .usecase-card,
 .analogy-card,
 .protocol-card {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 0.9rem;
-  background: #f8fafc;
+  background: var(--bg-panel);
 }
 
 .usecase-card.active,
 .protocol-card.active {
-  border-color: #3b82f6;
+  border-color: var(--primary);
   background: rgba(59, 130, 246, 0.12);
 }
 
@@ -134,7 +134,7 @@
 
 .automation-tip {
   margin-top: 0.4rem;
-  color: #475569;
+  color: var(--text-strong);
 }
 
 .story-grid {
@@ -144,10 +144,10 @@
 }
 
 .story-card {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 1rem;
-  background: #f8fafc;
+  background: var(--bg-panel);
 }
 
 .story-card span {
@@ -157,14 +157,14 @@
   border-radius: 50%;
   align-items: center;
   justify-content: center;
-  background: #3b82f6;
+  background: var(--primary);
   color: #fff;
   margin-bottom: 0.5rem;
 }
 
 .usecase-tip {
   margin-top: 0.5rem;
-  color: #475569;
+  color: var(--text-strong);
 }
 
 .faq-list {
@@ -172,16 +172,16 @@
 }
 
 .faq-item {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 0.8rem;
-  background: #fff;
+  background: var(--card-bg);
   text-align: left;
 }
 
 .faq-item.open {
-  border-color: #10b981;
-  background: #ecfdf5;
+  border-color: var(--success);
+  background: var(--success-light);
 }
 
 .faq-question {
@@ -192,14 +192,14 @@
 
 .faq-item p {
   margin-top: 0.4rem;
-  color: #475569;
+  color: var(--text-strong);
 }
 
 .legacy-toggle {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 999px;
   padding: 0.45rem 1rem;
-  background: #f8fafc;
+  background: var(--bg-panel);
   display: inline-flex;
   gap: 0.4rem;
   align-items: center;
@@ -207,7 +207,7 @@
 
 .legacy-tip {
   margin-top: 0.5rem;
-  color: #475569;
+  color: var(--text-strong);
 }
 
 @media (max-width: 640px) {

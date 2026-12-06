@@ -230,7 +230,7 @@ export default function NetworkTopology() {
               linkIndices = currentLinks.map((_, index) => index)
             }
             
-            setDataPackets([{ id: packetId, progress: 0, linkIndex: 0, stage: 'transmitting', linkIndices }])
+            setDataPackets([{ id: packetId, progress: 0, linkIndex: 0, stage: 'transmitting' as const, linkIndices }])
             
             const interval = setInterval(() => {
               setDataPackets((prev) => {
@@ -238,7 +238,7 @@ export default function NetworkTopology() {
                   const effectiveLinks = p.linkIndices || linkIndices
                   const newProgress = p.progress + 2
                   if (newProgress >= 100 && p.linkIndex < effectiveLinks.length - 1) {
-                    return { ...p, progress: 0, linkIndex: p.linkIndex + 1, stage: 'transmitting' }
+                    return { ...p, progress: 0, linkIndex: p.linkIndex + 1, stage: 'transmitting' as const }
                   }
                   return { ...p, progress: Math.min(newProgress, 100), stage: p.stage }
                 }).filter((p) => {
@@ -331,24 +331,24 @@ export default function NetworkTopology() {
       .data(links)
       .enter()
       .append('line')
-      .attr('stroke', (d: any, i: number) => {
-        const activePacket = dataPackets.find(p => {
+      .attr('stroke', (_d: any, i: number) => {
+        const activePacket = dataPackets.find((p) => {
           const effectiveLinks = p.linkIndices || []
           const actualLinkIndex = effectiveLinks[p.linkIndex]
           return actualLinkIndex === i
         })
         return activePacket ? '#3b82f6' : '#94a3b8'
       })
-      .attr('stroke-width', (d: any, i: number) => {
-        const activePacket = dataPackets.find(p => {
+      .attr('stroke-width', (_d: any, i: number) => {
+        const activePacket = dataPackets.find((p) => {
           const effectiveLinks = p.linkIndices || []
           const actualLinkIndex = effectiveLinks[p.linkIndex]
           return actualLinkIndex === i
         })
         return activePacket ? 4 : 2
       })
-      .attr('opacity', (d: any, i: number) => {
-        const activePacket = dataPackets.find(p => {
+      .attr('opacity', (_d: any, i: number) => {
+        const activePacket = dataPackets.find((p) => {
           const effectiveLinks = p.linkIndices || []
           const actualLinkIndex = effectiveLinks[p.linkIndex]
           return actualLinkIndex === i

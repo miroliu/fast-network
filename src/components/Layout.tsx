@@ -1,6 +1,12 @@
 import { Link, useLocation } from 'react-router-dom'
-import { Network, BookOpen, BarChart3, Calculator, ChevronDown, Shield, Boxes, GitBranch, Activity, Server, Globe2, Share2, Wifi, Wrench, Command, Layers, Zap, Sparkles, CircuitBoard } from 'lucide-react'
+import {
+  Network, BookOpen, BarChart3, Calculator, ChevronDown, Shield, Boxes, GitBranch,
+  Activity, Server, Globe2, Share2, Wifi, Wrench, Command, Layers, Zap, Sparkles,
+  CircuitBoard, GraduationCap, FlaskConical, Workflow, Cloud, Lock, Sun, Moon,
+  Maximize2, Minimize2
+} from 'lucide-react'
 import { useState, useRef, useEffect } from 'react'
+import { useTheme } from '../hooks/useTheme'
 import './Layout.css'
 
 interface LayoutProps {
@@ -22,6 +28,7 @@ export default function Layout({ children }: LayoutProps) {
   const location = useLocation()
   const [expandedGroups, setExpandedGroups] = useState<string | null>(null)
   const menuRefs = useRef<{ [key: string]: HTMLDivElement | null }>({})
+  const { theme, width, toggleTheme, toggleWidth } = useTheme()
 
   const menuGroups: MenuGroup[] = [
     {
@@ -59,6 +66,27 @@ export default function Layout({ children }: LayoutProps) {
         { path: '/stp', label: 'STP/RSTP/MSTP', icon: GitBranch },
         { path: '/sdn-intro', label: 'SDN基础', icon: CircuitBoard },
       ]
+    },
+    {
+      label: '企业级',
+      items: [
+        { path: '/lab/automation', label: '网络自动化', icon: Workflow },
+        { path: '/lab/vpc', label: '云网络 VPC', icon: Cloud },
+        { path: '/lab/sdwan', label: 'SD-WAN', icon: Globe2 },
+        { path: '/lab/ngfw', label: 'NGFW 安全策略', icon: Shield },
+        { path: '/lab/ztna', label: '零信任 ZTNA', icon: Lock },
+        { path: '/lab/observability', label: '可观测性', icon: Activity },
+      ]
+    },
+    {
+      label: '动画实验',
+      items: [
+        { path: '/lab/encapsulation', label: '封装与解封装', icon: FlaskConical },
+        { path: '/lab/tcp-handshake', label: 'TCP 三次握手', icon: FlaskConical },
+        { path: '/lab/ospf', label: 'OSPF 收敛', icon: FlaskConical },
+        { path: '/lab/vlan-trunk', label: '802.1Q 标签', icon: FlaskConical },
+        { path: '/learn', label: '全部实验课', icon: GraduationCap },
+      ]
     }
   ]
 
@@ -66,19 +94,14 @@ export default function Layout({ children }: LayoutProps) {
     setExpandedGroups(prev => prev === groupLabel ? null : groupLabel)
   }
 
-  const isGroupExpanded = (groupLabel: string) => {
-    return expandedGroups === groupLabel
-  }
+  const isGroupExpanded = (groupLabel: string) => expandedGroups === groupLabel
 
-  const isActive = (path: string) => {
-    return location.pathname === path
-  }
+  const isActive = (path: string) => location.pathname === path
 
   const isAnyChildActive = (items: MenuItem[]) => {
     return items.some(item => isActive(item.path))
   }
 
-  // 点击外部关闭下拉菜单
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (expandedGroups) {
@@ -107,13 +130,21 @@ export default function Layout({ children }: LayoutProps) {
             <span>首页</span>
           </Link>
 
+          <Link
+            to="/learn"
+            className={`nav-item nav-item-learn ${isActive('/learn') ? 'active' : ''}`}
+          >
+            <GraduationCap size={18} />
+            <span>学习路径</span>
+          </Link>
+
           {menuGroups.map((group) => {
             const hasActiveChild = isAnyChildActive(group.items)
             const isExpanded = isGroupExpanded(group.label)
-            
+
             return (
-              <div 
-                key={group.label} 
+              <div
+                key={group.label}
                 className="menu-group"
                 ref={el => menuRefs.current[group.label] = el}
               >
@@ -125,7 +156,7 @@ export default function Layout({ children }: LayoutProps) {
                   <span>{group.label}</span>
                   <ChevronDown size={16} className={`chevron ${isExpanded ? 'open' : ''}`} />
                 </button>
-                
+
                 {isExpanded && (
                   <div className="menu-group-items">
                     {group.items.map((item) => {
@@ -163,6 +194,26 @@ export default function Layout({ children }: LayoutProps) {
             <span>厂商命令</span>
           </Link>
 
+          <div className="nav-tools">
+            <button
+              className="icon-btn"
+              onClick={toggleWidth}
+              title={width === 'full' ? '切换为舒适宽度' : '宽屏最大化'}
+              aria-label={width === 'full' ? '切换为舒适宽度' : '宽屏最大化'}
+            >
+              {width === 'full' ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+              <span className="icon-btn-text">{width === 'full' ? '舒适' : '最大化'}</span>
+            </button>
+            <button
+              className="icon-btn"
+              onClick={toggleTheme}
+              title={theme === 'dark' ? '切换为浅色模式' : '切换为深色模式'}
+              aria-label={theme === 'dark' ? '切换为浅色模式' : '切换为深色模式'}
+            >
+              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+              <span className="icon-btn-text">{theme === 'dark' ? '浅色' : '深色'}</span>
+            </button>
+          </div>
         </div>
       </nav>
 
@@ -174,4 +225,3 @@ export default function Layout({ children }: LayoutProps) {
     </div>
   )
 }
-

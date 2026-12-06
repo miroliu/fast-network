@@ -54,7 +54,7 @@ export default function PacketFlow() {
               // 封装完成，开始传输
               return {
                 ...p,
-                stage: 'transmitting',
+                stage: 'transmitting' as const,
                 progress: 0,
                 encapsulationLayer: 5
               }
@@ -79,7 +79,7 @@ export default function PacketFlow() {
                 ...p,
                 progress: 100,
                 currentDevice: p.target,
-                stage: 'decapsulating',
+                stage: 'decapsulating' as const,
                 encapsulationLayer: 4
               }
             }

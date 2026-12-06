@@ -221,7 +221,7 @@
 
 .encapsulation-layer.decapsulating {
   background: rgba(16, 185, 129, 0.1);
-  border-color: #10b981;
+  border-color: var(--success);
 }
 
 .layer-indicator {
@@ -244,7 +244,7 @@
 }
 
 .encapsulation-layer.decapsulating .layer-indicator {
-  background: #10b981;
+  background: var(--success);
 }
 
 .layer-name {

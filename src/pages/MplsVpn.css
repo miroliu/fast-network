@@ -1,8 +1,8 @@
 .mpls-page {
   padding: 2.5rem 2rem;
-  max-width: 1100px;
+  max-width: var(--page-max, 1100px);
   margin: 0 auto;
-  color: #0f172a;
+  color: var(--text);
   display: flex;
   flex-direction: column;
   gap: 2rem;
@@ -18,7 +18,7 @@
 }
 
 .page-hero p {
-  color: #475569;
+  color: var(--text-strong);
 }
 
 .section-header {
@@ -35,7 +35,7 @@
 .section-header p {
   margin-left: auto;
   font-size: 0.9rem;
-  color: #475569;
+  color: var(--text-strong);
 }
 
 .flavor-grid {
@@ -45,16 +45,16 @@
 }
 
 .flavor-card {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 18px;
   padding: 1rem;
   text-align: left;
-  background: #fff;
+  background: var(--card-bg);
   cursor: pointer;
 }
 
 .flavor-card.active {
-  border-color: #6366f1;
+  border-color: var(--accent-indigo);
   box-shadow: 0 12px 30px rgba(99, 102, 241, 0.18);
 }
 
@@ -66,14 +66,14 @@
   display: block;
   margin-top: 0.5rem;
   font-size: 0.9rem;
-  color: #475569;
+  color: var(--text-strong);
 }
 
 .wizard-section {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 20px;
   padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--overlay-96);
   box-shadow: 0 20px 50px rgba(15, 23, 42, 0.05);
 }
 
@@ -84,17 +84,17 @@
 }
 
 .step-card {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 0.9rem;
   text-align: left;
   cursor: pointer;
-  background: #f8fafc;
+  background: var(--bg-panel);
 }
 
 .step-card.active {
-  border-color: #10b981;
-  background: #ecfdf5;
+  border-color: var(--success);
+  background: var(--success-light);
 }
 
 .step-number {
@@ -102,7 +102,7 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #10b981;
+  background: var(--success);
   color: #fff;
   align-items: center;
   justify-content: center;
@@ -111,7 +111,7 @@
 
 .step-detail {
   margin-top: 1.2rem;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--border);
   padding-top: 1rem;
 }
 
@@ -129,7 +129,7 @@
 }
 
 .rd-rt-form input {
-  border: 1px solid #cbd5f5;
+  border: 1px solid var(--border-strong);
   border-radius: 10px;
   padding: 0.5rem 0.65rem;
 }
@@ -140,28 +140,28 @@
 }
 
 .ce-protocol button {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 0.35rem 0.9rem;
-  background: #fff;
+  background: var(--card-bg);
 }
 
 .ce-protocol button.active {
-  border-color: #f97316;
+  border-color: var(--accent-orange);
   background: rgba(249, 115, 22, 0.12);
-  color: #9a3412;
+  color: var(--warning-text);
 }
 
 .hint {
   font-size: 0.85rem;
-  color: #94a3b8;
+  color: var(--text-lighter);
 }
 
 .topology-section {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 20px;
   padding: 1.5rem;
-  background: #fff;
+  background: var(--card-bg);
 }
 
 .topology-board {
@@ -175,17 +175,17 @@
   width: 150px;
   min-height: 90px;
   border-radius: 18px;
-  border: 2px solid #94a3b8;
+  border: 2px solid var(--text-lighter);
   text-align: center;
   padding: 0.75rem;
-  background: #f8fafc;
+  background: var(--bg-panel);
 }
 
 .topology-board .link {
   flex: 1;
   height: 4px;
   border-radius: 999px;
-  background: #c7d2fe;
+  background: var(--primary-light);
   position: relative;
   overflow: hidden;
 }
@@ -196,7 +196,7 @@
   width: 100%;
   text-align: center;
   font-size: 0.85rem;
-  color: #475569;
+  color: var(--text-strong);
 }
 
 .topology-board .link::after {
@@ -213,7 +213,7 @@
 
 .topology-hint {
   margin-top: 0.8rem;
-  color: #475569;
+  color: var(--text-strong);
   font-size: 0.9rem;
 }
 
@@ -224,10 +224,10 @@
 }
 
 .command-card {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 1rem;
-  background: #f8fafc;
+  background: var(--bg-panel);
 }
 
 .command-header {
@@ -242,13 +242,13 @@
   font-family: 'Fira Code', Consolas, monospace;
   font-size: 0.85rem;
   margin: 0;
-  color: #0f172a;
+  color: var(--text);
 }
 
 .command-header button {
   border: none;
   background: transparent;
-  color: #6366f1;
+  color: var(--accent-indigo);
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
@@ -262,10 +262,10 @@
 }
 
 .sla-card {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 0.8rem;
-  background: #fff;
+  background: var(--card-bg);
 }
 
 .sla-card .tag {
@@ -277,23 +277,23 @@
 }
 
 .tag.green {
-  background: #ecfdf5;
-  color: #047857;
+  background: var(--success-light);
+  color: var(--success-text);
 }
 
 .tag.amber {
-  background: #fef3c7;
-  color: #b45309;
+  background: var(--warning-light);
+  color: var(--warning-text);
 }
 
 .tag.red {
-  background: #fee2e2;
-  color: #b91c1c;
+  background: var(--danger-light);
+  color: var(--danger-text);
 }
 
 .monitor-panel {
   margin-top: 1rem;
-  border: 1px dashed #94a3b8;
+  border: 1px dashed var(--text-lighter);
   border-radius: 16px;
   padding: 1rem;
   display: flex;
@@ -308,14 +308,14 @@
 }
 
 .monitor-panel select {
-  border: 1px solid #cbd5f5;
+  border: 1px solid var(--border-strong);
   border-radius: 10px;
   padding: 0.4rem 0.6rem;
 }
 
 .monitor-panel p {
   margin: 0;
-  color: #475569;
+  color: var(--text-strong);
   font-size: 0.9rem;
 }
 

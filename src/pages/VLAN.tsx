@@ -1,27 +1,19 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { 
-  Lightbulb, 
-  Play, 
-  Pause, 
-  RotateCcw, 
-  Server, 
-  Laptop, 
-  Router, 
+import {
+  Lightbulb,
+  Play,
+  Pause,
+  RotateCcw,
+  Laptop,
   Boxes,
   Plus,
   Trash2,
   Edit2,
   Save,
   X,
-  CheckCircle,
-  XCircle,
-  Network,
-  Settings,
-  Activity,
-  ArrowRight,
-  Info,
-  BookOpen
+  Router,
+  Activity
 } from 'lucide-react'
 import './VLAN.css'
 
@@ -75,7 +67,7 @@ export default function VLAN() {
   const [animationSpeed, setAnimationSpeed] = useState(1)
   const [packets, setPackets] = useState<Packet[]>([])
   const [showVlanForm, setShowVlanForm] = useState(false)
-  const animationIntervalRef = useRef<NodeJS.Timeout | null>(null)
+  const animationIntervalRef = useRef<number | null>(null)
 
   const colors = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#06b6d4', '#f97316']
 

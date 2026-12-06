@@ -1,6 +1,6 @@
 .dhcp-page {
   animation: fadeIn 0.5s ease-in;
-  max-width: 1600px;
+  max-width: var(--page-max, 1600px);
   margin: 0 auto;
   padding: 1rem 1.5rem;
 }
@@ -329,17 +329,17 @@
 }
 
 .device-node.client {
-  border-color: #3b82f6;
+  border-color: var(--primary);
   background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(59, 130, 246, 0.05));
 }
 
 .device-node.server {
-  border-color: #10b981;
+  border-color: var(--success);
   background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05));
 }
 
 .device-node.router {
-  border-color: #f59e0b;
+  border-color: var(--warning);
   background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.05));
 }
 
@@ -354,7 +354,7 @@
 }
 
 .device-node.configured {
-  border-color: #10b981;
+  border-color: var(--success);
   background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.1));
 }
 
@@ -380,7 +380,7 @@
 
 .message-bubble {
   padding: 0.75rem 1rem;
-  background: white;
+  background: var(--card-bg);
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   min-width: 150px;
@@ -388,22 +388,22 @@
 }
 
 .message-bubble.discover {
-  border-color: #3b82f6;
+  border-color: var(--primary);
   background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), white);
 }
 
 .message-bubble.offer {
-  border-color: #10b981;
+  border-color: var(--success);
   background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), white);
 }
 
 .message-bubble.request {
-  border-color: #f59e0b;
+  border-color: var(--warning);
   background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), white);
 }
 
 .message-bubble.ack {
-  border-color: #8b5cf6;
+  border-color: var(--secondary);
   background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), white);
 }
 
@@ -522,15 +522,15 @@
 }
 
 .message-badge.discover {
-  background: #3b82f6;
+  background: var(--primary);
 }
 
 .message-badge.offer {
-  background: #10b981;
+  background: var(--success);
 }
 
 .message-badge.request {
-  background: #f59e0b;
+  background: var(--warning);
 }
 
 .message-badge.ack {
@@ -717,22 +717,22 @@
 
 .status-badge.idle {
   background: rgba(107, 114, 128, 0.2);
-  color: #6b7280;
+  color: var(--text-light);
 }
 
 .status-badge.requesting {
   background: rgba(59, 130, 246, 0.2);
-  color: #3b82f6;
+  color: var(--primary);
 }
 
 .status-badge.configured {
   background: rgba(16, 185, 129, 0.2);
-  color: #10b981;
+  color: var(--success);
 }
 
 .status-badge.error {
   background: rgba(239, 68, 68, 0.2);
-  color: #ef4444;
+  color: var(--danger);
 }
 
 /* 练习部分 */
@@ -820,12 +820,12 @@
 
 .practice-result-compact.correct {
   background: rgba(16, 185, 129, 0.2);
-  color: #10b981;
+  color: var(--success);
 }
 
 .practice-result-compact.wrong {
   background: rgba(239, 68, 68, 0.2);
-  color: #ef4444;
+  color: var(--danger);
 }
 
 .practice-hint-compact {

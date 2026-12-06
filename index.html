@@ -3,11 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="网络学习平台 - 初级/中级/高级/企业级三级四层课程，配套可交互动画实验，从零到精通网络技术" />
+    <meta name="keywords" content="网络学习,TCP/IP,OSI模型,VLAN,STP,OSPF,BGP,MPLS,SD-WAN,云网络,网络自动化,动画教程" />
+    <meta name="theme-color" content="#3b82f6" />
+
+    <!-- Open Graph / 社交分享 -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="网络学习平台 - 从入门到精通" />
+    <meta property="og:description" content="三级四层完整课程 + 30+ 动画实验实验室，小白也能轻松上手网络知识" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="twitter:card" content="summary_large_image" />
+
     <title>网络学习平台 - 从入门到精通</title>
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <script>
+      // 主题/宽度偏好：首屏前应用，避免闪白
+      (function () {
+        try {
+          var t = localStorage.getItem('fast-network-theme')
+          if (t !== 'light' && t !== 'dark') {
+            t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          }
+          document.documentElement.setAttribute('data-theme', t)
+          var w = localStorage.getItem('fast-network-width')
+          document.documentElement.setAttribute('data-width', w === 'full' ? 'full' : 'comfortable')
+          var m = document.querySelector('meta[name="theme-color"]')
+          if (m) m.setAttribute('content', t === 'dark' ? '#0b1220' : '#3b82f6')
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light')
+          document.documentElement.setAttribute('data-width', 'comfortable')
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

@@ -1,0 +1,206 @@
+/* ============ 知识页渲染器样式 ============ */
+.kb-badge-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.kb-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+}
+
+.kb-badge-plain {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: var(--bg-soft);
+  color: var(--text-light);
+  border: 1px solid var(--border);
+  font-weight: 600;
+}
+
+.kb-sec-index {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--primary);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.kb-body {
+  font-size: 0.92rem;
+  color: var(--text-light);
+  line-height: 1.9;
+  margin-bottom: 0.9rem;
+}
+
+.kb-body code,
+.kb-bullets code {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.05rem 0.35rem;
+  font-size: 0.85em;
+  font-family: 'Cascadia Code', 'Courier New', monospace;
+  color: var(--primary-text);
+}
+
+.kb-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.kb-bullets li {
+  position: relative;
+  padding-left: 1.35rem;
+  font-size: 0.9rem;
+  color: var(--text-light);
+  line-height: 1.85;
+}
+
+.kb-bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0.3rem;
+  top: 0.72em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.kb-bullets b {
+  color: var(--text);
+}
+
+.kb-table-wrap,
+.kb-code-wrap,
+.kb-compare-wrap {
+  margin-bottom: 1rem;
+}
+
+.kb-table-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.6rem;
+}
+
+.kb-code-wrap pre {
+  margin: 0;
+}
+
+/* 内嵌动画 */
+.kb-anim {
+  margin-bottom: 1rem;
+}
+
+.kb-anim-explain {
+  margin-top: 1rem;
+}
+
+.kb-anim-explain h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.kb-anim-explain p {
+  font-size: 0.89rem;
+  color: var(--text-light);
+  line-height: 1.8;
+  margin-bottom: 0.75rem;
+}
+
+/* 误区卡 */.kb-pitfall {
+  background: var(--bg-soft);
+  border-left: 4px solid var(--warning);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.95rem;
+  margin-bottom: 0.6rem;
+}
+
+.kb-pitfall-q {
+  font-size: 0.89rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+}
+
+.kb-pitfall-a {
+  font-size: 0.86rem;
+  color: var(--text-light);
+  line-height: 1.8;
+}
+
+/* 导航 */
+.kb-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.kb-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.7rem 0.95rem;
+  text-decoration: none;
+  color: var(--text);
+  transition: all 0.2s ease;
+  font-size: 0.86rem;
+}
+
+.kb-nav-btn:hover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  transform: translateY(-1px);
+}
+
+.kb-nav-btn span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.kb-nav-btn b {
+  font-size: 0.72rem;
+  color: var(--text-lighter);
+  font-weight: 600;
+}
+
+.kb-nav-btn-next {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.kb-nav-lesson {
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 700px) {
+  .kb-nav {
+    grid-template-columns: 1fr;
+  }
+}

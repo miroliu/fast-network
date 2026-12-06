@@ -1,8 +1,8 @@
 .network-devices-page {
   padding: 2.5rem 2rem;
-  max-width: 1100px;
+  max-width: var(--page-max, 1100px);
   margin: 0 auto;
-  color: #1f2937;
+  color: var(--text);
 }
 
 .page-hero {
@@ -13,12 +13,12 @@
 .page-hero h1 {
   font-size: 2.5rem;
   margin-bottom: 0.75rem;
-  color: #0f172a;
+  color: var(--text);
 }
 
 .page-hero p {
   font-size: 1.05rem;
-  color: #475569;
+  color: var(--text-strong);
 }
 
 .section-header {
@@ -28,11 +28,11 @@
 .section-header h2 {
   font-size: 1.5rem;
   margin-bottom: 0.35rem;
-  color: #0f172a;
+  color: var(--text);
 }
 
 .section-header p {
-  color: #64748b;
+  color: var(--text-light);
   font-size: 0.95rem;
 }
 
@@ -47,8 +47,8 @@
 }
 
 .device-card {
-  border: 1px solid #e2e8f0;
-  background: #fff;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
   border-radius: 16px;
   padding: 1.1rem;
   text-align: left;
@@ -59,12 +59,12 @@
 }
 
 .device-card:hover {
-  border-color: #a5b4fc;
+  border-color: var(--accent-indigo-soft);
   transform: translateY(-2px);
 }
 
 .device-card.active {
-  border-color: #6366f1;
+  border-color: var(--accent-indigo);
   box-shadow: 0 12px 24px rgba(99, 102, 241, 0.12);
 }
 
@@ -80,12 +80,12 @@
 .device-card h3 {
   margin-bottom: 0.4rem;
   font-size: 1.1rem;
-  color: #0f172a;
+  color: var(--text);
 }
 
 .device-card p {
   margin: 0;
-  color: #475569;
+  color: var(--text-strong);
   font-size: 0.92rem;
 }
 
@@ -93,8 +93,8 @@
   margin-top: 1.5rem;
   padding: 1.5rem;
   border-radius: 18px;
-  background: linear-gradient(135deg, #eef2ff, #fdf4ff);
-  border: 1px solid #e0e7ff;
+  background: linear-gradient(135deg, var(--indigo-soft), var(--secondary-light));
+  border: 1px solid var(--indigo-soft);
 }
 
 .detail-header {
@@ -103,7 +103,7 @@
   align-items: center;
   margin-bottom: 1rem;
   font-weight: 600;
-  color: #4338ca;
+  color: var(--indigo-text);
 }
 
 .detail-header span {
@@ -114,7 +114,7 @@
 
 .detail-header p {
   margin: 0;
-  color: #312e81;
+  color: var(--indigo-text);
 }
 
 .device-detail ul {
@@ -127,11 +127,11 @@
 }
 
 .device-detail li {
-  background: rgba(255, 255, 255, 0.8);
+  background: var(--overlay-80);
   border-radius: 12px;
   padding: 0.85rem 1rem;
   font-weight: 500;
-  color: #1e1b4b;
+  color: var(--text-deep);
 }
 
 .scenario-planner,
@@ -148,10 +148,10 @@
 }
 
 .scenario-button {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 0.9rem 1rem;
-  background: #fff;
+  background: var(--card-bg);
   display: flex;
   gap: 0.75rem;
   align-items: center;
@@ -162,35 +162,35 @@
 .scenario-button span {
   display: block;
   font-size: 0.85rem;
-  color: #64748b;
+  color: var(--text-light);
 }
 
 .scenario-button.active {
-  border-color: #6366f1;
+  border-color: var(--accent-indigo);
   box-shadow: 0 12px 24px rgba(99, 102, 241, 0.15);
 }
 
 .scenario-detail {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 18px;
   padding: 1.8rem;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1.5rem;
-  background: #fff;
+  background: var(--card-bg);
   box-shadow: 0 16px 40px rgba(15, 23, 42, 0.04);
 }
 
 .scenario-detail ul {
   padding-left: 1.1rem;
   margin: 0.75rem 0;
-  color: #475569;
+  color: var(--text-strong);
 }
 
 .scenario-tip {
   padding: 0.85rem 1rem;
-  background: #eef2ff;
-  color: #312e81;
+  background: var(--indigo-soft);
+  color: var(--indigo-text);
   border-radius: 12px;
   font-weight: 500;
 }
@@ -202,10 +202,10 @@
 }
 
 .scenario-device-card {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 0.9rem;
-  background: #f8fafc;
+  background: var(--bg-panel);
 }
 
 .scenario-device-card span {
@@ -220,7 +220,7 @@
 
 .scenario-device-card p {
   margin: 0;
-  color: #475569;
+  color: var(--text-strong);
   font-size: 0.9rem;
 }
 
@@ -231,19 +231,19 @@
 }
 
 .focus-tag {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 999px;
   padding: 0.5rem 1.1rem;
-  background: #fff;
+  background: var(--card-bg);
   font-weight: 500;
-  color: #475569;
+  color: var(--text-strong);
   transition: all 0.2s ease;
 }
 
 .focus-tag.active {
-  border-color: #ec4899;
+  border-color: var(--accent-pink);
   background: rgba(236, 72, 153, 0.1);
-  color: #be185d;
+  color: var(--text-rose-deep);
 }
 
 .focus-output {
@@ -251,13 +251,13 @@
   border: 1px dashed #f472b6;
   border-radius: 16px;
   padding: 1.2rem;
-  background: #fff0f7;
-  color: #831843;
+  background: var(--secondary-light);
+  color: var(--text-pink-deep);
 }
 
 .focus-placeholder {
   margin: 0;
-  color: #be185d;
+  color: var(--text-rose-deep);
 }
 
 .focus-output ul {
@@ -269,7 +269,7 @@
   width: 100%;
   height: 10px;
   border-radius: 999px;
-  background: #e0e7ff;
+  background: var(--indigo-soft);
   overflow: hidden;
   margin-bottom: 0.5rem;
 }
@@ -283,7 +283,7 @@
 .progress-meta {
   display: flex;
   justify-content: space-between;
-  color: #475569;
+  color: var(--text-strong);
   margin-bottom: 0.75rem;
   font-size: 0.9rem;
 }
@@ -301,9 +301,9 @@
   gap: 0.65rem;
   align-items: flex-start;
   padding: 0.85rem 1rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 14px;
-  background: #fff;
+  background: var(--card-bg);
 }
 
 .checklist-items input {
@@ -321,27 +321,27 @@
 }
 
 .layer-card {
-  background: #fff;
+  background: var(--card-bg);
   border-radius: 18px;
   padding: 1.5rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
 }
 
 .layer-card h3 {
   margin-bottom: 0.4rem;
-  color: #0f172a;
+  color: var(--text);
 }
 
 .layer-focus {
-  color: #6366f1;
+  color: var(--accent-indigo);
   margin-bottom: 0.75rem;
   font-weight: 600;
 }
 
 .layer-card ul {
   padding-left: 1rem;
-  color: #475569;
+  color: var(--text-strong);
 }
 
 .deployment-tips .tips-grid {
@@ -353,18 +353,18 @@
 .tip-card {
   padding: 1.3rem;
   border-radius: 16px;
-  border: 1px solid #e2e8f0;
-  background: #f8fafc;
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
 }
 
 .tip-card h3 {
   margin-bottom: 0.4rem;
-  color: #0f172a;
+  color: var(--text);
 }
 
 .tip-card p {
   margin: 0;
-  color: #475569;
+  color: var(--text-strong);
   font-size: 0.95rem;
 }
 

@@ -1,20 +1,18 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { 
-  Lightbulb, 
-  Play, 
-  Pause, 
-  RotateCcw, 
-  Server, 
-  Laptop, 
-  Router, 
-  ArrowRight, 
-  CheckCircle, 
+import {
+  Lightbulb,
+  Play,
+  Pause,
+  RotateCcw,
+  Server,
+  Laptop,
+  Router,
+  ArrowRight,
+  CheckCircle,
   XCircle,
   Target,
-  Zap,
-  Info,
-  BookOpen
+  Info
 } from 'lucide-react'
 import './DHCP.css'
 

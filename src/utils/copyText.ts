@@ -1,9 +1,13 @@
 const fallbackCopy = (text: string): boolean => {
   if (typeof window === 'undefined' || typeof document === 'undefined') return false
 
-  if (window.clipboardData?.setData) {
+  const legacyClipboard = (window as unknown as {
+    clipboardData?: { setData?: (format: string, data: string) => boolean }
+  }).clipboardData
+
+  if (legacyClipboard?.setData) {
     try {
-      return window.clipboardData.setData('Text', text)
+      return legacyClipboard.setData('Text', text)
     } catch {
       // ignore and continue to textarea fallback
     }

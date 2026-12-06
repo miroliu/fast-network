@@ -1,0 +1,129 @@
+.dns-target {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.6rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.dns-url {
+  font-family: 'Cascadia Code', 'Courier New', monospace;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.dns-ip {
+  font-family: 'Cascadia Code', 'Courier New', monospace;
+  font-weight: 700;
+  color: var(--success);
+}
+
+.dns-hint {
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: var(--text-lighter);
+}
+
+.dns-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 1.25rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+
+.dns-canvas-wrap {
+  min-width: 0;
+}
+
+.dns-explain {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.dns-step-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.dns-step-detail {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  line-height: 1.8;
+  margin-bottom: 0.75rem;
+}
+
+.dns-answer {
+  background: var(--success-light);
+  border-left: 4px solid var(--success);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.8rem;
+  font-size: 0.87rem;
+  color: var(--success-text-strong);
+  margin-bottom: 0.75rem;
+}
+
+.dns-answer b {
+  font-family: 'Cascadia Code', 'Courier New', monospace;
+}
+
+/* 图例 */
+.dns-legend {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+}
+
+.dns-legend h5 {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.dns-legend-row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+}
+
+.dns-legend-row:last-child {
+  margin-bottom: 0;
+}
+
+.dns-legend-row p {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  line-height: 1.7;
+}
+
+.dns-tag {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+}
+
+.dns-tag.rec {
+  background: var(--secondary-light);
+  color: var(--secondary-text);
+}
+
+.dns-tag.ite {
+  background: var(--warning-light);
+  color: var(--warning-text);
+}
+
+@media (max-width: 960px) {
+  .dns-grid {
+    grid-template-columns: 1fr;
+  }
+}

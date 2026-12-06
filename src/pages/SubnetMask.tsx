@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Calculator, Lightbulb, Target, CheckCircle, XCircle, Copy, Check, Zap } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { Lightbulb, Target, Copy, Check, Zap } from 'lucide-react'
 import './SubnetMask.css'
 import { copyText } from '../utils/copyText'
 
@@ -25,14 +25,6 @@ export default function SubnetMask() {
   const [inputError, setInputError] = useState({ ip: false, mask: false })
   const [animatedValue, setAnimatedValue] = useState(0)
   const prevHostsRef = useRef(0)
-
-  // 将IP地址转换为二进制
-  const ipToBinary = (ip: string): string => {
-    return ip.split('.').map(octet => {
-      const num = parseInt(octet)
-      return num.toString(2).padStart(8, '0')
-    }).join('.')
-  }
 
   // 计算子网信息
   const calculateSubnet = (ip: string, mask: string): SubnetInfo | null => {
@@ -861,7 +853,6 @@ export default function SubnetMask() {
                 </div>
                 <div className="animation-result-display">
                   {subnetInfo.networkAddress.split('.').map((octet, i) => {
-                    const ipOctet = parseInt(ipAddress.split('.')[i])
                     const maskOctet = parseInt(subnetMask.split('.')[i])
                     const networkOctet = parseInt(octet)
                     const isNetworkPart = maskOctet === 255
@@ -884,7 +875,6 @@ export default function SubnetMask() {
                         <span className="octet-value">{octet}</span>
                         <div className="octet-binary-container">
                           {networkBinary.split('').map((bit, bitIdx) => {
-                            const ipBit = parseInt(ipAddress.split('.')[i]).toString(2).padStart(8, '0')[bitIdx]
                             const maskBit = maskOctet.toString(2).padStart(8, '0')[bitIdx]
                             const isKept = maskBit === '1'
                             

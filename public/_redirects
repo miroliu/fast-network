@@ -1,0 +1,6 @@
+# Cloudflare Pages SPA 回退规则
+# 静态资源优先命中，不做回退
+/assets/*  /assets/:splat  200
+
+# 所有前端路由回退到 index.html，由 React Router 接管
+/*        /index.html     200
