@@ -47,11 +47,11 @@ export default function LabLayout({
   const { markDone, markVisited, recordQuiz, isDone, state } = useProgress()
   const { ref, visible } = useReveal()
 
+  // 进度按「页面路径」记录，同一个页面在多层课程里出现时共享进度
+  const progressKey = location.pathname
   const index = allLessons.findIndex((l) => l.path === progressKey)
   const prev = index > 0 ? allLessons[index - 1] : null
   const next = index >= 0 && index < allLessons.length - 1 ? allLessons[index + 1] : null
-  // 进度按「页面路径」记录，同一个页面在多层课程里出现时共享进度
-  const progressKey = location.pathname
   const done = isDone(progressKey)
 
   useEffect(() => {
