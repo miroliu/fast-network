@@ -1,9 +1,10 @@
-/* ============ 实验页外壳 ============ */
+/* ============ 实验页外壳（桌面端一屏优先） ============ */
 .lab-page {
   max-width: var(--page-max, 1080px);
   margin: 0 auto;
 }
 
+/* 桌面端：整个实验页压缩为一屏布局，减少纵向滚动 */
 .lab-head {
   background: var(--card-bg);
   border: 1px solid var(--border);
@@ -225,6 +226,105 @@
 
 .lab-back-all {
   margin-top: 1rem;
+}
+
+/* ============================================================
+   桌面端一屏布局（≥1180px）
+   顶部：标题 + 副标题 + 一句话理解 横向紧凑排列
+   中部：左画布 / 右说明 的两栏网格
+   ============================================================ */
+@media (min-width: 1180px) {
+  /* 顶部头部压缩 */
+  .lab-head {
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .lab-head-top {
+    margin-bottom: 0.35rem;
+  }
+
+  .lab-head h1 {
+    font-size: 1.5rem;
+  }
+
+  .lab-sub {
+    font-size: 0.88rem;
+    margin-top: 0.25rem;
+  }
+
+  /* 一句话理解与学习目标合并为一行 */
+  .lab-oneliner {
+    margin-top: 0.6rem;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+
+  .lab-objectives {
+    margin-top: 0.6rem;
+    gap: 0.4rem;
+  }
+
+  .lab-objectives li {
+    font-size: 0.76rem;
+    padding: 0.2rem 0.6rem;
+  }
+
+  /* 主体卡片压缩内边距 */
+  .lab-card,
+  .section {
+    padding: 1rem 1.15rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .lab-card-title {
+    font-size: 1rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .lab-body {
+    margin-bottom: 0.9rem;
+  }
+
+  /* 提示卡更紧凑 */
+  .lab-tips .section-title {
+    font-size: 1rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .tip-card {
+    padding: 0.7rem 0.85rem;
+  }
+
+  .tip-card p {
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  /* 自测题横向排布 */
+  .lab-quiz .quiz-options {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .quiz-option {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .quiz-q {
+    font-size: 0.92rem;
+    margin-bottom: 0.6rem;
+  }
+
+  /* 底部导航 */
+  .lab-footer-nav {
+    padding: 0.85rem 1.15rem;
+  }
+
+  .lab-back-all {
+    margin-top: 0.6rem;
+  }
 }
 
 @media (max-width: 640px) {

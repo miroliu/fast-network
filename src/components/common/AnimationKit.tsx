@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import type { ReactNode } from 'react'
+import { useCanvasSpace } from './NetworkCanvas'
 
 /** 在两个坐标之间飞行的数据包气泡 */
 export function FlyingPacket({
@@ -19,12 +20,11 @@ export function FlyingPacket({
   duration?: number
   delay?: number
 }) {
-  // 节点坐标是 viewBox 坐标系（通常 760 x 340），这里换算成画布内的百分比
-  const VB_W = 760
-  const VB_H = 340
+  // 节点坐标是画布逻辑坐标系，这里换算成画布内的百分比（自动跟随画布尺寸）
+  const { vbWidth, vbHeight } = useCanvasSpace()
   const pct = (n: { x: number; y: number }) => ({
-    left: `${(n.x / VB_W) * 100}%`,
-    top: `${(n.y / VB_H) * 100}%`
+    left: `${(n.x / vbWidth) * 100}%`,
+    top: `${(n.y / vbHeight) * 100}%`
   })
   return (
     <AnimatePresence>

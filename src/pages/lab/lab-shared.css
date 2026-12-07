@@ -37,6 +37,57 @@
   min-width: 0;
 }
 
+/* ============================================================
+   实验主布局：左侧画布 + 右侧说明（桌面端一屏优先）
+   结构：.lab-stage > .lab-stage-canvas / .lab-stage-side
+   ============================================================ */
+.lab-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.lab-stage-canvas {
+  min-width: 0;
+}
+
+.lab-stage-side {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+/* 说明区里的步骤标题与正文 */
+.seq-step-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+  color: var(--text);
+}
+
+.seq-step-detail {
+  font-size: 0.88rem;
+  color: var(--text-light);
+  line-height: 1.7;
+  margin-bottom: 0.6rem;
+}
+
+.seq-answer {
+  background: var(--success-light);
+  border-left: 4px solid var(--success);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  color: var(--success-text-strong);
+  margin-bottom: 0.6rem;
+}
+
+.seq-answer b {
+  font-family: 'Cascadia Code', 'Courier New', monospace;
+}
+
 /* 数据表 */
 .lab-table {
   width: 100%;
@@ -475,6 +526,65 @@
 @media (max-width: 960px) {
   .lab-2col {
     grid-template-columns: 1fr;
+  }
+
+  .lab-stage {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 桌面端：实验主布局进一步压缩，画布与说明并排且间距更小 */
+@media (min-width: 1180px) {
+  .lab-stage {
+    gap: 0.85rem;
+  }
+
+  .lab-stage-side {
+    gap: 0.6rem;
+  }
+
+  .seq-step-title {
+    font-size: 0.95rem;
+  }
+
+  .seq-step-detail {
+    font-size: 0.84rem;
+    line-height: 1.62;
+    margin-bottom: 0.5rem;
+  }
+
+  .seq-answer {
+    font-size: 0.8rem;
+    padding: 0.42rem 0.65rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .lab-mini-card {
+    padding: 0.6rem 0.75rem;
+  }
+
+  .lab-mini-card h4 {
+    font-size: 0.87rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .lab-mini-card p {
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  .lab-table {
+    font-size: 0.79rem;
+  }
+
+  .lab-table th,
+  .lab-table td {
+    padding: 0.3rem 0.5rem;
+  }
+
+  .lab-toolbar {
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
   }
 }
 

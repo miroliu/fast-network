@@ -277,3 +277,121 @@
   margin-top: 2px;
   line-height: 1.5;
 }
+
+/* ============================================================
+   桌面端一屏布局（≥1180px）
+   目标：画布 + 步骤时间轴 + 说明区 尽量在一屏内看完
+   ============================================================ */
+@media (min-width: 1180px) {
+  /* 控制条更紧凑 */
+  .play-controls {
+    gap: 0.4rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .speed-picker {
+    padding-left: 0.4rem;
+  }
+
+  .speed-picker input {
+    width: 76px;
+  }
+
+  /* 时间轴压缩成一行小标签 */
+  .step-timeline {
+    gap: 0.35rem;
+    padding-bottom: 0.35rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-step {
+    flex: 1 0 0;
+    min-width: 0;
+    padding: 0.4rem 0.5rem;
+  }
+
+  .timeline-dot {
+    width: 19px;
+    height: 19px;
+    font-size: 0.66rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-title {
+    font-size: 0.75rem;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .timeline-desc {
+    font-size: 0.68rem;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* 画布不再被撑得过高 */
+  .lab-canvas {
+    min-height: 0;
+  }
+
+  /* 节点图标略小，标签更紧凑 */
+  .lab-node {
+    width: 100px;
+    gap: 1px;
+  }
+
+  .lab-node-anchor,
+  .lab-node-icon,
+  .lab-node-ring {
+    width: 40px;
+    height: 40px;
+  }
+
+  .lab-node-icon {
+    border-radius: 10px;
+  }
+
+  .lab-node-label {
+    font-size: 0.75rem;
+    line-height: 1.25;
+  }
+
+  .lab-node-sub {
+    font-size: 0.63rem;
+    line-height: 1.25;
+  }
+
+  /* 信息面板紧凑 */
+  .info-panel {
+    padding: 0.6rem 0.8rem;
+  }
+
+  .info-panel h4 {
+    font-size: 0.87rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .info-panel-body {
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+
+  /* 头部堆叠紧凑 */
+  .header-layer {
+    padding: 0.35rem 0.55rem;
+  }
+
+  .header-layer-name {
+    font-size: 0.84rem;
+  }
+
+  .header-layer-desc {
+    font-size: 0.74rem;
+  }
+}
+

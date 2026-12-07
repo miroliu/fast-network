@@ -88,9 +88,7 @@ export function useStepMachine<T>(steps: T[], { loop = false } = {}) {
     timer.current = window.setInterval(() => {
       setIndex((i) => {
         if (i + 1 >= total) {
-          if (loop) return 0
-          setPlaying(false)
-          return total - 1
+          return loop ? 0 : total - 1
         }
         return i + 1
       })
@@ -100,13 +98,18 @@ export function useStepMachine<T>(steps: T[], { loop = false } = {}) {
     }
   }, [playing, speed, total, loop])
 
-  // 到最后一步后自动停止
+  // 到达最后一步后自动停止播放（在 setState updater 之外调用，避免副作用混入渲染期）
   useEffect(() => {
     if (!loop && index >= total - 1 && playing) {
       const t = window.setTimeout(() => setPlaying(false), 200)
       return () => window.clearTimeout(t)
     }
   }, [index, total, playing, loop])
+
+  // 步骤数变化时（例如切换实验模式）重置进度，避免下标越界
+  useEffect(() => {
+    setIndex((i) => (i >= total ? Math.max(0, total - 1) : i))
+  }, [total])
 
   return {
     index,
