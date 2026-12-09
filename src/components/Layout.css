@@ -19,8 +19,8 @@
   align-items: center;
   max-width: 100%;
   margin: 0 auto;
-  padding: 0 1rem;
-  gap: 0.5rem;
+  padding: 0 var(--gutter);
+  gap: 0.25rem;
 }
 
 .nav-item {
@@ -143,7 +143,6 @@
   margin: 0 auto;
   padding: 1rem var(--gutter);
 }
-
 /* ============ 主题 / 宽度工具按钮 ============ */
 .nav-tools {
   display: flex;

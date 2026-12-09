@@ -159,8 +159,8 @@
   }
 }
 
-/* 桌面端：视觉区与说明区并排压缩 */
-@media (min-width: 1180px) {
+/* 桌面端：视觉区与说明区并排压�?*/
+@media (min-width: 1100px) {
   .encap-mode-switch {
     gap: 0.4rem;
     margin-bottom: 0.6rem;

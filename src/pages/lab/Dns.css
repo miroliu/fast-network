@@ -129,7 +129,7 @@
 }
 
 /* 桌面端：画布与说明并排更紧凑 */
-@media (min-width: 1180px) {
+@media (min-width: 1100px) {
   .dns-target {
     padding: 0.4rem 0.75rem;
     margin-bottom: 0.6rem;

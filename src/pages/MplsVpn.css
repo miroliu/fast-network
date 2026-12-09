@@ -1,6 +1,6 @@
 .mpls-page {
   padding: 2.5rem 2rem;
-  max-width: var(--page-max, 1100px);
+  max-width: var(--page-max, 100%);
   margin: 0 auto;
   color: var(--text);
   display: flex;
@@ -103,7 +103,7 @@
   height: 28px;
   border-radius: 50%;
   background: var(--success);
-  color: #fff;
+  color: var(--on-accent);
   align-items: center;
   justify-content: center;
   margin-bottom: 0.5rem;

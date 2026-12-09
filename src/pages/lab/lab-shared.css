@@ -1,4 +1,4 @@
-/* ============ 通用实验页共用样式 ============ */
+/* ============ éç¨å®éªé¡µå±ç¨æ ·å¼?============ */
 .lab-toolbar {
   display: flex;
   gap: 0.6rem;
@@ -25,7 +25,7 @@
   margin-bottom: 0.9rem;
 }
 
-/* 双栏 */
+/* åæ  */
 .lab-2col {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
@@ -38,8 +38,8 @@
 }
 
 /* ============================================================
-   实验主布局：左侧画布 + 右侧说明（桌面端一屏优先）
-   结构：.lab-stage > .lab-stage-canvas / .lab-stage-side
+   å®éªä¸»å¸å±ï¼å·¦ä¾§ç»å¸?+ å³ä¾§è¯´æï¼æ¡é¢ç«¯ä¸å±ä¼åï¼
+   ç»æï¼?lab-stage > .lab-stage-canvas / .lab-stage-side
    ============================================================ */
 .lab-stage {
   display: grid;
@@ -59,7 +59,7 @@
   gap: 0.7rem;
 }
 
-/* 说明区里的步骤标题与正文 */
+/* è¯´æåºéçæ­¥éª¤æ é¢ä¸æ­£æ */
 .seq-step-title {
   font-size: 1rem;
   font-weight: 700;
@@ -88,7 +88,7 @@
   font-family: 'Cascadia Code', 'Courier New', monospace;
 }
 
-/* 数据表 */
+/* æ°æ®è¡?*/
 .lab-table {
   width: 100%;
   border-collapse: collapse;
@@ -120,7 +120,7 @@
   font-size: 0.82em;
 }
 
-/* 代码块 */
+/* ä»£ç å?*/
 .lab-code {
   background: var(--code-bg);
   color: var(--code-text);
@@ -140,7 +140,7 @@
 .lab-code .n { color: var(--accent-amber); }
 .lab-code .t { color: #7dd3fc; }
 
-/* 键值列表 */
+/* é®å¼åè¡?*/
 .lab-kv {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -167,7 +167,7 @@
   color: var(--text-light);
 }
 
-/* 徽章组 */
+/* å¾½ç« ç»?*/
 .lab-chips {
   display: flex;
   flex-wrap: wrap;
@@ -204,7 +204,7 @@
   font-weight: 600;
 }
 
-/* 高亮变化 */
+/* é«äº®åå */
 .lab-hl {
   transition: all 0.3s ease;
 }
@@ -218,7 +218,7 @@
   box-shadow: inset 3px 0 0 var(--primary);
 }
 
-/* 网格 */
+/* ç½æ ¼ */
 .lab-grid-3 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -252,7 +252,7 @@
   line-height: 1.75;
 }
 
-/* 步骤点 */
+/* æ­¥éª¤ç?*/
 .lab-dotrow {
   display: flex;
   align-items: center;
@@ -278,13 +278,13 @@
 .lab-dot.done {
   background: var(--success);
   border-color: var(--success);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .lab-dot.current {
   background: var(--primary);
   border-color: var(--primary);
-  color: #fff;
+  color: var(--on-accent);
   transform: scale(1.15);
   box-shadow: 0 0 0 4px var(--primary-light);
 }
@@ -295,7 +295,7 @@
   margin-right: 0.5rem;
 }
 
-/* 对比表 */
+/* å¯¹æ¯è¡?*/
 .lab-compare {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -331,7 +331,7 @@
 }
 
 .lab-compare-body li::before {
-  content: '•';
+  content: 'â?;
   position: absolute;
   left: 0.2rem;
   color: var(--text-lighter);
@@ -343,7 +343,7 @@
   gap: 0.2rem;
 }
 
-/* 滑块 */
+/* æ»å */
 .lab-slider {
   display: flex;
   flex-direction: column;
@@ -362,7 +362,7 @@
   accent-color: var(--primary);
 }
 
-/* 文本输入 */
+/* ææ¬è¾å¥ */
 .lab-input {
   width: 100%;
   padding: 0.55rem 0.85rem;
@@ -380,7 +380,7 @@
   box-shadow: 0 0 0 3px var(--primary-light);
 }
 
-/* 提示条 */
+/* æç¤ºæ?*/
 .lab-note {
   background: var(--bg-soft);
   border-left: 4px solid var(--text-lighter);
@@ -409,7 +409,7 @@
   color: var(--danger-text-strong);
 }
 
-/* 二进制视图 */
+/* äºè¿å¶è§å?*/
 .lab-binary {
   background: var(--bg-soft);
   border: 1px solid var(--border);
@@ -499,7 +499,7 @@
   margin-top: 1rem;
 }
 
-/* 企业级分层标题 */
+/* ä¼ä¸çº§åå±æ é¢?*/
 .learn-tier {
   margin-bottom: 1.5rem;
 }
@@ -534,10 +534,8 @@
 }
 
 /* ============================================================
-   桌面端一屏布局：把「画布」与「说明/表格」并排
-   仅对「直接包含画布」的实验卡片生效（:has 排除特殊结构页面）
-   ============================================================ */
-@media (min-width: 1180px) {
+   æ¡é¢ç«¯ä¸å±å¸å±ï¼æãç»å¸ãä¸ãè¯´æ?è¡¨æ ¼ãå¹¶æ?   ä»å¯¹ãç´æ¥åå«ç»å¸ãçå®éªå¡ççæï¼?has æé¤ç¹æ®ç»æé¡µé¢ï¼?   ============================================================ */
+@media (min-width: 1100px) {
   .lab-card:has(> .lab-canvas) {
     display: grid;
     grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr);
@@ -545,7 +543,7 @@
     align-items: start;
   }
 
-  /* 标题、控制条、时间轴、工具栏横跨整行 */
+  /* æ é¢ãæ§å¶æ¡ãæ¶é´è½´ãå·¥å·æ æ¨ªè·¨æ´è¡ */
   .lab-card:has(> .lab-canvas) > .lab-card-title,
   .lab-card:has(> .lab-canvas) > .play-controls,
   .lab-card:has(> .lab-canvas) > .step-timeline,
@@ -553,13 +551,13 @@
     grid-column: 1 / -1;
   }
 
-  /* 画布占据左栏 */
+  /* ç»å¸å æ®å·¦æ  */
   .lab-card:has(> .lab-canvas) > .lab-canvas {
     grid-column: 1;
     align-self: start;
   }
 
-  /* 说明区占据右栏，内部改为单列纵向堆叠；高度与画布对齐，超出内部滚动 */
+  /* è¯´æåºå æ®å³æ ï¼åé¨æ¹ä¸ºååçºµåå å ï¼é«åº¦ä¸ç»å¸å¯¹é½ï¼è¶åºåé¨æ»å?*/
   .lab-card:has(> .lab-canvas) > .lab-2col {
     grid-column: 2;
     margin-top: 0 !important;
@@ -572,8 +570,8 @@
   }
 }
 
-/* 桌面端：实验主布局进一步压缩 */
-@media (min-width: 1180px) {
+/* æ¡é¢ç«¯ï¼å®éªä¸»å¸å±è¿ä¸æ­¥åç¼?*/
+@media (min-width: 1100px) {
   .lab-stage {
     gap: 0.85rem;
   }

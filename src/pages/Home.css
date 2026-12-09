@@ -20,7 +20,7 @@
 }
 
 .hero h1 {
-  font-size: 2.5rem;
+  font-size: var(--fs-hero);
   margin-bottom: 0.75rem;
   background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
   -webkit-background-clip: text;
@@ -29,9 +29,9 @@
 }
 
 .hero-description {
-  font-size: 1.1rem;
+  font-size: clamp(1rem, 0.94rem + 0.3vw, 1.2rem);
   color: var(--text-light);
-  max-width: 800px;
+  max-width: 68ch;
   margin: 0 auto;
 }
 
@@ -40,6 +40,30 @@
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1.25rem;
   margin-bottom: 2rem;
+}
+
+/* 超宽屏：首页卡片自动增列，避免单张卡片被拉得过宽 */
+@media (min-width: 1400px) {
+  .features-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .feature-card {
+    padding: 1.75rem;
+  }
+
+  .feature-card h3 {
+    font-size: 1.6rem;
+  }
+
+  .path-steps {
+    gap: 1.5rem;
+  }
+
+  .step {
+    padding: 1.25rem;
+  }
 }
 
 .feature-card {
@@ -113,7 +137,7 @@
   height: 48px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-  color: white;
+  color: var(--on-accent);
   display: flex;
   align-items: center;
   justify-content: center;

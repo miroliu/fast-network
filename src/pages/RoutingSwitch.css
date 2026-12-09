@@ -1,6 +1,6 @@
 .routing-switch-page {
   padding: 2.5rem 2rem;
-  max-width: var(--page-max, 1100px);
+  max-width: var(--page-max, 100%);
   margin: 0 auto;
   color: var(--text);
 }

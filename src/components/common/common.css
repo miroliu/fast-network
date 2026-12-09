@@ -1,4 +1,4 @@
-/* ============ 播放控制条 ============ */
+/* ============ 播放控制�?============ */
 .play-controls {
   display: flex;
   align-items: center;
@@ -69,7 +69,7 @@
   stroke-linejoin: round;
 }
 
-/* 节点盒子 = 图标尺寸，坐标即图标中心，保证连线端点精确对齐 */
+/* 节点盒子 = 图标尺寸，坐标即图标中心，保证连线端点精确对�?*/
 .lab-node {
   position: absolute;
   transform: translate(-50%, -50%);
@@ -102,7 +102,7 @@
   position: relative;
 }
 
-/* 标签脱离文档流，不参与节点盒子尺寸计算 */
+/* 标签脱离文档流，不参与节点盒子尺寸计�?*/
 .lab-node-label {
   position: absolute;
   top: calc(100% + 3px);
@@ -144,7 +144,7 @@
   pointer-events: none;
 }
 
-/* ============ 飞行数据包 ============ */
+/* ============ 飞行数据�?============ */
 .flying-packet {
   position: absolute;
   z-index: 20;
@@ -228,7 +228,7 @@
 .info-panel.tone-red { border-color: var(--danger); background: var(--danger-light); }
 .info-panel.tone-purple { border-color: var(--secondary); background: var(--secondary-light); }
 
-/* ============ 步骤时间轴 ============ */
+/* ============ 步骤时间�?============ */
 .step-timeline {
   display: flex;
   gap: 0.5rem;
@@ -276,8 +276,8 @@
   margin-bottom: 0.35rem;
 }
 
-.timeline-step.current .timeline-dot { background: var(--primary); color: #fff; }
-.timeline-step.done .timeline-dot { background: var(--success); color: #fff; }
+.timeline-step.current .timeline-dot { background: var(--primary); color: var(--on-accent); }
+.timeline-step.done .timeline-dot { background: var(--success); color: var(--on-accent); }
 
 .timeline-title {
   display: block;
@@ -294,10 +294,9 @@
 }
 
 /* ============================================================
-   桌面端一屏布局（≥1180px）
-   目标：画布 + 步骤时间轴 + 说明区 尽量在一屏内看完
+   桌面端一屏布局（≥1180px�?   目标：画�?+ 步骤时间�?+ 说明�?尽量在一屏内看完
    ============================================================ */
-@media (min-width: 1180px) {
+@media (min-width: 1100px) {
   /* 控制条更紧凑 */
   .play-controls {
     gap: 0.4rem;
@@ -349,7 +348,7 @@
     text-overflow: ellipsis;
   }
 
-  /* 画布不再被撑得过高（SVG 为 preserveAspectRatio=none，节点按百分比定位，压缩后仍对齐） */
+  /* 画布不再被撑得过高（SVG �?preserveAspectRatio=none，节点按百分比定位，压缩后仍对齐�?*/
   .lab-canvas {
     min-height: 0;
     max-height: 320px;
@@ -411,6 +410,38 @@
 
   .header-layer-desc {
     font-size: 0.74rem;
+  }
+}
+
+/* ============================================================
+   超宽屏（�?600px）：进一步利用横向空�?   ============================================================ */
+@media (min-width: 1600px) {
+  /* 实验区：画布更宽更高，说明栏保留合理阅读宽度 */
+  .lab-card:has(> .lab-canvas) {
+    grid-template-columns: minmax(0, 1.9fr) minmax(360px, 1fr);
+    column-gap: 1.4rem;
+  }
+
+  .lab-canvas {
+    max-height: 400px;
+  }
+
+  .lab-card:has(> .lab-canvas) > .lab-2col {
+    max-height: 400px;
+  }
+
+  /* 步骤时间轴在宽屏下更舒展 */
+  .timeline-step {
+    padding: 0.45rem 0.6rem;
+  }
+
+  .timeline-title {
+    font-size: 0.78rem;
+    -webkit-line-clamp: 2;
+  }
+
+  .timeline-desc {
+    font-size: 0.7rem;
   }
 }
 

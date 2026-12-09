@@ -258,7 +258,7 @@
   border: 1px solid var(--border-strong);
   border-radius: 1rem;
   padding: 1rem;
-  background: rgba(248, 250, 252, 0.9);
+  background: var(--card-surface);
 }
 
 .guide-heading {

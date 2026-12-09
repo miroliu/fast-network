@@ -90,9 +90,18 @@
   --level-intermediate: #f59e0b;
   --level-advanced: #ef4444;
 
-  /* 内容宽度：默认舒适模式，宽屏最大化模式由 [data-width='full'] 覆盖 */
-  --content-max: 1180px;
-  --gutter: 1.25rem;
+  /* 内容宽度：默认宽屏最大化，舒适模式由 [data-width='comfortable'] 覆盖 */
+  --content-max: 100%;
+  --page-max: 100%;
+  --gutter: clamp(1rem, 1.6vw, 2.25rem);
+
+  /* 流式尺度：随视口平滑放大，小屏不变、大屏更舒展 */
+  --fs-hero: clamp(1.7rem, 1.1rem + 1.9vw, 3rem);
+  --fs-h1: clamp(1.5rem, 1.1rem + 1.2vw, 2.35rem);
+  --fs-h2: clamp(1.2rem, 1rem + 0.7vw, 1.75rem);
+  --fs-body: clamp(0.9rem, 0.86rem + 0.14vw, 1.02rem);
+  --fs-small: clamp(0.76rem, 0.74rem + 0.1vw, 0.86rem);
+  --read-max: 78ch;
 }
 
 /* ============ 深色主题 ============ */
@@ -172,11 +181,37 @@
   --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.55);
 }
 
-/* ============ 宽屏最大化模式 ============ */
-[data-width='full'] {
-  --content-max: 100%;
-  --page-max: 100%;
-  --gutter: 1.5rem;
+/* ============ 舒适宽度模式（可选，默认已最大化） ============ */
+[data-width='comfortable'] {
+  --content-max: 1180px;
+  --page-max: 1180px;
+  --gutter: 1.25rem;
+}
+
+/* ============ 正文可读性：宽屏下限制文字行宽，结构元素仍铺满 ============ */
+.kb-body,
+.kb-bullets li,
+.seq-step-detail,
+.dns-step-detail,
+.info-panel-body,
+.tip-card p,
+.lab-mini-card p,
+.quiz-q,
+.encap-step-desc {
+  max-width: var(--read-max);
+}
+
+/* 表格、网格、画布等结构性内容不受限制 */
+.lab-table,
+.lab-2col,
+.lab-2col > *,
+.features-grid,
+.card-grid,
+.lab-canvas,
+.header-stack,
+.step-timeline,
+.play-controls {
+  max-width: none;
 }
 
 * {
@@ -227,6 +262,8 @@ code {
 button {
   cursor: pointer;
   font-family: inherit;
+  /* 关键：按钮文字继承主题色，否则深色主题下默认黑字不可见 */
+  color: inherit;
 }
 
 a {
@@ -244,7 +281,7 @@ a {
 }
 
 .page-header h1 {
-  font-size: 2rem;
+  font-size: var(--fs-h1);
   line-height: 1.3;
   letter-spacing: -0.02em;
 }
@@ -268,7 +305,7 @@ a {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 1.2rem;
+  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.35rem);
   font-weight: 700;
   margin-bottom: 1rem;
   color: var(--text);

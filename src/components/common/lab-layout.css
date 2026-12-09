@@ -1,10 +1,10 @@
 /* ============ 实验页外壳（桌面端一屏优先） ============ */
 .lab-page {
-  max-width: var(--page-max, 1080px);
+  max-width: var(--page-max, 100%);
   margin: 0 auto;
 }
 
-/* 桌面端：整个实验页压缩为一屏布局，减少纵向滚动 */
+/* 桌面端：整个实验页压缩为一屏布局，减少纵向滚�?*/
 .lab-head {
   background: var(--card-bg);
   border: 1px solid var(--border);
@@ -85,7 +85,7 @@
   margin-bottom: 1.25rem;
 }
 
-/* ============ 提示卡 ============ */
+/* ============ 提示�?============ */
 .lab-tips .card-grid {
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 }
@@ -229,11 +229,11 @@
 }
 
 /* ============================================================
-   桌面端一屏布局（≥1180px）
-   顶部：标题 + 副标题 + 一句话理解 横向紧凑排列
-   中部：左画布 / 右说明 的两栏网格
+   桌面端一屏布局（≥1180px�?
+   顶部：标�?+ 副标�?+ 一句话理解 横向紧凑排列
+   中部：左画布 / 右说�?的两栏网�?
    ============================================================ */
-@media (min-width: 1180px) {
+@media (min-width: 1100px) {
   /* 顶部头部压缩 */
   .lab-head {
     padding: 0.85rem 1.1rem;
@@ -255,7 +255,7 @@
     max-width: none;
   }
 
-  /* 一句话理解与学习目标合并为一行 */
+  /* 一句话理解与学习目标合并为一�?*/
   .lab-oneliner {
     margin-top: 0.45rem;
     padding: 0.4rem 0.7rem;
@@ -285,7 +285,7 @@
     height: 12px;
   }
 
-  /* 主体卡片压缩内边距 */
+  /* 主体卡片压缩内边�?*/
   .lab-card,
   .section {
     padding: 1rem 1.15rem;
@@ -316,7 +316,7 @@
     line-height: 1.6;
   }
 
-  /* 自测题横向排布 */
+  /* 自测题横向排�?*/
   .lab-quiz .quiz-options {
     grid-template-columns: repeat(2, 1fr);
   }

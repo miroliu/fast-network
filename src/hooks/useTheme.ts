@@ -27,7 +27,8 @@ function readWidth(): WidthMode {
   } catch {
     /* 忽略 */
   }
-  return 'comfortable'
+  // 默认宽屏最大化，充分利用屏幕
+  return 'full'
 }
 
 function applyTheme(theme: ThemeMode) {

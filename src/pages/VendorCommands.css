@@ -1,6 +1,6 @@
 .vendor-page {
   padding: 2.5rem 2rem;
-  max-width: var(--page-max, 1100px);
+  max-width: var(--page-max, 100%);
   margin: 0 auto;
   color: var(--text);
   display: flex;
@@ -71,7 +71,7 @@
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 1.3rem;
-  background: rgba(248, 250, 252, 0.9);
+  background: var(--card-surface);
 }
 
 .command-grid {

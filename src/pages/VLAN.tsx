@@ -722,8 +722,8 @@ export default function VLAN() {
                       key={portId}
                       className={`port ${assignedVlan ? 'assigned' : 'unassigned'}`}
                       style={{
-                        borderColor: assignedVlan?.color || '#ccc',
-                        backgroundColor: assignedVlan ? `${assignedVlan.color}20` : '#f5f5f5'
+                        borderColor: assignedVlan?.color || 'var(--border)',
+                        backgroundColor: assignedVlan ? `${assignedVlan.color}20` : 'var(--bg-soft)'
                       }}
                       onClick={() => {
                         if (selectedVlan) {

@@ -28,7 +28,7 @@
           }
           document.documentElement.setAttribute('data-theme', t)
           var w = localStorage.getItem('fast-network-width')
-          document.documentElement.setAttribute('data-width', w === 'full' ? 'full' : 'comfortable')
+          document.documentElement.setAttribute('data-width', w === 'comfortable' ? 'comfortable' : 'full')
           var m = document.querySelector('meta[name="theme-color"]')
           if (m) m.setAttribute('content', t === 'dark' ? '#0b1220' : '#3b82f6')
         } catch (e) {
