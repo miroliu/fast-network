@@ -274,7 +274,7 @@ export default function RoutingTable() {
           </div>
         </div>
 
-        <div style={{ marginTop: '1.5rem' }}>
+        <div className="lab-demo-block">
           <h4 className="lab-card-title" style={{ fontSize: '1rem' }}>
             <Play size={16} />
             转发过程演示
@@ -344,8 +344,9 @@ export default function RoutingTable() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
+              className="lab-demo-explain"
             >
-              <h4 className="seq-step-title" style={{ marginTop: '1rem' }}>
+              <h4 className="seq-step-title" style={{ marginTop: 0 }}>
                 {step.title}
               </h4>
               <p className="seq-step-detail">{step.detail}</p>

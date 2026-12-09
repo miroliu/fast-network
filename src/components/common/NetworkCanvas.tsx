@@ -70,7 +70,7 @@ const STATE_RING: Record<string, string> = {
 }
 
 /** 底部预留的标签留白（viewBox 单位），用于容纳节点下方的名称/说明 */
-const LABEL_PAD = 96
+const LABEL_PAD = 24
 
 /**
  * 通用网络拓扑动画画布：SVG 负责连线，HTML 负责节点与浮动气泡。
@@ -170,11 +170,11 @@ export default function NetworkCanvas({
               className={`lab-node lab-node-${node.kind || 'host'} state-${state}`}
               style={{
                 left: `${(node.x / vbWidth) * 100}%`,
-                top: `${(node.y / vbHeight) * 100}%`
+                top: `${(node.y / vbHeight) * 100}%`,
+                // 用 motion 的 x/y 做居中，避免 animate 的 transform 覆盖 CSS 的 translate(-50%,-50%)
+                x: '-50%',
+                y: '-50%'
               }}
-              // 用 motion 的 x/y 做居中，避免 animate 的 transform 覆盖 CSS 的 translate(-50%,-50%)
-              x="-50%"
-              y="-50%"
               animate={
                 state === 'sending'
                   ? {

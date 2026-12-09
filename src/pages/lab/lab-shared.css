@@ -533,7 +533,46 @@
   }
 }
 
-/* 桌面端：实验主布局进一步压缩，画布与说明并排且间距更小 */
+/* ============================================================
+   桌面端一屏布局：把「画布」与「说明/表格」并排
+   仅对「直接包含画布」的实验卡片生效（:has 排除特殊结构页面）
+   ============================================================ */
+@media (min-width: 1180px) {
+  .lab-card:has(> .lab-canvas) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr);
+    column-gap: 1.1rem;
+    align-items: start;
+  }
+
+  /* 标题、控制条、时间轴、工具栏横跨整行 */
+  .lab-card:has(> .lab-canvas) > .lab-card-title,
+  .lab-card:has(> .lab-canvas) > .play-controls,
+  .lab-card:has(> .lab-canvas) > .step-timeline,
+  .lab-card:has(> .lab-canvas) > .lab-toolbar {
+    grid-column: 1 / -1;
+  }
+
+  /* 画布占据左栏 */
+  .lab-card:has(> .lab-canvas) > .lab-canvas {
+    grid-column: 1;
+    align-self: start;
+  }
+
+  /* 说明区占据右栏，内部改为单列纵向堆叠；高度与画布对齐，超出内部滚动 */
+  .lab-card:has(> .lab-canvas) > .lab-2col {
+    grid-column: 2;
+    margin-top: 0 !important;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    max-height: var(--lab-stage-h, 340px);
+    overflow-y: auto;
+    padding-right: 0.25rem;
+    overscroll-behavior: contain;
+  }
+}
+
+/* 桌面端：实验主布局进一步压缩 */
 @media (min-width: 1180px) {
   .lab-stage {
     gap: 0.85rem;

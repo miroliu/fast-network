@@ -158,3 +158,73 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* 桌面端：视觉区与说明区并排压缩 */
+@media (min-width: 1180px) {
+  .encap-mode-switch {
+    gap: 0.4rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .encap-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr);
+    gap: 1rem;
+  }
+
+  .encap-visual {
+    padding: 0.85rem;
+  }
+
+  .encap-host {
+    padding: 0.6rem 1rem;
+    font-size: 0.8rem;
+  }
+
+  .encap-cable {
+    height: 32px;
+    margin: 0.5rem 0;
+  }
+
+  .encap-cable-label {
+    font-size: 0.73rem;
+  }
+
+  .encap-explain {
+    gap: 0.6rem;
+  }
+
+  .encap-step-title {
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .encap-step-no {
+    width: 22px;
+    height: 22px;
+    font-size: 0.74rem;
+  }
+
+  .encap-step-desc {
+    font-size: 0.84rem;
+    line-height: 1.65;
+    margin-bottom: 0.55rem;
+  }
+
+  .encap-byte-table {
+    padding: 0.65rem 0.75rem;
+  }
+
+  .encap-byte-table h4 {
+    font-size: 0.84rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .encap-byte-table table {
+    font-size: 0.78rem;
+  }
+
+  .encap-byte-table th,
+  .encap-byte-table td {
+    padding: 0.25rem 0.4rem;
+  }
+}

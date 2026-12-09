@@ -203,3 +203,92 @@
   font-size: 0.87rem;
   line-height: 1.8;
 }
+
+/* 桌面端：字节块与说明更紧凑，一屏内展示 */
+@media (min-width: 1180px) {
+  .ipb-input-row {
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .ipb-input {
+    padding: 0.45rem 0.75rem;
+    font-size: 0.92rem;
+  }
+
+  .ipb-presets {
+    gap: 0.4rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .ipb-preset {
+    padding: 0.3rem 0.6rem;
+  }
+
+  .ipb-preset b {
+    font-size: 0.8rem;
+  }
+
+  .ipb-preset span {
+    font-size: 0.66rem;
+  }
+
+  .ipb-bytes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .ipb-byte {
+    padding: 0.55rem 0.4rem;
+  }
+
+  .ipb-byte-dec {
+    font-size: 1.25rem;
+  }
+
+  .ipb-byte-bits {
+    gap: 2px;
+    margin: 0.35rem 0 0.25rem;
+  }
+
+  .ipb-bit {
+    width: 16px;
+    height: 20px;
+    font-size: 0.72rem;
+  }
+
+  .ipb-byte-weight {
+    gap: 2px;
+    font-size: 0.5rem;
+  }
+
+  .ipb-byte-weight span {
+    width: 16px;
+  }
+
+  .ipb-bitstrip {
+    padding: 0.6rem 0.75rem;
+  }
+
+  .ipb-strip-label {
+    font-size: 0.78rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .ipb-sbit {
+    width: 20px;
+    height: 24px;
+    font-size: 0.72rem;
+  }
+
+  .ipb-explain {
+    gap: 0.7rem;
+    margin-top: 0.7rem;
+  }
+
+  .ipb-explain p {
+    font-size: 0.82rem;
+    line-height: 1.65;
+  }
+}
