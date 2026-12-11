@@ -331,7 +331,7 @@
 }
 
 .lab-compare-body li::before {
-  content: 'â?;
+  content: '\2022';
   position: absolute;
   left: 0.2rem;
   color: var(--text-lighter);

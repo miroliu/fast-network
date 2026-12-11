@@ -234,7 +234,7 @@
   gap: 0.75rem;
 }
 
-/* 快速说明卡�?*/
+/* 快速说明卡�?*/
 .quick-explanation {
   background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
   border-radius: 12px;
@@ -660,7 +660,7 @@
   border: 1px solid var(--border);
 }
 
-/* 二进制显�?- 紧凑版（保留兼容性） */
+/* 二进制显�?- 紧凑版（保留兼容性） */
 .binary-display-compact {
   background: var(--card-bg);
   border-radius: 12px;
@@ -778,7 +778,7 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-/* 计算器网�?- 紧凑�?*/
+/* 计算器网�?- 紧凑�?*/
 .calculator-grid-compact {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -918,7 +918,7 @@
   transform: scale(0.9);
 }
 
-/* 练习区域 - 紧凑�?*/
+/* 练习区域 - 紧凑�?*/
 .practice-section-compact {
   background: var(--card-bg);
   border-radius: 12px;
@@ -1052,7 +1052,7 @@
   border-left: 3px solid var(--primary);
 }
 
-/* 参考区�?- 紧凑�?*/
+/* 参考区�?- 紧凑�?*/
 .reference-section-compact {
   background: var(--card-bg);
   border-radius: 12px;
@@ -1152,7 +1152,7 @@
   z-index: 1;
 }
 
-/* 响应式设�?*/
+/* 响应式设�?*/
 @media (max-width: 1024px) {
   .main-workspace {
     grid-template-columns: 1fr;
@@ -1799,7 +1799,7 @@
 }
 
 .explanation-card ul li::before {
-  content: "�?;
+  content: '\2022';
   position: absolute;
   left: 0;
   color: var(--primary);
@@ -1915,7 +1915,7 @@
 }
 
 .explanation-fixed-content ul li::before {
-  content: "�?;
+  content: '\2022';
   position: absolute;
   left: 0;
   color: var(--primary);
@@ -1942,7 +1942,7 @@
   font-weight: 600;
 }
 
-/* 响应式设�?*/
+/* 响应式设�?*/
 @media (max-width: 1024px) {
   .animation-ip-display,
   .animation-mask-display,
