@@ -1,3 +1,0 @@
-# 静态资源长缓存（SPA 回退由 wrangler.toml 的 not_found_handling 处理）
-/assets/*
-  /assets/:splat  200
