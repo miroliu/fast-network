@@ -1,5 +1,8 @@
 # Cloudflare Pages 静态部署说明
 
+> ⚠️ **部分内容已过时**：项目现已改为 **Cloudflare Workers + Assets** 部署，`public/_redirects` 也已删除。
+> 请以 [`BUILD-AND-DEPLOY.md`](./BUILD-AND-DEPLOY.md) 为准。本文档保留作背景参考。
+
 本项目是纯静态 SPA（React + Vite），用 **Cloudflare Pages** 托管，零服务器成本。
 
 ---
