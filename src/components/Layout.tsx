@@ -3,7 +3,7 @@ import {
   Network, BookOpen, BarChart3, Calculator, ChevronDown, Shield, Boxes, GitBranch,
   Activity, Server, Globe2, Share2, Wifi, Wrench, Command, Layers, Zap, Sparkles,
   CircuitBoard, GraduationCap, FlaskConical, Workflow, Cloud, Lock, Sun, Moon,
-  Maximize2, Minimize2
+  Maximize2, Minimize2, Menu, X
 } from 'lucide-react'
 import { useState, useRef, useEffect } from 'react'
 import { useTheme } from '../hooks/useTheme'
@@ -27,6 +27,7 @@ interface MenuGroup {
 export default function Layout({ children }: LayoutProps) {
   const location = useLocation()
   const [expandedGroups, setExpandedGroups] = useState<string | null>(null)
+  const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const menuRefs = useRef<{ [key: string]: HTMLDivElement | null }>({})
   const { theme, width, toggleTheme, toggleWidth } = useTheme()
 
@@ -118,10 +119,46 @@ export default function Layout({ children }: LayoutProps) {
     }
   }, [expandedGroups])
 
+  // 路由变化时收起移动端抽屉
+  useEffect(() => {
+    setMobileNavOpen(false)
+    setExpandedGroups(null)
+  }, [location.pathname])
+
+  // 抽屉打开时锁定背景滚动
+  useEffect(() => {
+    if (!mobileNavOpen) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prev
+    }
+  }, [mobileNavOpen])
+
   return (
     <div className="layout">
       <nav className="navbar">
         <div className="nav-container">
+          {/* 移动端：抽屉开关 */}
+          <button
+            className="nav-toggle icon-btn"
+            onClick={() => setMobileNavOpen(v => !v)}
+            aria-label={mobileNavOpen ? '关闭菜单' : '打开菜单'}
+            aria-expanded={mobileNavOpen}
+          >
+            {mobileNavOpen ? <X size={18} /> : <Menu size={18} />}
+            <span className="icon-btn-text">菜单</span>
+          </button>
+
+          {mobileNavOpen && (
+            <div
+              className="nav-backdrop"
+              onClick={() => setMobileNavOpen(false)}
+              aria-hidden="true"
+            />
+          )}
+
+          <div className={`nav-menu ${mobileNavOpen ? 'is-open' : ''}`}>
           <Link
             to="/"
             className={`nav-item ${isActive('/') ? 'active' : ''}`}
@@ -213,6 +250,7 @@ export default function Layout({ children }: LayoutProps) {
               {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
               <span className="icon-btn-text">{theme === 'dark' ? '浅色' : '深色'}</span>
             </button>
+          </div>
           </div>
         </div>
       </nav>

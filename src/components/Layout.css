@@ -183,51 +183,96 @@
 }
 
 @media (max-width: 768px) {
-  /* 移动端：导航菜单一行横向滚动，工具栏单独一行常驻可见 */
+  /* 移动端：改为全屏抽屉，避免下拉菜单被导航栏的 overflow 裁切 */
   .nav-container {
-    padding: 0 0.5rem;
-    overflow-x: auto;
-    overflow-y: hidden;
+    padding: 0 0.6rem;
+    overflow: visible;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    min-height: 52px;
+  }
+
+  .nav-toggle {
+    flex-shrink: 0;
+  }
+
+  /* 抽屉本体 */
+  .nav-menu {
+    position: fixed;
+    top: 52px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.5rem 0.75rem 2rem;
+    background: var(--card-bg);
+    border-top: 1px solid var(--border);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    flex-wrap: wrap;
-    row-gap: 0;
+    /* 默认收起：移出视口且不可交互 */
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.25s ease, visibility 0.25s;
   }
 
-  .nav-container::-webkit-scrollbar {
-    display: none;
+  .nav-menu.is-open {
+    transform: translateX(0);
+    visibility: visible;
   }
 
-  .nav-item {
-    padding: 0.7rem 0.85rem;
-    font-size: 0.875rem;
-    flex-shrink: 0;
+  .nav-backdrop {
+    position: fixed;
+    inset: 52px 0 0 0;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.35);
+    backdrop-filter: blur(2px);
   }
 
+  .nav-item,
   .menu-group-header {
-    padding: 0.7rem 0.85rem;
-    font-size: 0.875rem;
+    padding: 0.8rem 0.75rem;
+    font-size: 0.95rem;
     flex-shrink: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    width: 100%;
+    justify-content: flex-start;
   }
 
-  /* 下拉菜单在窄屏下吸附到视口，避免溢出 */
+  .menu-group {
+    width: 100%;
+  }
+
+  /* 抽屉内下拉改为内联展开，不再绝对定位 */
   .menu-group-items {
-    min-width: 170px;
-    max-width: calc(100vw - 1rem);
+    position: static;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--bg-soft);
+    animation: none;
   }
 
   .nav-item.sub-item {
-    padding: 0.6rem 1rem;
-    font-size: 0.875rem;
+    padding: 0.7rem 0.75rem 0.7rem 1.75rem;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--border);
   }
 
-  /* 工具栏：独占一行，不被菜单挤走 */
   .nav-tools {
     order: 99;
-    margin-left: 0;
-    padding: 0.35rem 0.25rem;
+    margin-left: auto;
+    padding: 0;
     border-left: none;
-    border-top: 1px solid var(--border);
   }
 
   .icon-btn {
@@ -245,16 +290,37 @@
   }
 }
 
+/* 桌面端：抽屉开关与遮罩不显示 */
+@media (min-width: 769px) {
+  .nav-container .nav-toggle,
+  .nav-backdrop {
+    display: none;
+  }
+
+  .nav-menu {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+  }
+}
+
 /* 超窄屏（iPhone SE 等）进一步压缩 */
 @media (max-width: 380px) {
   .nav-item,
   .menu-group-header {
     padding: 0.65rem 0.6rem;
-    font-size: 0.82rem;
+    font-size: 0.88rem;
   }
 
-  .icon-btn-text {
+  /* 抽屉开关只留图标；主题/宽度按钮保留文字 */
+  .nav-toggle .icon-btn-text {
     display: none;
+  }
+
+  .icon-btn {
+    padding: 0.38rem 0.5rem;
+    font-size: 0.74rem;
   }
 
   .main-content {
