@@ -291,6 +291,47 @@ samp {
   overflow-wrap: anywhere;
 }
 
+/* 校验按钮：内容（含 ✓ 图标）不应被裁切，桌面与手机通用 */
+.check-btn-compact {
+  min-width: max-content;
+  white-space: nowrap;
+}
+
+/* ============ 触屏控件尺寸 ============ */
+/* 复选框/单选框默认只有十几像素，手指很难点中；用 media 查询只放大触屏 */
+@media (max-width: 768px) {
+  input[type='checkbox'],
+  input[type='radio'] {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  /* 滑块加高，便于拖拽 */
+  input[type='range'] {
+    height: 28px;
+  }
+
+  /* 按钮不裁切文字 */
+  .check-btn-compact {
+    min-width: max-content;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+
+  /* 图标复制按钮：触屏上放大到可点按尺寸 */
+  .copy-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* 内联「复制」文字按钮加高 */
+  .main-content button {
+    min-height: 28px;
+  }
+}
+
 table {
   display: block;
   overflow-x: auto;

@@ -449,3 +449,18 @@
     font-size: 0.7rem;
   }
 }
+
+/* ============ 移动端：时间轴可滚动提示 ============ */
+@media (max-width: 640px) {
+  .step-timeline {
+    /* 右侧渐隐，暗示还有更多步骤可横向滚动 */
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+    scroll-snap-type: x proximity;
+  }
+
+  .timeline-step {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+  }
+}

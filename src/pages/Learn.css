@@ -377,3 +377,17 @@
     height: 120px;
   }
 }
+
+/* ============ 移动端：勾选按钮可点区域 ============ */
+@media (max-width: 768px) {
+  /* 视觉尺寸不变，用负外边距抵消内边距，只扩大可点区域 */
+  .ll-check {
+    padding: 8px;
+    margin: -8px;
+    min-width: 36px;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
