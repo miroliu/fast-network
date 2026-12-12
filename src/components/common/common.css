@@ -230,6 +230,10 @@
 
 /* ============ 步骤时间�?============ */
 .step-timeline {
+  /* 允许容器收缩，否则子项的最小宽度会把整页撑宽 */
+  min-width: 0;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
   display: flex;
   gap: 0.5rem;
   overflow-x: auto;
@@ -237,6 +241,7 @@
 }
 
 .timeline-step {
+  min-width: 0;
   flex: 1 0 150px;
   text-align: left;
   border: 1px solid var(--border);
@@ -444,4 +449,3 @@
     font-size: 0.7rem;
   }
 }
-

@@ -625,3 +625,38 @@
   }
 }
 
+
+/* ============ 移动端适配 ============ */
+@media (max-width: 640px) {
+  /* 32 位二进制共约 544px 宽；不给 min-width:0 的话 flex 子项不会收缩，也就无法换行 */
+  .lab-binary-row {
+    min-width: 0;
+    gap: 0.4rem;
+  }
+
+  .lab-binary-bits {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .lb-bit {
+    width: 13px;
+    height: 17px;
+    font-size: 0.56rem;
+  }
+
+  .lab-binary-label {
+    width: 28px;
+    font-size: 0.68rem;
+  }
+
+  .lab-2col {
+    gap: 0.75rem;
+  }
+
+  .lab-table th,
+  .lab-table td {
+    padding: 0.32rem 0.4rem;
+    font-size: 0.76rem;
+  }
+}

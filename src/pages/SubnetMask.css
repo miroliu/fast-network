@@ -2128,3 +2128,25 @@
     max-width: 200px;
   }
 }
+/* ============ 移动端：右下角说明框改为页内静态块 ============ */
+@media (max-width: 640px) {
+  /* 触屏没有 hover，浮动抽屉既不可用又会溢出视口；必须 !important 才能盖过 framer-motion 的内联样式 */
+  .subnet-explanation-fixed {
+    position: static !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    top: auto !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 1rem 0 !important;
+    opacity: 1 !important;
+    transform: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .subnet-explanation-fixed::before {
+    display: none !important;
+  }
+}

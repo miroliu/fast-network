@@ -543,3 +543,46 @@
 }
 
 
+
+/* ============ 移动端适配 ============ */
+@media (max-width: 640px) {
+  /* 220px 的最小列宽在 390px 屏上会溢出，改为单列 */
+  .protocol-selector {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .protocol-card {
+    padding: 0.85rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .protocol-selector {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============ 移动端适配（含类名冲突修复） ============ */
+/*
+ * 注意：.protocol-selector 这个类名在 AAA.css 里也被使用（display: flex），
+ * 而所有页面 CSS 都是全局加载的，所以这里必须显式重申布局属性并提高特异性，
+ * 否则会被其它文件的规则覆盖。
+ */
+@media (max-width: 720px) {
+  .protocol-selector {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .protocol-selector .protocol-card {
+    min-width: 0;
+    padding: 0.85rem;
+  }
+
+  .protocol-selector .card-header {
+    min-width: 0;
+    gap: 0.6rem;
+  }
+}

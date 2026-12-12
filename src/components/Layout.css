@@ -183,46 +183,82 @@
 }
 
 @media (max-width: 768px) {
+  /* 移动端：导航菜单一行横向滚动，工具栏单独一行常驻可见 */
   .nav-container {
     padding: 0 0.5rem;
     overflow-x: auto;
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
+    scrollbar-width: none;
+    flex-wrap: wrap;
+    row-gap: 0;
   }
 
   .nav-container::-webkit-scrollbar {
-    height: 4px;
-  }
-
-  .nav-container::-webkit-scrollbar-thumb {
-    background: var(--border);
-    border-radius: 2px;
+    display: none;
   }
 
   .nav-item {
-    padding: 0.75rem 1rem;
-    font-size: 0.9rem;
+    padding: 0.7rem 0.85rem;
+    font-size: 0.875rem;
     flex-shrink: 0;
   }
 
   .menu-group-header {
-    padding: 0.75rem 1rem;
-    font-size: 0.9rem;
+    padding: 0.7rem 0.85rem;
+    font-size: 0.875rem;
     flex-shrink: 0;
   }
 
+  /* 下拉菜单在窄屏下吸附到视口，避免溢出 */
   .menu-group-items {
-    min-width: 180px;
+    min-width: 170px;
+    max-width: calc(100vw - 1rem);
   }
 
   .nav-item.sub-item {
-    padding: 0.625rem 1rem;
-    font-size: 0.9rem;
+    padding: 0.6rem 1rem;
+    font-size: 0.875rem;
+  }
+
+  /* 工具栏：独占一行，不被菜单挤走 */
+  .nav-tools {
+    order: 99;
+    margin-left: 0;
+    padding: 0.35rem 0.25rem;
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .icon-btn {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.78rem;
   }
 
   .main-content {
-    padding: 0.75rem;
+    padding: 0.75rem 0.75rem 1.25rem;
+  }
+
+  .footer {
+    padding: 0.85rem 0.75rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* 超窄屏（iPhone SE 等）进一步压缩 */
+@media (max-width: 380px) {
+  .nav-item,
+  .menu-group-header {
+    padding: 0.65rem 0.6rem;
+    font-size: 0.82rem;
+  }
+
+  .icon-btn-text {
+    display: none;
+  }
+
+  .main-content {
+    padding: 0.6rem;
   }
 }
 

@@ -104,6 +104,26 @@
   --read-max: 78ch;
 }
 
+/* ============ 触屏 / 小屏基础适配 ============ */
+/* 移动端浏览器地址栏会动态改变视口高度，用 dvh 避免内容被裁切 */
+@supports (height: 100dvh) {
+  :root {
+    --vh-full: 100dvh;
+  }
+}
+
+/* 小屏下流式尺度取较小值，保证信息密度不过低 */
+@media (max-width: 640px) {
+  :root {
+    --gutter: 0.875rem;
+    --fs-hero: 1.6rem;
+    --fs-h1: 1.4rem;
+    --fs-h2: 1.15rem;
+    --fs-body: 0.92rem;
+    --fs-small: 0.78rem;
+  }
+}
+
 /* ============ 深色主题 ============ */
 [data-theme='dark'] {
   --primary: #60a5fa;
@@ -222,6 +242,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* 固定定位的抽屉等元素在收起时会移出视口，clip 可避免撑出横向滚动条 */
+  overflow-x: clip;
 }
 
 body {
@@ -243,6 +265,30 @@ svg,
 table,
 pre {
   max-width: 100%;
+}
+
+/* 长串（IP、子网掩码、URL、命令）在小屏上不会自动断行，会撑破容器 */
+p,
+li,
+td,
+th,
+h1,
+h2,
+h3,
+h4,
+span,
+label,
+.tip-card p,
+.info-panel-body,
+.seq-step-detail {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+code,
+kbd,
+samp {
+  overflow-wrap: anywhere;
 }
 
 table {

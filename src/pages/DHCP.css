@@ -924,3 +924,26 @@
   }
 }
 
+
+/* ============ 移动端：节点坐标按比例缩放 ============ */
+@media (max-width: 640px) {
+  /* 节点用绝对像素坐标定位（最大 x=400），窄屏下需要缩小比例尺 */
+  .network-topology {
+    height: 240px;
+  }
+
+  .device-node {
+    width: 46px;
+    height: 46px;
+  }
+
+  .device-label {
+    font-size: 0.6rem;
+    max-width: 56px;
+  }
+
+  .device-node svg {
+    width: 22px;
+    height: 22px;
+  }
+}

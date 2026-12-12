@@ -318,7 +318,7 @@ export default function DHCP() {
                 <motion.div
                   key={device.id}
                   className={`device-node ${device.type} ${selectedDevice === device.id ? 'selected' : ''} ${device.status}`}
-                  style={{ left: `${device.x}px`, top: `${device.y}px` }}
+                  style={{ left: `calc(${device.x} / 460 * 100%)`, top: `${device.y}px` }}
                   onClick={() => setSelectedDevice(device.id === selectedDevice ? null : device.id)}
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.95 }}
@@ -337,8 +337,8 @@ export default function DHCP() {
               )
             })}
 
-            {/* 连接线 */}
-            <svg className="connection-lines" width="500" height="300">
+            {/* 连接线：viewBox 固定坐标系，随容器等比缩放 */}
+            <svg className="connection-lines" viewBox="0 0 460 300" preserveAspectRatio="none" width="100%" height="300">
               <line x1="100" y1="200" x2="400" y2="200" stroke="var(--border)" strokeWidth="2" strokeDasharray="5,5" />
               <line x1="250" y1="100" x2="250" y2="200" stroke="var(--border)" strokeWidth="2" strokeDasharray="5,5" />
             </svg>
